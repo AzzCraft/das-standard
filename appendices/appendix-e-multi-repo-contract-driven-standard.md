@@ -313,14 +313,14 @@ Define, version, and test at least:
 - **Allowed non‑determinism** (when stochastic outputs are acceptable and how they are judged)
 - **Reporting schema** (how results are emitted and compared over time)
 
-**MUST:** The exact scoring implementation used by CI/`data-evals` MUST be runnable by the `algo` repo locally (same rules, same thresholds), by importing a version‑pinned scoring artifact.
+**MUST:** For ordinary shared evaluations, the exact scoring implementation used by CI/`data-evals` MUST be runnable by the `algo` repo locally (same rules, same thresholds), by importing a version‑pinned scoring artifact. For sealed evaluations under S17, execution and reproducibility remain in the authorized isolated scoring environment; development receives approved public criteria and bounded feedback, not the sealed scoring material.
 
 Acceptable ways to share scoring contracts:
 
 - **Preferred:** a small “scoring contract” package containing **pure** scoring functions/config and lightweight fixtures (no large datasets).
 - **Alternative:** a pinned container image or executable runner whose version is referenced by the contract metadata.
 
-**MUST NOT:** Hide the definition of “success” exclusively inside `data-evals` scripts that other repos cannot run.
+**MUST NOT:** For ordinary shared evaluations, hide the definition of “success” exclusively inside `data-evals` scripts that authorized producers/consumers cannot run. Sealed evaluations instead expose the approved public criteria and bounded feedback contract while keeping secret inputs, labels and scoring material in the authorized isolated domain under S17.
 
 ---
 
@@ -359,7 +359,7 @@ Default mapping:
 
 Forward‑compatibility guidance:
 
-- **SHOULD:** Consumers ignore unknown fields by default.
+- **SHOULD:** Consumers ignore unknown fields by default only for non-critical extensions of open objects (§13.6). Closed objects reject them. Keep native field mappings under §13.7.
 - **SHOULD:** Producers do not break consumers by tightening validation without a migration window.
 
 **Security exception:** At internet‑facing boundaries, strict decoding MAY be required to prevent request smuggling and unsafe deserialization. If you choose strict decoding, you MUST pair it with explicit versioning/negotiation so forward evolution remains possible.
@@ -487,7 +487,7 @@ A contract hub only helps if every repo can consume contracts deterministically.
 - **MINOR**: additive backward‑compatible changes.
 - **PATCH**: clarifications, fixture additions, and bug fixes that do not change compatibility.
 
-**Clarification:** If a contract change is merged but not yet broadly deployable, keep it in `proposed`/`experimental` tier and avoid advertising it as stable capability. Do not “publish stable” contracts that no producer supports.
+**Clarification:** If a contract change is merged but not yet broadly deployable, keep it in `proposed`/`experimental` tier and avoid advertising it as stable capability. Do not “publish stable” contracts that no producer supports. Test request readers on servers and response readers on clients before each writer starts sending the new representation.
 
 ##### 8.2 Choose one primary consumption mechanism
 

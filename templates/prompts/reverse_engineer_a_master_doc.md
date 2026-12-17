@@ -21,7 +21,7 @@
     * *Crucial:* If a section does not exist in the repo, e.g., no explicit `contracts/` folder, describe *how* it is currently handled, e.g., "Implicitly defined in `src/types`", and label it as a **Gap**.
 
 3.  **Perform a Gap Analysis:**
-    At the very top of the document, insert a "DAS Conformance Summary" table:
+    After the Document Control header, insert a "DAS Conformance Summary" table:
     * **Contracts:** Is there a dedicated hub? Are schemas explicit? (Status: Explicit / Implicit / Mixed / Missing)
     * **Boundaries:** Are module boundaries enforced? (Status: Enforced / Leaky / Monolithic)
     * **Verification:** Is there a single `verify` command? (Status: Yes / Fragmented / Missing)
@@ -29,8 +29,8 @@
 
 4.  **Output Format:**
     * Provide the full `master_doc.md` content in Markdown.
-    * Ensure the "Conformance Summary" is the first section.
-    * Use "Draft" status for this document.
+    * Begin with the Document Control header required by Governance §4.1, then the "DAS Conformance Summary" as the first body section.
+    * Set `Status: draft` in the header. Keep the table findings separate from the document status.
 
 **Input Data:**
 [PASTE REPO FILE TREE OR GITHUB LINK HERE]

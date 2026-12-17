@@ -39,7 +39,7 @@ def bundle(tmp_path):
 def test_all_original_bytes_are_recovered_without_resampling_baseline():
     catalog, baseline = inputs(ROOT)
     validator.validate(catalog, baseline)
-    assert catalog['standardVersion'] == '1.5.0-beta.1'
+    assert catalog['standardVersion'] == (ROOT / 'VERSION').read_text().strip()
     for source in baseline['sources']:
         original = validator.legacy_source(ROOT, source)
         assert hashlib.sha256(original.encode()).hexdigest() == source['sha256']

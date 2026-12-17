@@ -51,6 +51,8 @@ def build() -> dict:
             artifact_class = "schema"
         elif ".example." in rel or rel.startswith("examples/"):
             artifact_class = "example"
+        elif rel in set(manifest.get("supportingArtifactRefs", {}).values()) or rel.startswith(("guides/", "migration/")):
+            artifact_class = "supporting"
         elif rel.endswith(".md"):
             artifact_class = "normative"
         else:

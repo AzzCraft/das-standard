@@ -9,14 +9,14 @@ This appendix defines minimal, machine-checkable templates for the governed docu
 - **Doc ID:** <stable-prd-id>
 - **Owner:** <owner>
 - **Status:** draft
-- **Governing standard:** Docs as Software (DAS) Standard v1.5.0-beta.1
+- **Governing standard:** Docs as Software (DAS) Standard v1.5.0-beta.2
 - **Last updated:** <YYYY-MM-DD>
 - **Scope:** <product or capability scope>
 - **Parent Master Doc:** <repo-relative canonical Master Doc path>
 
 ### Goals and non-goals
 
-- Goals: <outcomes>
+- Goals: <outcomes> (include source, value, measurement window and how failures or missing observations count)
 - Non-goals: <explicit exclusions>
 
 ### Workflows
@@ -25,7 +25,7 @@ This appendix defines minimal, machine-checkable templates for the governed docu
 
 ### Acceptance criteria
 
-<testable completion criteria>
+<testable completion criteria> (link stable workflow and requirement IDs, assumptions, open decisions, selected scope, sequence and evidence for each delivery stage)
 
 ## Appendix M Headless Surface Note Template
 
@@ -34,7 +34,7 @@ This appendix defines minimal, machine-checkable templates for the governed docu
 - **Doc ID:** <stable-headless-surface-id>
 - **Owner:** <owner>
 - **Status:** draft
-- **Governing standard:** Docs as Software (DAS) Standard v1.5.0-beta.1
+- **Governing standard:** Docs as Software (DAS) Standard v1.5.0-beta.2
 - **Last updated:** <YYYY-MM-DD>
 - **Scope:** <screenless system scope>
 - **Parent Master Doc:** <repo-relative canonical Master Doc path>
@@ -67,7 +67,7 @@ This appendix defines minimal, machine-checkable templates for the governed docu
 - **Doc ID:** <stable-module-doc-id>
 - **Owner:** <owner>
 - **Status:** draft
-- **Governing standard:** Docs as Software (DAS) Standard v1.5.0-beta.1
+- **Governing standard:** Docs as Software (DAS) Standard v1.5.0-beta.2
 - **Last updated:** <YYYY-MM-DD>
 - **Scope:** <module responsibility boundary>
 - **Parent Master Doc:** <repo-relative canonical Master Doc path>
@@ -76,7 +76,7 @@ This appendix defines minimal, machine-checkable templates for the governed docu
 
 ### Public entrypoints
 
-<public commands, APIs, events, or imported interfaces>
+<public commands, APIs, events, or imported interfaces> (for reuse or replacement, see guide §17: artifact, environment, consumer, build/startup/runtime scope, compatibility, in-flight work, failure, cleanup and evidence)
 
 ### Contracts owned / consumed
 
@@ -103,7 +103,7 @@ This appendix defines minimal, machine-checkable templates for the governed docu
 - **Doc ID:** <stable-runbook-id>
 - **Owner:** <owner>
 - **Status:** draft
-- **Governing standard:** Docs as Software (DAS) Standard v1.5.0-beta.1
+- **Governing standard:** Docs as Software (DAS) Standard v1.5.0-beta.2
 - **Last updated:** <YYYY-MM-DD>
 - **Scope:** <operational procedure>
 - **Parent Master Doc:** <repo-relative canonical Master Doc path>
@@ -131,7 +131,7 @@ This appendix defines minimal, machine-checkable templates for the governed docu
 - **Doc ID:** <stable-deployment-doc-id>
 - **Owner:** <owner>
 - **Status:** draft
-- **Governing standard:** Docs as Software (DAS) Standard v1.5.0-beta.1
+- **Governing standard:** Docs as Software (DAS) Standard v1.5.0-beta.2
 - **Last updated:** <YYYY-MM-DD>
 - **Scope:** <deployment or environment scope>
 - **Parent Master Doc:** <repo-relative canonical Master Doc path>
@@ -159,7 +159,7 @@ This appendix defines minimal, machine-checkable templates for the governed docu
 - **Doc ID:** <stable-context-pack-id>
 - **Owner:** <owner>
 - **Status:** draft
-- **Governing standard:** Docs as Software (DAS) Standard v1.5.0-beta.1
+- **Governing standard:** Docs as Software (DAS) Standard v1.5.0-beta.2
 - **Last updated:** <YYYY-MM-DD>
 - **Scope:** <bounded execution context>
 - **Parent Master Doc:** <repo-relative canonical Master Doc path>
@@ -187,7 +187,7 @@ This appendix defines minimal, machine-checkable templates for the governed docu
 - **Doc ID:** <stable-support-note-id>
 - **Owner:** <owner>
 - **Status:** draft
-- **Governing standard:** Docs as Software (DAS) Standard v1.5.0-beta.1
+- **Governing standard:** Docs as Software (DAS) Standard v1.5.0-beta.2
 - **Last updated:** <YYYY-MM-DD>
 - **Scope:** <support or handoff boundary>
 - **Parent Master Doc:** <repo-relative canonical Master Doc path>
@@ -215,7 +215,7 @@ This appendix defines minimal, machine-checkable templates for the governed docu
 - **Doc ID:** <stable-addendum-id>
 - **Owner:** <owner>
 - **Status:** draft
-- **Governing standard:** Docs as Software (DAS) Standard v1.5.0-beta.1
+- **Governing standard:** Docs as Software (DAS) Standard v1.5.0-beta.2
 - **Last updated:** <YYYY-MM-DD>
 - **Scope:** <normative extension scope>
 - **Parent standard:** Docs as Software (DAS) Standard

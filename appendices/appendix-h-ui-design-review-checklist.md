@@ -20,7 +20,7 @@ The checklist is split into:
 | Design system governance | Token contract is versioned and consumed from the canonical source (no drift between design and code) | Token values drift between design and code; ad-hoc overrides proliferate; “incubator” tokens never expire | P0 | Partial | Pin token package + review token diffs; enforce incubator namespace + expiry; run visual regression on token changes (often in `verify --full`) |
 | Semantic colors & CTA hierarchy | Primary/Secondary/Tertiary/Danger semantics are consistent across screens | “Confirm” for delete uses primary color; multiple “primary” CTAs in same region | P0 | Partial | Component API constraints + snapshot tests; manual review for semantics |
 | Readability / contrast | Text, icons, borders meet contrast baseline; placeholders are visible | Low contrast grey-on-grey; placeholder nearly invisible | P0 | Yes | Token contrast script + axe checks (color contrast) |
-| Accessibility | Keyboard navigation works; focus states visible; modals trap focus; Esc/close behavior; screen reader labels | Focus lost; cannot tab to controls; icon-only buttons without aria-label | P0 | Yes | Playwright/Cypress + axe-core; dedicated keyboard tests |
+| Accessibility | Keyboard navigation works; focus states visible; modals trap focus; Esc/close behavior; screen reader labels | Focus lost; cannot tab to controls; icon-only buttons without aria-label | P0 | Partial | Playwright/Cypress + axe-core; dedicated keyboard tests |
 | States & feedback | Each critical screen covers Loading/Empty/Error/Permission states with consistent components | “Static screenshot” feeling; missing skeleton/empty state; errors only via toast | P0 | Partial | UI Spec Appendix coverage check + E2E state tests (mocked APIs) |
 | AI-native states & feedback | AI screens distinguish Loading vs Thinking, cover Streaming/Repairing/Needs-confirmation, and provide cancel/retry | Generic spinners; no progress; streaming breaks usability; no recovery path | P0 | Partial | Enforce via UI Spec coverage + E2E state tests; manual review; see §6.7 |
 | Citations / references | Citations render consistently and are linkable/previewable per the citation contract (§4.4.9), including `integrity.status` handling | Backend emits `[doc_1]` labels UI cannot resolve; broken links; inaccessible tooltips; raw markers leak | P0 | Partial | Contract tests + UI renderer unit tests/E2E; spec-defined interactions in Appendix D; graceful fallback for `partial/invalid` |
@@ -33,7 +33,7 @@ The checklist is split into:
 | Data credibility (dashboards) | Units, definitions, time window, and totals are correct and non-misleading | KPI shown as percent when should be count; pie chart ≠ 100% | P0 | Partial | Unit tests for data transforms; manual review for semantics |
 | Review artifacts | Design/fixtures use synthetic data and cover edge cases | Repeated sample rows cause “duplicate data bug” confusion | P1 | Partial | Fixture lints; manual review checklist |
 | Testability hooks | Critical interactions have stable `data-testid` selectors | Unstable selectors; missing hooks for E2E | P0 | Yes | Lint/check in UI Spec + E2E test harness |
-| Design-to-code traceability | Screen IDs (`UI-###`) map to named frames in the design source of truth | Figma links rot; designs change without code noticing | P1 | Yes (advanced) | `scripts/verify/design` checks design source (e.g., Figma API) for frames referenced in Appendix D |
+| Design-to-code traceability | Screen IDs (`UI-###`) map to named frames or stable locations in an approved, version-pinned alternative design baseline (S16) | Design links or locators drift; designs change without code noticing | P1 | Yes (advanced) | `scripts/verify/design` checks the approved source revision and locators referenced in Appendix D; a design API is optional |
 | Visual contract (atomic components) | UI kit component states defined in the spec exist as stories and are snapshotted in CI | “Should” becomes “never”; subtle component regressions ship unnoticed | P0 | Yes | Storybook (or equivalent) + snapshot baselines; run on PR when UI kit changes, otherwise in `verify --full`/nightly |
 | Visual regression | Critical screens have baseline screenshots and are protected from accidental drift | Unreviewed UI drift; spacing changes unnoticed; flakiness causes gate fatigue | P1 | Yes | Visual regression tool (Playwright snapshot/Percy/etc.); prefer `verify --full` + path-based triggers to control cost |
 
@@ -44,10 +44,10 @@ A repo with user-facing UI SHOULD include the following across its `verify` tier
 **Fast / PR gate (`verify`)**
 1) Boundary + lint (JS/TS + styles). Token enforcement applies per §4.5.1 and the project profile.
 2) Unit tests for UI logic and state.
-3) Accessibility checks (axe) on critical flows (keyboard + labels + focus + contrast).
+3) Accessibility checks (axe) on critical flows (keyboard + labels + focus + contrast). Record automated scans, actual browser keyboard/focus checks, and human or assistive-technology judgments separately; label checks not run as such. Automated scans and agent judgments do not substitute for required human or assistive-technology evidence, and a passing scan alone does not establish WCAG conformance.
 4) Minimal E2E smoke for critical workflows, traceable to the UI Spec Appendix (Appendix D).
 
 **Full / nightly or pre-release (`verify --full`)**
 5) **UI kit visual contract** (when a UI kit exists): stories + snapshot baselines for all spec-defined component states.
 6) Screen-level visual regression for critical screens or high-trust surfaces.
-7) (Advanced) Design-to-code traceability check (UI-### ↔ named design frames) to detect orphaned specs.
+7) (Advanced) Design-to-code traceability check (UI-### ↔ stable locators in the approved, version-pinned frame or alternative baseline) to detect orphaned specs.

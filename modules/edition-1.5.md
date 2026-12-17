@@ -1,6 +1,6 @@
 # DAS 1.5 normative additions
 
-Effect: **normative**. Edition: `1.5.0-beta.1`. Lifecycle: **draft / unpublished content candidate**.
+Effect: **normative**. Edition: `1.5.0-beta.2`. Lifecycle: **draft / unpublished content candidate**.
 
 This file is the single author for the new edition's requirements. Chapter 13 of
 [SPECIFICATION.md](../SPECIFICATION.md#edition-1-5) is its generated reading view.
@@ -384,7 +384,7 @@ projectId、changeId 和完整 taskKey 的权威分配不得在对象删除、�
 
 意图、行为变更、设计取舍、执行计划可内嵌或引用，不要求固定四个文件。实质变更目标/范围/合同/责任/验收义务时新建 Task 并保留 lineage；非实质澄清可增 revision。失败重试增 attempt；同一义务完成后返工增 cycle。
 
-父 Change active 时可按规则返工；closing 要先撤回关闭准备；closed/cancelled/superseded 后通过关联新 Change 承接。行政误关闭撤销沿用  §4.1 的窄例外：仅适用于能够证明无部署、无迁移、无外部依赖影响的误关闭，并核对该关闭是否已被后续资格或动作消费。存在外部影响、真实返工需求或事实不明时，通过后继 Change 处理。符合例外时由独立有权主体批准，追加 `closureRescinded`、保留原关闭事件并更新状态代次；不得改写原义务、原结果或把取消/替代包装成行政误关闭。
+父 Change active 时可按规则返工；closing 要先撤回关闭准备；closed/cancelled/superseded 后通过关联新 Change 承接。行政误关闭撤销仅适用本节的窄例外：仅适用于能够证明无部署、无迁移、无外部依赖影响的误关闭，并核对该关闭是否已被后续资格或动作消费。存在外部影响、真实返工需求或事实不明时，通过后继 Change 处理。符合例外时由独立有权主体批准，追加 `closureRescinded`、保留原关闭事件并更新状态代次；不得改写原义务、原结果或把取消/替代包装成行政误关闭。
 
 父 Change 的当前状态、受批准任务集合、任务集合摘要、关闭义务与状态代次属于受保护权威，不能从可编辑子任务列表即时推定。进入 closing 时固定当前任务集合及关闭条件，禁止并发新增、删除任务或开启返工周期；已纳入关闭计划的在途任务只可按明确许可继续结算。普通 closed 提交须在同一受保护事务内核对状态代次、完整任务集合、各必需任务当前 cycle 的有效完成、Change 级验收及不存在未决副作用。任务完成、返工和关闭使用同一串行化边界，避免“检查全部完成之后又新增任务”。取消、被替代和行政终止保留独立终态，不计作合规成功；实质缩减目标须按新 Change/Task 及 lineage 承接，不能删掉失败任务来关闭原义务。
 

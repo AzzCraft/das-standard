@@ -1,0 +1,180 @@
+# Author history and reviewed current revisions
+
+Current normative authors retain their existing paths. `migration/legacy/v1.4.0/` contains the 17 exact original sources bound by `legacy_normative_baseline.json` and the validator’s independent baseline pin. These archival bytes are validation inputs, not current navigation or a second normative author. Missing history is an error; it is never reconstructed from current text.
+
+`tests/compat/v1.5.0-beta.1/standard-content.zip` freezes the complete 122-member Beta1 content candidate produced before Beta2 author changes, from local source commit `021fa0e98feb1bc3a46974254e4f4557f58082c9`. Its independent SHA-256 is `7cd12a2d23ba3003fc6ac2692ccbd5363e174861077d13b0bf7ecad98181c2b3`; its snapshot SHA-256 is `14127d57dd2030a44db8abe3b16e3fcf8cbe9acc8790cc2255578a785a963b22`. This is historical candidate evidence, not a published release or qualification.
+
+## ST02 — 1.5.0-beta.2
+
+Author: [Appendix H](../appendices/appendix-h-ui-design-review-checklist.md). Change H.2 Accessibility from Yes to Partial and clarify the separation of automated scans, real browser keyboard/focus checks, and human or assistive-technology evidence in H.3. S16 and A27.8 already carry that distinction. Existing leaf IDs, owners, obligation strengths and activation conditions remain unchanged. Unrun checks are not passes and a scan alone is not WCAG conformance.
+
+Original normalized body SHA-256: `8a0625fb9e228e7583be609eff4d4dc5978dc76208f3a6e37ee0ed91c238add1`. Reviewed current normalized body SHA-256: `5750e438af3bd60d93aeed0b6e0f175c87c575d6461467594fd313cb642290f7`. The validator independently pins the exact new body; further changes, even in this file, require another reviewed revision.
+
+## Q03 — reviewed Beta2 corrections, 2026-12-14
+
+This revision implements the confirmed conflicts from the 2026-12-13 comments review and PR11 audit. It is a change to the **current Beta2 candidate**, not a reinterpretation of Beta1. All 17 original authors, the complete Beta1 archive, their independent pins, historical IDs and owners remain unchanged. The original ST02 record above describes only that earlier revision.
+
+### Decisions and scope
+
+- DEC01 / ST11: correct the L0 overview to the existing detailed MUST for applicable Tier 0/1 deterministic replay; do not relax the detailed requirement to match a weaker summary. Separately, ST18 retains the existing MUST for critical HFVI deterministic replay and required keyframe evidence, under its own actual applicability.
+- DEC02 / ST12: provide the full verification entry as MUST, consistent with the detailed main specification. A small repository may run the same checks in fast and full modes; no artificial extra check set is required.
+- DEC03 / ST18: a composite entity with interacting elements has explicit invariants as already required by K.4. General aggregate guidance remains SHOULD, and runtime debug validation remains SHOULD. Merely grouping unrelated elements does not make them a composite entity.
+- DEC04 / ST04, ST14: correct hard-budget, cancellation and unknown-outcome descriptions to existing S10/S13/S14 behavior. Stopping locally does not prove a remote business result. Reconciliation and cleanup require bounded resources and applicable authority; no rekeying, budget reset or unlimited cleanup exception is created. Include the glossary as a **supporting navigation summary** with authoritative clause links, not a second normative author.
+- DEC13 / ST06: Tier 2 still means byte-identical repeated output. Live-service checking is a separate, approved, bounded and isolated activity; its precautions are not conditional on being Tier 2. Tier 0/1 default offline BDD and their distinct replay obligations remain intact. The two existing leaf IDs retain their historical `tier2-` spelling for identity continuity; their current applicability now names the real activity.
+- ST15: ordinary shared scoring remains shared and locally runnable. The existing S17 sealed-evaluation path runs in an authorized isolated evaluator and can withhold protected references; a developer cannot declare a result qualified by selecting a fact. Authorized applicability and sealed-path obligations remain separate.
+- ST03 (existing S16): all applicable UI work retains a UI Spec, with depth proportional to complexity. A version-pinned approved design source can be an interactive prototype or an approved alternative. Prototype-specific links and exports apply when an interactive prototype is actually the baseline; they do not force a fictitious prototype onto every UI.
+- ST13: correct Governance references and document lifecycle vocabulary; RFC decision outcome stays distinct from document status. Add the required governing-standard field without adding a second RFC owner role.
+- METHOD-07/08 and ST19: link scenarios to both W and FR; distinguish test substitutes, real boundaries and expected-result reasoning. These author corrections do not implement the complete trace parser, independent test collection or all product scenarios.
+- ST22: correct the import-linter example for the declared 2.5.2 parser: named unique contracts with explicit types; verify legal imports and two real illegal dependency cases.
+- ST14: Appendix L preserves the SHOULD to emit a report. When one is emitted, expected/executed/artifact-count fields are MUST as already required in the main specification. Canonical and advertised registry/snapshot duties retain their actual MUST condition; broader recommendations remain SHOULD.
+
+DEC05–DEC11 proposals were not adopted by the Q03 correction batch. Later candidate decisions are recorded below with their own scope. No new universal DDD, product-line, process-engine, AI-threshold or database-migration platform is mandated. The existing 136 acceptance cases remain their own execution denominator.
+
+### Exact catalog semantic changes
+
+All 2,723 current requirement IDs and owners are preserved. Exactly 20 existing fields differ from the frozen Beta1 semantic catalog: 12 strengths and 8 applicability expressions. The history test lists the exact old and new values; all other semantic fields still compare exactly. Conditions below are physical applicability facts, not check results or permissions. Missing facts stay unknown; a false preview is not an authorized exemption.
+
+| Requirement | Field | Previous | Current Beta2 |
+| --- | --- | --- | --- |
+| `das.ai-runtime-evaluation.data.no-private-only-success` | `activation` | `{"op":"fact","key":"activity.eval_success_criteria"}` | `{"op":"all","args":[{"op":"fact","key":"activity.eval_success_criteria"},{"op":"fact","key":"evaluation.ordinary_shared"}]}` |
+| `das.ai-runtime-evaluation.data.shared-scoring-artifact` | `activation` | `{"op":"fact","key":"activity.shared_scoring_logic"}` | `{"op":"all","args":[{"op":"fact","key":"activity.shared_scoring_logic"},{"op":"fact","key":"evaluation.ordinary_shared"}]}` |
+| `das.architecture-modularity.bdd.tier2-cost-controls` | `activation` | `{"op":"all","args":[{"op":"fact","key":"activity.bdd_scenario"},{"op":"fact","key":"scenario.tier_2"}]}` | `{"op":"all","args":[{"op":"fact","key":"activity.bdd_scenario"},{"op":"fact","key":"scenario.live_service_check"}]}` |
+| `das.architecture-modularity.bdd.tier2-isolated` | `activation` | `{"op":"all","args":[{"op":"fact","key":"activity.bdd_scenario"},{"op":"fact","key":"scenario.tier_2"}]}` | `{"op":"all","args":[{"op":"fact","key":"activity.bdd_scenario"},{"op":"fact","key":"scenario.live_service_check"}]}` |
+| `das.contracts-compatibility.multirepo.no-hidden-success-definition` | `activation` | `{"op":"fact","key":"activity.cross_repo_scoring_contract"}` | `{"op":"all","args":[{"op":"fact","key":"activity.cross_repo_scoring_contract"},{"op":"fact","key":"evaluation.ordinary_shared"}]}` |
+| `das.contracts-compatibility.multirepo.scoring-locally-runnable` | `activation` | `{"op":"fact","key":"activity.cross_repo_scoring_contract"}` | `{"op":"all","args":[{"op":"fact","key":"activity.cross_repo_scoring_contract"},{"op":"fact","key":"evaluation.ordinary_shared"}]}` |
+| `das.governance.verification-release.tooling.report-artifact-count-refs` | `strength` | `SHOULD` | `MUST` |
+| `das.governance.verification-release.tooling.report-executed` | `strength` | `SHOULD` | `MUST` |
+| `das.governance.verification-release.tooling.report-expected` | `strength` | `SHOULD` | `MUST` |
+| `das.governance.verification-release.verify.provide-full-gate` | `strength` | `SHOULD` | `MUST` |
+| `das.interaction.hfvi.hfvi.vis-header-doc-id` | `strength` | `SHOULD` | `MUST` |
+| `das.interaction.hfvi.hfvi.vis-header-governing-standard` | `strength` | `SHOULD` | `MUST` |
+| `das.interaction.hfvi.hfvi.vis-header-interaction-profile` | `strength` | `SHOULD` | `MUST` |
+| `das.interaction.hfvi.hfvi.vis-header-owner` | `strength` | `SHOULD` | `MUST` |
+| `das.interaction.hfvi.hfvi.vis-header-parent-master-doc` | `strength` | `SHOULD` | `MUST` |
+| `das.interaction.hfvi.hfvi.vis-header-scope` | `strength` | `SHOULD` | `MUST` |
+| `das.interaction.hfvi.hfvi.vis-header-status` | `strength` | `SHOULD` | `MUST` |
+| `das.interaction.hfvi.hfvi.vis-header-updated` | `strength` | `SHOULD` | `MUST` |
+| `das.interaction.standard-ui.ui.ambiguous-behavior-enough-exported-images` | `activation` | `{"op":"all","args":[{"op":"any","args":[{"op":"fact","key":"surface.ui"},{"op":"fact","key":"surface.hfvi"}]},{"op":"fact","key":"activity.ui_spec_doc"},{"op":"fact","key":"ui.behavior_ambiguous_in_words"}]}` | `{"op":"all","args":[{"op":"any","args":[{"op":"fact","key":"surface.ui"},{"op":"fact","key":"surface.hfvi"}]},{"op":"fact","key":"activity.ui_spec_doc"},{"op":"fact","key":"ui.behavior_ambiguous_in_words"},{"op":"fact","key":"design.interactive_prototype_baseline"}]}` |
+| `das.interaction.standard-ui.ui.ambiguous-behavior-prototype-link` | `activation` | `{"op":"all","args":[{"op":"any","args":[{"op":"fact","key":"surface.ui"},{"op":"fact","key":"surface.hfvi"}]},{"op":"fact","key":"activity.ui_spec_doc"},{"op":"fact","key":"ui.behavior_ambiguous_in_words"}]}` | `{"op":"all","args":[{"op":"any","args":[{"op":"fact","key":"surface.ui"},{"op":"fact","key":"surface.hfvi"}]},{"op":"fact","key":"activity.ui_spec_doc"},{"op":"fact","key":"ui.behavior_ambiguous_in_words"},{"op":"fact","key":"design.interactive_prototype_baseline"}]}` |
+
+### Independently reviewed current source pins
+
+Only declared edition metadata and generated tails are normalized. The previous H pin includes ST02; other previous pins are the original normalized author pins. The original historical pins remain independently enforced in the frozen baseline. Further edits need another reviewed revision; changing a manifest hash alone cannot authorize them.
+
+| Current author | Previous reviewed SHA-256 | This reviewed SHA-256 |
+| --- | --- | --- |
+| `DAS_GOVERNANCE_COLLABORATION.md` | `49bd8815ab6017f0561d4f9afa5ddcb66178b701dba0d49c441c51be9b036a3a` | `c8bd5252254e95dc896d4e36799078225145cc09ac0b6c2b53e1269859734554` |
+| `SPECIFICATION.md` | `9d8170f669fcd7f15312183e985a336d7ce82937a76e41883fa0a8a994e41d2d` | `f5eecf96dfa262f6cb36a159462012699db4bd3d790bcc110e82623a9d2b4b6a` |
+| `appendices/appendix-c-project-master-doc-template.md` | `2ea034e4091b8b0ae52497526f1078dea324625f37c2d9ac1d284046118880f3` | `5026cd0689794a3e07f39c99dce7d4885092ade0e23d37b1c3d1722e4355f727` |
+| `appendices/appendix-d-ui-spec-appendix-template.md` | `f4c7a497968c3db446d27e2a84322b3cfef203235b0c22620382da7cf99d3189` | `24d7899dd658b1932f5639a33a2e21ff8b85759a889920f073ab114759e5c56c` |
+| `appendices/appendix-e-multi-repo-contract-driven-standard.md` | `454edb5c34e45903b6e80d7c67952f69867be2a69f0e71254b043e39509baa3e` | `67436c2ad1d6b4d5f7aa8998b0b8353ec9603497bbd09ebfe1f0f0a3dd686d4e` |
+| `appendices/appendix-g-ai-product-engineering-principles-addendum.md` | `ebd8d774047414c4dfaeac2e935bbbc82e3225b5563778a3b2064501a3dcbc87` | `04e61594f7d892504db2c0d3c9d4c0541c65fde8c2fa306e71213593f83bd41f` |
+| `appendices/appendix-h-ui-design-review-checklist.md` | `5750e438af3bd60d93aeed0b6e0f175c87c575d6461467594fd313cb642290f7` | `6fc10845763fb406bfca2b6496d471febcb8673f673fbd3a43d20b18862544db` |
+| `appendices/appendix-j-bdd-scenarios-verification-playbook.md` | `c3bfab6cf5b4b9ab3a74a3699e184d21818c5ec38166793aa3b09ef3efd99d6c` | `83b6cedd5bbe10e87c353da2b33311a079cc009c79111cdc9b7e19b03494cb75` |
+| `appendices/appendix-k-hfvi-vis-template.md` | `c184d42790ac882be868add0b3cd21d848e5567106c270346defa51bb454fef3` | `031758ac16f178b750ec34782b3053b6931f1e7c35260e15a136997c77c0ea6a` |
+| `appendices/appendix-l-tooling-standard.md` | `ed54539b573babbb0e5a3152ed86aef6d809ddf1585c8a1eae7ea6ad67565f26` | `336a4933870722d7f74195accf06aa02a8a2ded0b73b7ab1ed81bd4757305386` |
+| `modules/edition-1.5.md#s14` | `a38ddb828750cd272db1e094bd05977e59d30ac03e7236a00273ff7baf0b23ff` | `bfdb001348f9f2b67a8aaf9a40a989ca4ac3bf46bd4e74113c6ce4391ae6de1f` |
+
+The S14 group change only corrects its mistaken §4.1 reference to the existing narrow exception in that same section. It does not widen the exception. `standard_manifest.json` includes `glossary.md` as supporting; declared supporting references take precedence over filename heuristics when classifying snapshot artifacts.
+
+Catalog schema 3.0.0 and the existing exchange shapes remain usable because their structures have not changed. **Semantic equality with Beta1 is not claimed.** New Beta2 content digests must be propagated to real consumers, and the current candidate requires fresh execution evidence. Old local R02/R03 build evidence does not qualify these new bytes. Formal version compatibility and publication approval remain separate gates.
+
+## DEC05 — boundary meaning and identity continuity (2026-12-14)
+
+Candidate decision for METHOD-01-A, following the user's instruction to continue Beta2 development. The four existing recommendations retain their stable IDs, normative owner, applicability class and SHOULD strength because they still concern explaining implementation boundaries and their relationship to domain responsibility. Their Beta1 text is not retroactively reinterpreted. The old catalog and content ZIP retain the original interpretation. This is an explicit candidate revision, not publication approval.
+
+| Stable ID (under `das.architecture-modularity`) | Beta1 interpretation | Beta2 candidate interpretation |
+| --- | --- | --- |
+| `domain.boundary-context-owner-record-contract` | Repo/module should correspond to a bounded context | Explain the business context or technical responsibility; business context retains owner, data authority and public contracts |
+| `domain.unjustified-boundary-merge-or-formalize` | Missing context rationale suggests merging or formalizing a context | Missing business **or technical** rationale suggests merging or justifying the actual boundary; a justified technical module is not suspect merely for lacking domain semantics |
+| `ddd.monolith-context-module` | Prefer one module per context in a modular monolith | Document one or more implementing modules per context; public entries remain required |
+| `ddd.multi-repo-primary-context` | Prefer one primary context per repo | State the repo's primary responsibility and implemented contexts; multiple isolated contexts are permitted |
+
+One context spanning modules and multiple contexts sharing a repo are MAY permissions, not additional universal artifacts or obligations. `ddd.multiple-context-sdmm` retains its exact MUST sentence, activation and meaning. Existing public entrypoints, no deep imports, acyclic dependencies, data ownership and no backdoor writes retain their original force. The `ddd.shared-code-scoped` MUST and `ddd.no-shared-domain-logic` SHOULD remain; the Shared Kernel example explains a deliberately coordinated, limited exception to the recommendation, without permitting private data writes.
+
+The second recommendation's physical condition changes explicitly from `boundary.no_context_rationale` to `boundary.no_responsibility_rationale`, meaning neither a business nor technical rationale is documented. Missing facts remain unknown. Its conjunction with `activity.repo_or_sdmm_boundary` is unchanged. All other four-ID semantic fields and the unchanged isolation MUST are preserved. This condition is the sole additional catalog field change after Q03 (21 total: 12 strengths, 9 activations); the four textual revisions are retained in this table and current source fragments.
+
+Author locations: SPECIFICATION §12.1; Appendix I.3–I.4; Appendix C §2.3. The existing Master template carries implementation mapping, owner, system of record, public write entry, technical-module rationale and optional shared-model notes. Filled examples in `guides/domain-behavior-and-reuse.md` §1.1 cover same-repo isolation, a multi-module context, a technical library, an agreed small shared model and an invalid private-data write. This does not require a new DDD engine or service decomposition.
+
+### DEC05 reviewed author pins
+
+| Current author | Previous reviewed SHA-256 | DEC05 SHA-256 |
+| --- | --- | --- |
+| `SPECIFICATION.md` | `f5eecf96dfa262f6cb36a159462012699db4bd3d790bcc110e82623a9d2b4b6a` | `d010337d5f00051695c59cd2424ae8aac7ffe40802b0439f720ed6e49bab2932` |
+| `appendices/appendix-i-ddd-playbook.md` | `6e60b06f14f52e054dfb9799185919212f7edb6d870eda66f2342d9b485d6d05` | `249011de85d41f1d45345dbb77063187132bd976689a4f46ac2c0abacaab546d` |
+| `appendices/appendix-c-project-master-doc-template.md` | `5026cd0689794a3e07f39c99dce7d4885092ade0e23d37b1c3d1722e4355f727` | `03b4c49209bfbb3231645bbbfd4c8e8c9b3c763258a8b66e2de02c5fde9e090c` |
+
+## 2026-12-15 · Appendix G I4a clarification
+
+The existing `das.governance.verification-release.integration.browser-smoke-or-api-rationale`
+still applies to an integration harness with a user-facing UI. Its MUST covers
+the choice for each workflow. Browser smoke remains the recommended method.
+The documented API alternative requires an advance rationale and leaves
+UI-specific obligations in place. No ID, strength, owner or activation changed.
+The two sentences resolve the former combined MUST label and SHOULD body.
+The Appendix G SHA-256 changed from `04e61594f7d892504db2c0d3c9d4c0541c65fde8c2fa306e71213593f83bd41f` to `33c15cca6238b7001d09339ba87a740b7b928d20abda4aa7bcdd511c1b7b4936`.
+See the [worked example](../guides/domain-behavior-and-reuse.md#10-ui-and-headless).
+
+## 2026-12-15 · DEC02 scope in §6.6
+
+§10.1 requires both modes. §6.6 now recommends when to schedule slow
+frontend checks. The existing `slow-full-mode` SHOULD applies to scheduling
+only. Its surface, applicability and strength stay unchanged. The normalized
+SPECIFICATION body moves from `d010337d5f00051695c59cd2424ae8aac7ffe40802b0439f720ed6e49bab2932` to `28c05c7b4fb8b697f6589559032ac73babc3eb31b6771233769f3a8d368b6c62`.
+
+## 2026-12-15 · PRD and Master guidance
+
+Informative prompts now distinguish an approved rule, assumption, change
+scope and measured result. Existing field names, controls and governed
+placeholders are unchanged. Appendix M uses its reversible version header
+normalization. See the [example](../guides/domain-behavior-and-reuse.md#15-prd).
+
+| Author | Previous body SHA-256 | Revised body SHA-256 |
+| --- | --- | --- |
+| `appendices/appendix-c-project-master-doc-template.md` | `03b4c49209bfbb3231645bbbfd4c8e8c9b3c763258a8b66e2de02c5fde9e090c` | `998784bdbb3e4a89fd7f58026dc6fbd89e0844a6a8bb0248c1e0b3582e104c28` |
+| `appendices/appendix-m-doc-family-governance-and-module-doc-templates.md` | `752d1c30dd525f0e592a6d8dee17020ecdf6f8b348dced71803c2c42ee6b06c6` | `738185c1ccf22bbb96b51eff9352bf65e9401a4ef5c1b4e50b7d016375185f53` |
+
+## 2026-12-15 · document status, release snapshots and contract examples
+
+ST13 aligns the reverse-engineering prompt and the deprecation marker with
+the existing header vocabulary. ST14 separates the canonical snapshot duty
+in §10.8 from the L.9 mirror recommendation and provenance requirement.
+ST16 qualifies legacy field handling with S06 and S07, and distinguishes
+drafts, deployment, stable publication and activation for each message
+direction. ST15 illustrates the existing S17 evaluation boundary. No ID,
+owner, strength, activation or historical fixture changes in this revision.
+
+Reviewed normalized source digests for this correction follow.
+
+- `DAS_GOVERNANCE_COLLABORATION.md` — `2b80175929e71586f3a0c46a139a383e7b3bdb93c1f27f1e3a1f3e977b09431b`
+- `appendices/appendix-l-tooling-standard.md` — `10ce37fb0c218f992f86fe38627656cf255ac9cb818ecba0fb5d4d647931ec93`
+- `SPECIFICATION.md` — `4a3d96581062cbd5e9f277f932ec31e4e0a6dca260d9d1871441a91391a05ebf`
+- `appendices/appendix-c-project-master-doc-template.md` — `74856bdc2e5ce44e9eaf95edfc87b939b3103cb84a96ab18d9aec5c04dde9f66`
+- `appendices/appendix-e-multi-repo-contract-driven-standard.md` — `569cf301b69273ef75255185e64c97fc28e3d00e3675262b62fea35e72924673`
+- `appendices/appendix-g-ai-product-engineering-principles-addendum.md` — `a841c08a983ca5b8aaa121a76745306462b7eff9e424c573da6b1a5d6723e64d`
+
+## 2026-12-15 · DEC06–11 candidate disposition
+
+The Beta2 draft selects informative guidance and optional template prompts. A project can select a concrete claim in its approved plan. Existing obligations and approval boundaries still apply. A prompt alone neither activates a gate nor grants qualification. Any stronger general obligation remains a proposal for maintainer review. No new sections 13.22/13.23, catalog IDs, strength or activation changes are introduced. Older projects need no new fields.
+
+| Decision | Trigger and rationale | Selected scope and evidence in [the guide](../guides/domain-behavior-and-reuse.md) |
+| --- | --- | --- |
+| DEC06 | A consumer relies on a reuse or replacement claim. An import alone cannot establish runtime safety. | §17 and Appendix M select artifact, environment, phase, in-flight work, failure and cleanup. Measure the declared consumer only. |
+| DEC07 | Configuration changes exercised behavior. A legal alternative may differ from the accepted instance. | §18 and Appendix C give a versioned example with dependencies, cardinality, exclusions, unknowns and observed selection. Guidance suffices. |
+| DEC08 | A model runs or generates output. A diagram alone says nothing about executable semantics. | §19 owns shared version, supported subset, hand edits and evidence. Use the relevant process, decision or generation branch. |
+| DEC09 | An approved plan depends on an AI judgment, including upstream filtering before human confirmation. | §20 explains independent references, preset criteria and fallback under §13.17. An advisory suggestion alone does not trigger a new gate. |
+| DEC10 | A transfer may change data meaning. Expand/contract or matching counts alone cannot detect value loss. | §21 owns the migration record referenced by Appendix C. Compare independent expectations and preapproved losses. |
+| DEC11 | Write ownership or recovery changes. Reopening an old snapshot may discard new writes. | §22 extends the same record with paused and continuous options, cutover, history and RPO/RTO. No universal CDC or zero-loss requirement. |
+
+Verification uses the existing edition-history checks, generated plans, consumer examples and the delivery repository’s finite model, evaluation and migration tests. The latter illustrate selected contracts only.
+
+Reviewed normalized template bodies (prior → current)
+
+- `appendices/appendix-c-project-master-doc-template.md` — `74856bdc2e5ce44e9eaf95edfc87b939b3103cb84a96ab18d9aec5c04dde9f66` → `6c7439eb8ea197d469b71eeb07464b5ddd6528fc15b88bbdd78ea3212a362893`
+- `appendices/appendix-m-doc-family-governance-and-module-doc-templates.md` — `738185c1ccf22bbb96b51eff9352bf65e9401a4ef5c1b4e50b7d016375185f53` → `d8c430b94ed12d77fa384152c7e790f8b5dc5f34d3409e00c600f0884214356e`
+
+## Identity and generation
+
+Historical navigation unit hashes identify original 1.4 carriers. Current requirement fragments, current generated reading views and the content snapshot identify current author bytes. They serve different purposes and must not be substituted for one another. Only declared governing version/date metadata and generated tails are normalized. Current SPECIFICATION and Context Pack prefixes are rendered from the checked current authors; historical bytes do not overwrite them.
+
+The catalog schema remains 3.0.0. Compatibility fixtures retain their own edition identity. Beta2 remains draft, unpublished and qualification-ineligible until the separately required product and release evidence exists.

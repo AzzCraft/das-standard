@@ -52,7 +52,7 @@ Non-goals:
 
 When behavior is hard to describe in words:
 
-- **MUST:** Link the interactive prototype (`{{FIGMA_OR_PROTOTYPE_URL}}`) **and** embed enough exported images to disambiguate behavior.
+- **MUST:** For an approved interactive-prototype baseline, link the interactive prototype and embed enough exported images to disambiguate behavior. For an approved alternative baseline under S16, link its fixed version/digest and stable locator and provide the state/interaction descriptions needed to disambiguate behavior; an unavailable prototype or frame ID is not fabricated.
 - **SHOULD:** Prefer **annotated PNGs** for key states.  
 - **MAY:** Include a short **GIF/MP4** (5–20s) for interactions/animations that require motion to understand.
 - **MUST:** All embedded visuals MUST use **scrubbed / synthetic data**. No production PII.
@@ -78,10 +78,10 @@ Recommended file naming:
 
 | Screen ID | Name | Surface | AI interaction mode | Route ID | Primary workflow(s) | Feature ID(s) | Design link | Notes |
 |---|---|---|---|---|---|---|---|---|
-| `UI-001` | `{{SCREEN_NAME}}` | `web|h5|admin|mobile` | `static|streaming|async_job|optimistic` | `{{ROUTE_ID}}` | `W1, W3` | `F-001` | `[[FIGMA_FRAME_LINK]]` | `{{NOTES}}` |
+| `UI-001` | `{{SCREEN_NAME}}` | `web|h5|admin|mobile` | `static|streaming|async_job|optimistic` | `{{ROUTE_ID}}` | `W1, W3` | `F-001` | `[[APPROVED_DESIGN_LOCATION]]` | `{{NOTES}}` |
 
 Notes:
-- **MUST:** Every Screen ID (`UI-###`) MUST correspond to a named Frame in the design source of truth. Prefer durable frame links over free-form URLs.
+- **MUST:** Every Screen ID (`UI-###`) MUST correspond to a named Frame or a stable location in an approved, version-pinned alternative design baseline. Record its version/digest and locator; for example an approved UI Spec revision plus `#screen-orders`, rather than a fabricated frame ID (S16).
 - **AI interaction mode values:** `static` (no user-facing AI), `streaming` (incremental output), `async_job` (long-running job/poll), `optimistic` (optimistic local updates with rollback).
 - **SHOULD (advanced):** Automate this via the design-to-code traceability check described in §6.6 (detect orphaned specs and rotting links).
 

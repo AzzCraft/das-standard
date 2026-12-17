@@ -19,7 +19,7 @@ A governed repo MUST pin the exact toolchain used by `verify` via a tooling lock
 - and, when local copies of the standard/policy packs exist, the originating snapshot ref and mirror purpose.
 
 ### Verify registry
-A repo with multiple governed gates SHOULD keep a machine-readable verify registry so suites and dashboards do not infer semantics from CI job names.
+A repo with more than one governed gate, or gates differing in cadence, enforcement class or expected artifacts, MUST publish a machine-readable verify registry under §10.3.1; suites and dashboards should consume it rather than infer semantics from CI job names.
 
 ### Verify report
 Governed verify runs SHOULD emit a machine-readable report that records mode, build ref, toolchain pins, per-gate outcomes, and artifact refs.
@@ -34,7 +34,7 @@ When standard/factory/verify runtime/policy packs are split across repos, a suit
 When standard, factory, verify runtime, policy pack, or orchestration tooling are versioned separately, a machine-readable closure manifest is required so release-critical flows do not drift.
 
 ### Release snapshots
-Canonical standard releases and governed mirrors SHOULD be consumable as immutable snapshots rather than only as ad-hoc document drops.
+Canonical standard releases MUST be consumable as immutable snapshots (§10.8). Governed mirrors SHOULD also be consumable as immutable snapshots and MUST reference their originating snapshot (L.9).
 
 ## L.3 Pinned reference rules
 
@@ -85,30 +85,30 @@ Pre-release flows SHOULD validate both artifacts together.
 
 ## L.7 Verify registry and verify report rules
 
-A governed verify registry SHOULD declare, per gate:
+A governed verify registry MUST declare, per gate, the fields required by §10.3.1 and `verify_registry.schema.json`:
 
 - `gateId`
 - gate kind
 - cadence
 - enforcement class
 - command
-- owner(s)
+- owner(s) and scope / touched-surface expectations
 - `failureOnNoResults`
 - expected artifact classes or refs when relevant
 
-A governed verify report SHOULD record, per gate:
+An emitted governed verify report MUST record the required per-gate fields below; emitting the report remains SHOULD under §10.3.2, independently of its required content:
 
 - whether the gate was expected,
 - whether it executed,
 - explicit outcome (`pass|fail|error|skipped|not_run`),
-- artifact count / refs,
-- and any fail-open prevention notes.
+- artifact count; artifact refs SHOULD link the actual evidence,
+- and any applicable fail-open prevention notes SHOULD explain the outcome.
 
 Blocking or source-of-truth gates that expect results MUST fail closed when no results are produced.
 
 ## L.8 Release-package completeness
 
-If a governed release advertises `requiredArtifacts` and `normativeArtifactRefs`, the released bundle MUST physically ship those paths. The release bundle SHOULD also ship:
+If a governed release advertises `requiredArtifacts` and `normativeArtifactRefs`, the released bundle MUST physically ship those paths. Canonical standard releases MUST ship the actual registry and snapshot below (§2.5); other governed releases SHOULD ship them when useful, and MUST ship any paths they advertise as required:
 
 - an actual `verify_registry.json` for the bundle/repo,
 - an actual `release_snapshot_manifest.json`,

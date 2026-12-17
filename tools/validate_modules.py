@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check logical module ownership against the independent pre-migration baseline.
 
-Preserve the independent 1.4 body while adding a single 1.5 normative author.
-Only declared edition metadata and generated, append-only views may differ.
+Preserve frozen historical bytes independently from the current normative author.
+Current changes require an explicit reviewed body pin; metadata stays reversible.
 Complete executable leaf applicability is still a separate migration gate.
 """
 from __future__ import annotations
@@ -36,6 +36,38 @@ ROOT = Path(__file__).resolve().parents[1]
 # baseline needs a separately reviewed update of this pin.
 # Capture pin is immutable; public content-equivalent v1.4.0 blobs are documented in README.md.
 LEGACY_BASELINE_SHA256 = 'd0c337fd2dc69b9343b6ddc500b0c4209947dca5288f3b6a017662abc7081caf'
+# Historical candidates never follow the current generator. These independent
+# pins are reviewed code, not hashes supplied by a candidate's own manifest.
+BETA1_CONTENT_SHA256 = '7cd12a2d23ba3003fc6ac2692ccbd5363e174861077d13b0bf7ecad98181c2b3'
+ORIGINAL_GAME_SHA256 = '76f8033130bf0d8ec4a8782640aca97438f30a461ffe5a72e048fe25f294b362'
+REVIEWED_CURRENT_BODIES = {
+    'appendices/appendix-m-doc-family-governance-and-module-doc-templates.md':
+        'd8c430b94ed12d77fa384152c7e790f8b5dc5f34d3409e00c600f0884214356e',
+    'appendices/appendix-i-ddd-playbook.md':
+        '249011de85d41f1d45345dbb77063187132bd976689a4f46ac2c0abacaab546d',
+    # Explicit Beta2 revisions reviewed in migration/author-history.md; frozen history is unchanged.
+    'DAS_GOVERNANCE_COLLABORATION.md':
+        '2b80175929e71586f3a0c46a139a383e7b3bdb93c1f27f1e3a1f3e977b09431b',
+    'SPECIFICATION.md':
+        '4a3d96581062cbd5e9f277f932ec31e4e0a6dca260d9d1871441a91391a05ebf',
+    'appendices/appendix-c-project-master-doc-template.md':
+        '6c7439eb8ea197d469b71eeb07464b5ddd6528fc15b88bbdd78ea3212a362893',
+    'appendices/appendix-d-ui-spec-appendix-template.md':
+        '24d7899dd658b1932f5639a33a2e21ff8b85759a889920f073ab114759e5c56c',
+    'appendices/appendix-e-multi-repo-contract-driven-standard.md':
+        '569cf301b69273ef75255185e64c97fc28e3d00e3675262b62fea35e72924673',
+    'appendices/appendix-g-ai-product-engineering-principles-addendum.md':
+        'a841c08a983ca5b8aaa121a76745306462b7eff9e424c573da6b1a5d6723e64d',
+    'appendices/appendix-h-ui-design-review-checklist.md':
+        '6fc10845763fb406bfca2b6496d471febcb8673f673fbd3a43d20b18862544db',
+    'appendices/appendix-j-bdd-scenarios-verification-playbook.md':
+        '83b6cedd5bbe10e87c353da2b33311a079cc009c79111cdc9b7e19b03494cb75',
+    'appendices/appendix-k-hfvi-vis-template.md':
+        '031758ac16f178b750ec34782b3053b6931f1e7c35260e15a136997c77c0ea6a',
+    'appendices/appendix-l-tooling-standard.md':
+        '10ce37fb0c218f992f86fe38627656cf255ac9cb818ecba0fb5d4d647931ec93',
+}
+
 MODULE_IDS = {
     "das.core", "das.architecture-modularity", "das.contracts-compatibility",
     "das.ai-runtime-evaluation", "das.interaction.headless", "das.interaction.standard-ui",
@@ -73,7 +105,7 @@ def edition_metadata(root, path):
             35: "This addendum is subordinate to the Docs as Software (DAS) Standard v1.4.0. It extends the standard's deployment and operations guidance without changing the governing conformance, precedence, or verification rules in the main specification."}
     elif path == 'DAS_GOVERNANCE_COLLABORATION.md':
         originals = {7: '- Last updated: 2026-04-06',
-            35: "This addendum is subordinate to the Docs as Software (DAS) Standard v1.4.0. It elaborates the governance guidance in §9.1 and §9.6 without changing the main standard's conformance, precedence, or verification rules.",
+            35: "This addendum is subordinate to the Docs as Software (DAS) Standard v1.4.0. It elaborates the governance guidance in §§9.1–9.2, §9.6, and §9.8 without changing the main standard's conformance, precedence, or verification rules.",
             303: 'Governing standard: Docs as Software (DAS) Standard v1.4.0'}
     elif path == 'templates/prompts/generate_master_doc_from_PRD.md':
         originals = {3: '**Standard:** Docs as Software (DAS) Standard v1.4.0.'}
@@ -88,14 +120,22 @@ def edition_metadata(root, path):
 
 
 def legacy_source(root, source):
-    """Recover old bytes with a deliberately narrow metadata/view allowance.
+    """Read immutable history; never reconstruct missing history from today."""
+    raw = local_file(root, 'migration/legacy/v1.4.0/' + source['path']).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != source['sha256']:
+        raise ValueError('frozen legacy normative body changed: ' + source['path'])
+    return raw.decode('utf-8')
 
-    The independent baseline is never regenerated from the changed body. All
-    original lines (including headings, bullets and conditions) must still hash
-    to that baseline after these exact, reversible edition changes.
+
+def current_source(root, source):
+    """Normalize only exact edition metadata/views, then check the current pin.
+
+    Unrevised sources retain their independent original pin. A reviewed revision
+    permits only its exact body, not arbitrary further changes to that file.
     """
     raw = local_file(root, source['path']).read_bytes()
-    if hashlib.sha256(raw).hexdigest() == source['sha256']:
+    expected = REVIEWED_CURRENT_BODIES.get(source['path'], source['sha256'])
+    if hashlib.sha256(raw).hexdigest() == expected:
         return raw.decode('utf-8')
     path = source['path']
     text = raw.decode('utf-8')
@@ -128,9 +168,24 @@ def legacy_source(root, source):
             raise ValueError(f'undeclared legacy metadata change: {path}:{index + 1}')
         lines[index] = original + '\n'
     text = ''.join(lines)
-    if hashlib.sha256(text.encode('utf-8')).hexdigest() != source['sha256']:
-        raise ValueError(f'legacy normative body changed before extraction: {path}')
+    if hashlib.sha256(text.encode('utf-8')).hexdigest() != expected:
+        raise ValueError(f'current normative body changed without a reviewed revision: {path}')
     return text
+
+
+def validate_author_lineage(root, baseline):
+    raw = local_file(root, 'migration/legacy_normative_baseline.json').read_bytes()
+    if hashlib.sha256(raw).hexdigest() != LEGACY_BASELINE_SHA256 or load(root / 'migration/legacy_normative_baseline.json') != baseline:
+        raise ValueError('independent historical baseline differs')
+    archive = local_file(root, 'tests/compat/v1.5.0-beta.1/standard-content.zip')
+    if hashlib.sha256(archive.read_bytes()).hexdigest() != BETA1_CONTENT_SHA256:
+        raise ValueError('frozen Beta1 content archive differs')
+    game = local_file(root, 'tests/compat/game-supplement/DAS_Game_Supplement.zip')
+    if hashlib.sha256(game.read_bytes()).hexdigest() != ORIGINAL_GAME_SHA256:
+        raise ValueError('original Game supplement archive differs')
+    for source in baseline['sources']:
+        legacy_source(root, source)
+        current_source(root, source)
 
 # Reviewed against the independent 1.4 body, not inferred from the new catalog.
 # The five required fields include independently checkable sub-obligations;
@@ -704,7 +759,7 @@ UI_LEAVES = (
     ('repo-local-ci-verify', '0073', 1162, 'runs locally and in CI', 'MUST', ('activity.frontend_repository',)),
     ('verify-review-loop-fast', '0074', 1166, 'review-loop fast', 'MUST', ('activity.frontend_repository',)),
     ('verify-deterministic', '0074', 1166, 'deterministic', 'MUST', ('activity.frontend_repository',)),
-    ('slow-full-mode', '0074', 1167, 'full mode', 'SHOULD', ('activity.frontend_repository', 'ui.slow_e2e_or_visual')),
+    ('slow-full-mode', '0074', 1167, 'schedule them in the required **full mode** (§10.1) for nightly or pre-release checks', 'SHOULD', ('activity.frontend_repository', 'ui.slow_e2e_or_visual')),
     *[('default-gate-' + name, '0075', line, phrase, 'MUST', ('activity.frontend_repository',))
       for name, line, phrase in (
           ('boundary', 1171, 'Boundary lint'), ('unit', 1172, 'Unit tests'),
@@ -837,7 +892,7 @@ VERIFICATION_LEAVES = (
                            ('contracts', 'contract validation (changed surfaces)'), ('doc-metadata', 'document metadata gates'),
                            ('smoke', 'minimal smoke test set'))],
     ('fast-hermetic-or-documented-stubs', '0124', 1672, 'MUST NOT require external, non-hermetic dependencies unless explicitly documented and stubbed', 'MUST', ('activity.repository_verification',)),
-    ('provide-full-gate', '0125', 1675, 'full gate', 'SHOULD', ('activity.repository_verification',)),
+    ('provide-full-gate', '0125', 1675, 'full gate', 'MUST', ('activity.repository_verification',)),
     ('default-documentation', '0126', 1681, 'well-defined and documented in the Master Doc', 'MUST', ('activity.repository_verification',)),
     ('convenience-wrappers', '0126', 1682, 'convenience wrappers', 'SHOULD', ('activity.repository_verification',)),
     *[('output-' + name, '0126', 1683, phrase, 'MUST', ('activity.repository_verification',))
@@ -954,7 +1009,7 @@ VERIFICATION_FORCE = {
 # merely because AI wrote the draft or an external service is nondeterministic.
 DOMAIN_LEAVES = (
     ('boundary-context-owner-record-contract', '0146', 1890, 'bounded context', 'SHOULD', ('activity.repo_or_sdmm_boundary',)),
-    ('unjustified-boundary-merge-or-formalize', '0146', 1891, 'treated as suspect and either', 'SHOULD', ('activity.repo_or_sdmm_boundary', 'boundary.no_context_rationale')),
+    ('unjustified-boundary-merge-or-formalize', '0146', 1891, 'reconsidered and either', 'SHOULD', ('activity.repo_or_sdmm_boundary', 'boundary.no_responsibility_rationale')),
     ('no-silent-contract-rename', '0147', 1898, 'MUST NOT “silently rename”', 'MUST', ('activity.released_contract_terminology',)),
     ('critical-executable-scenarios', '0148', 1903, 'executable scenarios', 'SHOULD', ('activity.critical_workflow',)),
     ('proportional-ddd', '0149', 1907, 'DDD is not an excuse for ceremony', 'SHOULD', ('activity.domain_modelling',)),
@@ -1019,9 +1074,9 @@ DOMAIN_FORCE = {
 # Duplicate topology summaries are not counted again. Original authority, strict
 # decoding negotiation and pure generated-helper constraints remain distinct.
 MULTIREPO_LEAVES = (
-    ('scoring-locally-runnable', '0016', 316, 'runnable by the `algo` repo locally', 'MUST', ('activity.cross_repo_scoring_contract',)),
+    ('scoring-locally-runnable', '0016', 316, 'runnable by the `algo` repo locally', 'MUST', ('activity.cross_repo_scoring_contract', 'evaluation.ordinary_shared')),
     ('scoring-version-pinned', '0016', 316, 'version‑pinned scoring artifact', 'MUST', ('activity.cross_repo_scoring_contract',)),
-    ('no-hidden-success-definition', '0017', 323, 'Hide the definition of “success” exclusively inside', 'MUST', ('activity.cross_repo_scoring_contract',)),
+    ('no-hidden-success-definition', '0017', 323, 'hide the definition of “success” exclusively inside', 'MUST', ('activity.cross_repo_scoring_contract', 'evaluation.ordinary_shared')),
     ('contract-one-decision-owner', '0018', 331, 'exactly one **decision owner**', 'MUST', ('activity.contract_surface',)),
     ('contract-owner-review-rule', '0019', 341, 'CODEOWNERS` (or equivalent review rules)', 'MUST', ('activity.contract_surface',)),
     *[('contract-pr-' + name, '0020', line, phrase, 'MUST', ('activity.contract_change_pr',) + extra)
@@ -1372,7 +1427,7 @@ BACKEND_LEAVES = (
     ("no-key-secrets-pii", "0011", 187, "encode secrets or PII", "MUST", ("activity.backend_idempotency_key",)),
     ("no-full-key-log", "0011", 187, "logged in full", "MUST", ("activity.backend_idempotency_key",)),
     ("no-key-metric-analytics", "0011", 188, "metric label dimensions or analytics identifiers", "MUST", ("activity.backend_idempotency_key",)),
-    ("operator-replay-new-key-or-retain-dedup", "0011", 189, "If operator tooling can replay/requeue work beyond the deduplication window, it MUST either (a) require a new idempotency key/job ID and treat the replay as a new operation, or (b) retain deduplication records for the full replay window.", "MUST", ("activity.backend_operator_replay_beyond_dedup_window",)),
+    ("operator-replay-new-key-or-retain-dedup", "0011", 189, "If operator tooling can replay/requeue work beyond the deduplication window, it MUST retain deduplication records for the full permitted replay window, or require a new idempotency key/job ID only for a separately authorized new business operation. An unknown original outcome MUST be reconciled under the original action/key, request fingerprint, and budget; a new key MUST NOT disguise a retry, clear uncertainty, or reset consumption. The original key alone does not authorize retransmission after remote deduplication retention expires (S10/S13).", "MUST", ("activity.backend_operator_replay_beyond_dedup_window",)),
     ("key-operation-scope", "0011", 190, "Scope idempotency keys by operation", "SHOULD", ("activity.backend_idempotency_key",)),
     ("model-output-before-state-effects", "0012", 193, "validated against a schema and normalized before persistence or side effects", "MUST", ("activity.backend_model_output_state_change",)),
     ("bounded-observable-repair", "0012", 194, "budgeted, observable, and safely bounded", "MUST", ("activity.backend_model_repair",)),
@@ -1395,7 +1450,7 @@ BACKEND_LEAVES = (
     ("small-job-status-enum", "0013", 217, "small and explicit", "SHOULD", ("activity.backend_long_running_job",)),
     ("versioned-job-hub-artifacts", "0013", 218, "stored and versioned in the contract hub", "SHOULD", ("activity.backend_long_running_job",)),
     ("full-pipeline-result-every-attempt", "0014", 224, "full algorithm **PipelineResult** for **each attempt**", "MUST", ("activity.backend_algorithm_job",)),
-    ("no-last-run-only-terminality", "0015", 235, "MUST NOT infer terminality from `runs[-1]` alone", "MUST", ("activity.backend_algorithm_job",)),
+    ("no-last-run-only-terminality", "0015", 235, "MUST NOT infer terminality from `runs[-1]`, a cancellation request, or a cancellation acknowledgment alone", "MUST", ("activity.backend_algorithm_job",)),
     ("retry-cancel-terminal-state", "0015", 235, "consider retry policy", "MUST", ("activity.backend_algorithm_job",)),
     ("retry-state-when-attempts-remain", "0016", 242, "remain `queued`", "SHOULD", ("activity.backend_algorithm_job", "job.last_run_failed_retries_remain")),
     ("normalized-run-error", "0017", 246, "shared `NormalizedError` shape", "MUST", ("activity.backend_algorithm_job_failure",)),
@@ -1410,11 +1465,11 @@ BACKEND_LEAVES = (
     ("best-effort-cancellation", "0020", 265, "propagate cancellation downstream when safe", "SHOULD", ("activity.backend_long_running_job",)),
     ("job-type-budgets", "0020", 266, "explicit budgets (time, steps/iterations, external calls, and cost where applicable)", "MUST", ("activity.backend_long_running_job",)),
     ("budget-classified", "0020", 267, "classified as **hard** or **soft**", "MUST", ("activity.backend_long_running_job",)),
-    ("hard-budget-stop", "0020", 268, "stop further work", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
-    ("hard-budget-no-effects", "0020", 268, "prevent additional side effects", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
-    ("hard-budget-terminal", "0020", 268, "transition to a terminal outcome", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
+    ("hard-budget-stop", "0020", 268, "block new work", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
+    ("hard-budget-no-effects", "0020", 268, "new business side effects under that budget", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
+    ("hard-budget-terminal", "0020", 268, "A terminal job outcome MUST be supported by confirmed execution state", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
     ("hard-budget-diagnostic", "0020", 268, "emit a stable diagnostic code", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
-    ("hard-budget-safe-outcome", "0020", 268, "If a partial/best-effort result is safe to return, the outcome MUST be `degraded`; otherwise it MUST be `failed`.", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
+    ("hard-budget-safe-outcome", "0020", 268, "Where confirmed terminal execution and the declared result contract support a settled result, a safely returnable partial/best-effort result MUST be `degraded`; otherwise a confirmed failure MUST be `failed`.", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
     ("soft-budget-diagnostic", "0020", 269, "emit a stable diagnostic code or metric", "MUST", ("activity.backend_long_running_job", "job.soft_budget_exceeded")),
     ("soft-budget-documented-lifecycle", "0020", 269, "explicitly documented per job type/stage/profile", "MUST", ("activity.backend_long_running_job", "job.soft_budget_used")),
     ("soft-budget-justification", "0020", 269, "SHOULD be used only when a hard cutoff would cause worse outcomes or when spend can only be estimated until completion.", "SHOULD", ("activity.backend_long_running_job", "job.soft_budget_used")),
@@ -1618,12 +1673,12 @@ DATA_LEAVES = (
     ("metric-rubric-threshold", "0046", 493, "thresholds (pass/fail or tiers)", "MUST", ("activity.eval_suite",)),
     ("metric-rubric-sampling", "0046", 494, "sampling policy", "MUST", ("activity.eval_suite",)),
     ("metric-rubric-report-schema", "0046", 495, "reporting schema", "MUST", ("activity.eval_suite",)),
-    ("gating-eval-local-pinned", "0046", 496, "runnable locally with pinned versions", "MUST", ("activity.gating_eval",)),
-    ("shared-scoring-artifact", "0047", 499, "version-pinned scoring artifact", "SHOULD", ("activity.shared_scoring_logic",)),
+    ("gating-eval-local-pinned", "0046", 496, "runnable with pinned versions in its authorized environment", "MUST", ("activity.gating_eval",)),
+    ("shared-scoring-artifact", "0047", 499, "version-pinned scoring artifact", "SHOULD", ("activity.shared_scoring_logic", "evaluation.ordinary_shared")),
     ("lightweight-hub-scoring", "0047", 500, "small and dependency-light (package or equivalent) and referenced from the contract hub", "SHOULD", ("activity.shared_scoring_artifact",)),
     ("gating-scoring-version-pin", "0047", 501, "version-pinned (no implicit `latest`)", "MUST", ("activity.gating_scoring_artifact",)),
     ("gating-scoring-run-version", "0047", 501, "version used MUST be recorded in eval run manifests", "MUST", ("activity.gating_scoring_artifact",)),
-    ("no-private-only-success", "0047", 502, "MUST NOT exist only as private scripts", "MUST", ("activity.eval_success_criteria",)),
+    ("no-private-only-success", "0047", 502, "MUST NOT exist only as private scripts", "MUST", ("activity.eval_success_criteria", "evaluation.ordinary_shared")),
     ("small-deterministic-ci-eval", "0048", 506, "small deterministic CI eval set", "SHOULD", ("activity.eval_program",)),
     ("larger-offline-benchmark", "0048", 507, "larger offline benchmark", "SHOULD", ("activity.eval_program",)),
     ("no-unstable-gating-network", "0048", 508, "avoid reliance on unstable third-party network calls; use stubs/snapshots", "MUST", ("activity.gating_eval",)),
@@ -1710,7 +1765,7 @@ INTEGRATION_LEAVES = (
     ("daily-smoke-if-not-every-pr", "0031", 355, "at least daily on the default branch", "SHOULD", ("activity.integration_harness", "harness.smoke_not_every_pr")),
     # I4a's MUST label governs coverage with the documented API alternative;
     # its body keeps the SHOULD recommendation for the browser mechanism.
-    ("browser-smoke-or-api-rationale", "0032", 360, "SHOULD include at least one **browser-level** smoke scenario (`smoke-ui`) for each canonical workflow (or document why API-level smoke is sufficient).", "MUST", ("activity.integration_harness", "surface.ui")),
+    ("browser-smoke-or-api-rationale", "0032", 360, "cover each canonical workflow with a browser smoke scenario or document why API-level smoke is sufficient before using that alternative.", "MUST", ("activity.integration_harness", "surface.ui")),
     ("stable-ui-selectors", "0032", 361, "use stable selectors", "MUST", ("activity.harness_ui_smoke",)),
     ("ui-screen-id-alignment", "0032", 361, "SHOULD align with the UI Spec Appendix’s Screen IDs", "SHOULD", ("activity.harness_ui_smoke",)),
     ("ui-failure-artifacts", "0032", 362, "diagnosable artifacts (screenshot + trace/DOM snapshot where supported)", "MUST", ("activity.harness_ui_smoke_failure",)),
@@ -1783,12 +1838,12 @@ PLATFORM_LEAVES = (
     ("internet-size-timeout-rate-limits", "0065", 639, "request size limits, timeouts, and rate limits at internet-facing boundaries", "MUST", ("activity.internet_facing_boundary",)),
     ("multi-tenant-budgets", "0065", 640, "per-tenant budgets in multi-tenant systems", "SHOULD", ("activity.multi_tenant_service",)),
     ("explicit-typed-limit-budget-enforcement", "0065", 641, "explicit and typed", "MUST", ("activity.limit_or_budget_enforcement",)),
-    ("hard-exhaustion-fast-terminal-diagnostic", "0065", 642, "fail fast (or terminate a job) with a stable, diagnosable outcome and stable diagnostic codes", "MUST", ("activity.hard_limit_or_budget_exhaustion",)),
+    ("hard-exhaustion-fast-terminal-diagnostic", "0065", 642, "reject new business work under an exhausted budget or initiate the applicable bounded safety stop", "MUST", ("activity.hard_limit_or_budget_exhaustion",)),
     ("soft-budget-explicit-lifecycle", "0065", 643, "MUST be explicitly documented", "MUST", ("activity.soft_budget",)),
     ("soft-exceeded-diagnostic-metric", "0065", 643, "emit stable diagnostics/metrics", "MUST", ("activity.soft_budget_exceeded",)),
     ("exhaustion-no-crash-typed-outcome", "0065", 644, "MUST NOT crash the process", "MUST", ("activity.limit_or_budget_exhaustion",)),
     ("exhaustion-sync-contract-outcome", "0065", 645, "stable error envelope/code (and an HTTP status consistent with your contract", "MUST", ("activity.synchronous_limit_or_budget_exhaustion",)),
-    ("exhaustion-async-terminal-outcome", "0065", 646, "terminal `failed` or `degraded` outcome", "MUST", ("activity.asynchronous_limit_or_budget_exhaustion",)),
+    ("exhaustion-async-terminal-outcome", "0065", 646, "use terminal `failed` or `degraded` only when supported by confirmed execution state", "MUST", ("activity.asynchronous_limit_or_budget_exhaustion",)),
     ("safe-degradation-over-retry", "0065", 647, "safe degradation modes", "SHOULD", ("activity.limit_or_budget_enforcement",)),
     ("common-failure-runbooks", "0077", 723, "runbooks for common failure modes", "SHOULD", ("activity.service_operation",)),
     ("production-oncall-escalation", "0077", 728, "on-call and escalation responsibilities for production systems", "MUST", ("activity.production_system",)),
@@ -1884,12 +1939,12 @@ PLAYBOOKS = (
             ('generator-policy-versions', 18, 'when they materially affect outputs', ('tooling.generator_or_policy_affects_outputs',)),
             ('mirror-snapshot-purpose', 19, 'originating snapshot ref and mirror purpose', ('activity.governed_artifact_mirror',)),
         )],
-        *[('report-' + name, '0012', line, phrase, 'SHOULD', ('activity.governed_verify_report',) + extra, (99, 107), (99, 'SHOULD'))
-          for name, line, phrase, extra in (
-            ('expected', 101, 'whether the gate was expected', ()),
-            ('executed', 102, 'whether it executed', ()),
-            ('artifact-count-refs', 104, 'artifact count / refs', ()),
-            ('fail-open-notes', 105, 'any fail-open prevention notes', ('gate.fail_open_notes_applicable',)),
+        *[('report-' + name, '0012', line, phrase, strength, ('activity.governed_verify_report',) + extra, (99, 107), (105 if strength == 'SHOULD' else 99, strength))
+          for name, line, phrase, strength, extra in (
+            ('expected', 101, 'whether the gate was expected', 'MUST', ()),
+            ('executed', 102, 'whether it executed', 'MUST', ()),
+            ('artifact-count-refs', 104, 'artifact count', 'MUST', ()),
+            ('fail-open-notes', 105, 'applicable fail-open prevention notes', 'SHOULD', ('gate.fail_open_notes_applicable',)),
         )],
         *[('ship-' + name, '0014', line, phrase, 'SHOULD', ('activity.governed_release',), (111, 115), (111, 'SHOULD'))
           for name, line, phrase in (
@@ -1984,7 +2039,7 @@ PLAYBOOKS = (
             ('synthetic-review-data', 34, 'synthetic data', 'SHOULD', ('activity.ui_review_artifacts',)),
             ('review-edge-cases', 34, 'cover edge cases', 'SHOULD', ('activity.ui_review_artifacts',)),
             ('critical-stable-selectors', 35, 'stable `data-testid` selectors', 'MUST', ('activity.critical_ui_interaction',)),
-            ('screen-design-frames', 36, 'map to named frames in the design source of truth', 'SHOULD', ()),
+            ('screen-design-frames', 36, 'map to named frames or stable locations in an approved, version-pinned alternative design baseline', 'SHOULD', ()),
             ('critical-visual-baselines', 38, 'Critical screens have baseline screenshots', 'SHOULD', ('activity.critical_ui_screen',)),
             ('critical-visual-drift', 38, 'protected from accidental drift', 'SHOULD', ('activity.critical_ui_screen',)),
             ('citation-linkable-preview', 26, 'linkable/previewable', 'MUST', ('activity.ui_citation_rendering',)),
@@ -1998,7 +2053,7 @@ PLAYBOOKS = (
     ('das.architecture-modularity', 'ddd', 'legacy-text-329162a7-', (
         ('playbook-suitability', '0001', 7, 'apply this playbook', 'SHOULD', ('domain.multi_team_surface', 'domain.complex_long_lived_concepts', 'domain.sync_async_mix', 'domain.semantic_drift'), (5, 12), (7, 'SHOULD')),
         ('monolith-context-module', '0002', 29, 'each bounded context', 'SHOULD', ('activity.bounded_context', 'topology.modular_monolith'), (28, 30), (29, 'SHOULD')),
-        ('multi-repo-primary-context', '0002', 30, 'one primary bounded context', 'SHOULD', ('topology.multi_repo',), (28, 30), (30, 'SHOULD')),
+        ('multi-repo-primary-context', '0002', 30, 'primary responsibility and the context or contexts it implements', 'SHOULD', ('topology.multi_repo',), (28, 30), (30, 'SHOULD')),
         ('multiple-context-sdmm', '0002', 30, 'multiple contexts in one repo MUST still be separated by SDMM boundaries', 'MUST', ('activity.multiple_context_repository',), (28, 30), (30, 'MUST')),
         *[(name, '0003', 33, phrase, 'MUST', ('activity.domain_contract',), (32, 34), (33, 'MUST')) for name, phrase in (
             ('language-fields', 'field names'), ('language-enums', 'enums'), ('language-diagnostics', 'diagnostic codes'))],
@@ -2031,8 +2086,10 @@ PLAYBOOKS = (
             ('model-schema-validation', 61, 'validate against schemas'),
             ('scenario-budget-enforcement', 62, 'enforce budgets'),
             ('scenario-budget-termination', 62, 'explicit termination codes'))],
-        ('tier2-isolated', '0004', 63, 'isolated from the default `verify` gate', 'MUST', ('activity.bdd_scenario', 'scenario.tier_2'), (55, 63), (63, 'MUST')),
-        ('tier2-cost-controls', '0004', 63, 'explicit cost controls', 'MUST', ('activity.bdd_scenario', 'scenario.tier_2'), (55, 63), (63, 'MUST')),
+        # Historical IDs are retained; Beta2 separates live execution from the
+        # determinism tier. See the reviewed semantic changes in author-history.
+        ('tier2-isolated', '0004', 63, 'isolated from the default `verify` gate', 'MUST', ('activity.bdd_scenario', 'scenario.live_service_check'), (55, 63), (63, 'MUST')),
+        ('tier2-cost-controls', '0004', 63, 'explicit cost controls', 'MUST', ('activity.bdd_scenario', 'scenario.live_service_check'), (55, 63), (63, 'MUST')),
         *[(name, '0006', 77, phrase, 'MUST', ('activity.critical_workflow', 'scenario.automation_short_term_infeasible'), (75, 77), (77, 'MUST')) for name, phrase in (
             ('short-term-gap-documented', 'document the gap'), ('short-term-gap-owner', 'the owner'), ('short-term-gap-milestone', 'milestone date'))],
         *[(name, '0007', line, phrase, 'SHOULD', ('activity.bdd_step_definition',), (99, 108), (101, 'SHOULD')) for name, line, phrase in (
@@ -2257,8 +2314,8 @@ PLAYBOOKS += (
 PLAYBOOKS += (
     ('das.interaction.standard-ui', 'ui', 'legacy-text-8d48152b-', (
         ('spec-telemetry-contracts', '0001', 49, 'Telemetry event names and properties SHOULD be treated as contracts', 'SHOULD', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_telemetry'}]}, (41, 49), (49, 'SHOULD')),
-        ('ambiguous-behavior-prototype-link', '0002', 55, 'Link the interactive prototype', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'ui.behavior_ambiguous_in_words'}]}, (51, 67), (55, 'MUST')),
-        ('ambiguous-behavior-enough-exported-images', '0002', 55, 'embed enough exported images to disambiguate behavior', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'ui.behavior_ambiguous_in_words'}]}, (51, 67), (55, 'MUST')),
+        ('ambiguous-behavior-prototype-link', '0002', 55, 'link the interactive prototype', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'ui.behavior_ambiguous_in_words'}, {'op': 'fact', 'key': 'design.interactive_prototype_baseline'}]}, (51, 67), (55, 'MUST')),
+        ('ambiguous-behavior-enough-exported-images', '0002', 55, 'embed enough exported images to disambiguate behavior', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'ui.behavior_ambiguous_in_words'}, {'op': 'fact', 'key': 'design.interactive_prototype_baseline'}]}, (51, 67), (55, 'MUST')),
         ('embedded-annotated-key-state-pngs', '0002', 56, 'annotated PNGs', 'SHOULD', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_spec_embedded_visual'}]}, (51, 67), (56, 'SHOULD')),
         ('embedded-visual-scrubbed-or-synthetic', '0002', 58, 'scrubbed / synthetic data', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_spec_embedded_visual'}]}, (51, 67), (58, 'MUST')),
         ('embedded-visual-caption', '0002', 60, 'caption describing the intended behavior in words', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_spec_embedded_visual'}]}, (51, 67), (59, 'MUST')),
@@ -2266,21 +2323,21 @@ PLAYBOOKS += (
         ('embedded-visual-requirement-trace', '0002', 62, 'what decision/requirement it supports', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_spec_embedded_visual'}]}, (51, 67), (59, 'MUST')),
         ('workflow-screen-map', '0003', 72, 'at least one Screen ID', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_workflow'}]}, (69, 73), (71, 'MUST')),
         ('boundary-workflow-contract-map', '0003', 73, 'at least one Contract ID', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_workflow'}, {'op': 'fact', 'key': 'workflow.crosses_boundary'}]}, (69, 73), (71, 'MUST')),
-        ('screen-named-design-frame', '0004', 84, 'correspond to a named Frame in the design source of truth', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}]}, (77, 86), (84, 'MUST')),
+        ('screen-named-design-frame', '0004', 84, 'correspond to a named Frame or a stable location in an approved, version-pinned alternative design baseline', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}]}, (77, 86), (84, 'MUST')),
         ('failed-ui-test-capture-screenshots', '0006', 226, 'screenshot(s)', 'SHOULD', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_test_failure'}]}, (217, 229), (225, 'SHOULD')),
         ('failed-ui-test-capture-dom-trace', '0006', 227, 'DOM snapshot / trace', 'SHOULD', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_test_failure'}]}, (217, 229), (225, 'SHOULD')),
         ('failed-ui-test-capture-correlation', '0006', 228, 'correlation IDs / request IDs', 'SHOULD', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_test_failure'}]}, (217, 229), (225, 'SHOULD')),
         ('failed-ui-test-capture-pins-environment', '0006', 229, 'pins manifest / environment versions', 'SHOULD', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_test_failure'}]}, (217, 229), (225, 'SHOULD')),
     )),
     ('das.interaction.hfvi', 'hfvi', 'legacy-text-090eaa80-', (
-        ('vis-header-doc-id', '0001', 25, '`Doc ID`', 'SHOULD', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_vis_doc'}]}, (21, 32), (23, 'SHOULD')),
-        ('vis-header-owner', '0001', 26, '`Owner`', 'SHOULD', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_vis_doc'}]}, (21, 32), (23, 'SHOULD')),
-        ('vis-header-status', '0001', 27, '`Status`', 'SHOULD', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_vis_doc'}]}, (21, 32), (23, 'SHOULD')),
-        ('vis-header-governing-standard', '0001', 28, '`Governing standard`', 'SHOULD', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_vis_doc'}]}, (21, 32), (23, 'SHOULD')),
-        ('vis-header-updated', '0001', 29, '`Last updated`', 'SHOULD', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_vis_doc'}]}, (21, 32), (23, 'SHOULD')),
-        ('vis-header-scope', '0001', 30, '`Scope`', 'SHOULD', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_vis_doc'}]}, (21, 32), (23, 'SHOULD')),
-        ('vis-header-parent-master-doc', '0001', 31, '`Parent Master Doc`', 'SHOULD', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_vis_doc'}]}, (21, 32), (23, 'SHOULD')),
-        ('vis-header-interaction-profile', '0001', 32, '`Interaction profile: hfvi_canvas_webgl_game`', 'SHOULD', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_vis_doc'}]}, (21, 32), (23, 'SHOULD')),
+        ('vis-header-doc-id', '0001', 25, '`Doc ID`', 'MUST', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_vis_doc'}]}, (21, 32), (23, 'MUST')),
+        ('vis-header-owner', '0001', 26, '`Owner`', 'MUST', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_vis_doc'}]}, (21, 32), (23, 'MUST')),
+        ('vis-header-status', '0001', 27, '`Status`', 'MUST', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_vis_doc'}]}, (21, 32), (23, 'MUST')),
+        ('vis-header-governing-standard', '0001', 28, '`Governing standard`', 'MUST', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_vis_doc'}]}, (21, 32), (23, 'MUST')),
+        ('vis-header-updated', '0001', 29, '`Last updated`', 'MUST', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_vis_doc'}]}, (21, 32), (23, 'MUST')),
+        ('vis-header-scope', '0001', 30, '`Scope`', 'MUST', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_vis_doc'}]}, (21, 32), (23, 'MUST')),
+        ('vis-header-parent-master-doc', '0001', 31, '`Parent Master Doc`', 'MUST', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_vis_doc'}]}, (21, 32), (23, 'MUST')),
+        ('vis-header-interaction-profile', '0001', 32, '`Interaction profile: hfvi_canvas_webgl_game`', 'MUST', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_vis_doc'}]}, (21, 32), (23, 'MUST')),
         ('scene-frame-budget', '0002', 53, 'frame budget (ms)', 'SHOULD', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_scene'}]}, (34, 53), (53, 'SHOULD')),
         ('scene-budget-measurement-method', '0002', 53, 'measurement method', 'SHOULD', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_scene'}]}, (34, 53), (53, 'SHOULD')),
         ('native-technical-anchor-vocabulary', '0005', 81, 'library-native names', 'SHOULD', {'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.hfvi'}, {'op': 'fact', 'key': 'activity.hfvi_technical_anchor'}]}, (55, 81), (81, 'SHOULD')),
@@ -2506,9 +2563,9 @@ PLAYBOOK_ALIASES = (
     ('legacy-text-33cd7d6c-0009', ('das.governance.verification-release.verify.critical-no-clone-tip', 'das.governance.verification-release.verify.release-tool-no-floating-source')),
     ('legacy-text-33cd7d6c-0010', ('das.governance.verification-release.verify.pre-release-lock-closure-check',)),
     ('legacy-text-33cd7d6c-0011', tuple('das.governance.verification-release.verify.registry-' + name for name in ('gate-id', 'kind', 'cadence', 'enforcement', 'command', 'owner', 'no-result-policy', 'expected-artifacts'))),
-    ('legacy-text-33cd7d6c-0012', ('das.governance.verification-release.verify.report-gate-outcomes',)),
+    ('legacy-text-33cd7d6c-0012', ('das.governance.verification-release.verify.report-gate-outcomes', 'das.governance.verification-release.verify.report-linked-artifacts')),
     ('legacy-text-33cd7d6c-0013', ('das.governance.verification-release.verify.report-no-results-fails',)),
-    ('legacy-text-33cd7d6c-0014', ('das.core.manifest.published-required-paths', 'das.core.manifest.published-link-closure')),
+    ('legacy-text-33cd7d6c-0014', ('das.core.manifest.published-required-paths', 'das.core.manifest.published-link-closure', 'das.core.manifest.artifact-verify-registry', 'das.core.manifest.artifact-release-snapshot')),
     ('legacy-text-33cd7d6c-0015', tuple('das.core.manifest.release-check-' + name for name in ('required-paths', 'normative-refs', 'supporting-refs'))),
     ('legacy-text-33cd7d6c-0016', tuple('das.governance.verification-release.verify.' + name for name in ('mirror-declared', 'mirror-originating-snapshot', 'mirror-no-local-edits-or-extension', 'pre-upgrade-mirror-comparison'))),
     ('legacy-text-e80f2d11-0002', tuple('das.ai-runtime-evaluation.algorithm.' + name for name in ('replay-golden-fixtures', 'replay-harness', 'replay-ci'))),
@@ -2794,6 +2851,8 @@ PLAYBOOK_ALIASES += (('legacy-guide-g-dataset-pointer', (
 def reviewed_legacy_requirements(root, baseline):
     """Produce the exact reviewed fragment mapping, never resample the baseline."""
     units = legacy_units(root, baseline)
+    historical_lines = {source['path']: legacy_source(root, source).splitlines()
+                        for source in baseline['sources']}
     source_name = 'SPECIFICATION.md'
     source_lines = {source_name: local_file(root, source_name).read_text().splitlines()}
     lines = source_lines[source_name]
@@ -2855,7 +2914,8 @@ def reviewed_legacy_requirements(root, baseline):
         if source_name not in source_lines:
             source_lines[source_name] = local_file(root, source_name).read_text().splitlines()
         lines = source_lines[source_name]
-        if '\n'.join(lines[unit['startLine'] - 1:unit['endLine']]) != unit['text']:
+        carrier = historical_lines.get(source_name, lines)
+        if '\n'.join(carrier[unit['startLine'] - 1:unit['endLine']]) != unit['text']:
             raise ValueError('profile carrier differs from the independent legacy body')
         first, last = unit['startLine'], unit['endLine']
         if suffix == '0010': first, last = 154, 182
@@ -2871,6 +2931,8 @@ def reviewed_legacy_requirements(root, baseline):
         if family == 'minimum': first, last = 1685, 1692
         if family == 'backend' and suffix.rsplit('-', 1)[-1] in ('0014', '0015', '0016', '0017', '0018'):
             first, last = 222, 255
+        if family == 'backend' and suffix.rsplit('-', 1)[-1] == '0020':
+            first, last = 266, 275  # Current B10 includes bounded reconciliation; frozen carrier is unchanged.
         if family == 'data' and suffix.rsplit('-', 1)[-1] == '0045':
             first, last = 481, 488
         if family == 'principles':
@@ -3182,7 +3244,7 @@ EDITION_CONTROL_SHA256 = '1f069bbc4f032d845868acb0671ba27de182a1523b7ac249b20a78
 
 EDITION_COMPLETION_GROUPS = (
     dict(owner="das.governance.documentation", section=14, scope=[379,418],
-         sha256="a38ddb828750cd272db1e094bd05977e59d30ac03e7236a00273ff7baf0b23ff", rows=(
+         sha256="bfdb001348f9f2b67a8aaf9a40a989ca4ac3bf46bd4e74113c6ce4391ae6de1f", rows=(
         ["identity-protected-namespace",381,"受保护命名空间解析",381,"不能","MUST",["activity.protected_task_governance"],[381,383]],
         ["identity-full-exchange",381,"正式交换必须携带完整 taskKey",381,"必须","MUST",["activity.protected_task_governance","activity.task_binding_exchange"],[381,383]],
         ["identity-no-reassignment",383,"转交另一对象",383,"不得","MUST",["activity.protected_task_governance"],[381,383]],
@@ -4333,6 +4395,7 @@ def repeated_initial_task_context(root, identity):
 
 
 def validate_requirements(catalog, baseline, root):
+    validate_author_lineage(root, baseline)
     leaves = load(local_file(root, 'standard_requirements.json'))
     schema = catalog_schema(root, 'standard_requirements.schema.json')
     requirement_structure_check(json.dumps(schema, sort_keys=True, separators=(',', ':')))(leaves)
@@ -4679,7 +4742,7 @@ def render_views(catalog, baseline, root=ROOT):
                        for module in sorted(catalog["modules"], key=lambda item: item["id"]) for unit in module["legacyUnitIds"]]}
     reading = ['# Legacy requirement leaf migration', '',
                'Generated by tools/validate_modules.py from standard_requirements.json and its original normative source fragments.', '',
-               f"This is a complete mapping of {len(leaves['mappedLegacyUnitIds'])} legacy carriers into {len(leaves['requirements'])} separately scoped requirements. It does not add or weaken an obligation, certify a runtime implementation, or confer qualification.", '',
+               f"This is a complete mapping of {len(leaves['mappedLegacyUnitIds'])} legacy carriers into {len(leaves['requirements'])} separately scoped requirements. Generation does not alter its checked current author. Explicit Beta2 corrections are recorded in migration/author-history.md; this mapping does not certify a runtime implementation or confer qualification.", '',
                'Fragment columns are zero-based Unicode scalar offsets in the joined source lines; end offsets are exclusive. Source remains the single normative body author.', '']
     contexts = {}
 
@@ -4723,10 +4786,10 @@ def render_views(catalog, baseline, root=ROOT):
         reading.extend([f'<a id="{anchor}"></a>', f"## {ref['path']}:{ref['startLine']}–{ref['endLine']}", '',
                         f"Normative scope: [{ref['path']}](../{ref['path']}); Unicode offsets {ref['startColumn']}–{ref['endColumn']}.", '',
                         scope_text, ''])
-    original_sources = {source['path']: legacy_source(root, source) for source in baseline['sources']}
+    current_sources = {source['path']: current_source(root, source) for source in baseline['sources']}
     version = catalog['standardVersion']
     date = load(root / 'standard_manifest.json')['releasedAt']
-    spec = original_sources['SPECIFICATION.md'].splitlines(keepends=True)
+    spec = current_sources['SPECIFICATION.md'].splitlines(keepends=True)
     spec[4] = f'[![Version: v{version}](https://img.shields.io/badge/Version-v{version}-blue.svg)](CHANGELOG.md)\n'
     spec[9] = f'**Last updated:** {date}\n'
     edition = (root / 'modules/edition-1.5.md').read_text()
@@ -4739,7 +4802,7 @@ def render_views(catalog, baseline, root=ROOT):
     full = ''.join(spec) + EDITION_MARKER + '\n<a id="edition-1-5"></a>\n## 13. Edition 1.5 normative additions\n\n'
     full += 'Generated view. Edit modules/edition-1.5.md and modules/acceptance-1.5.md; never edit this tail independently.\n\n' + edition
     full += '\n#### Edition acceptance obligations (generated)\n\n' + appendix
-    context = original_sources['DAS_STANDARD_CONTEXT_PACK.md'].splitlines(keepends=True)
+    context = current_sources['DAS_STANDARD_CONTEXT_PACK.md'].splitlines(keepends=True)
     context[0] = f'# DAS Standard Context Pack (v{version})\n'
     context[7] = f'- Last updated: {date}\n'
     context[8] = f'- Scope: Read-optimized quick reference for humans and AI agents working from the DAS v{version} content candidate.\n'

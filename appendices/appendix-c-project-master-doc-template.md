@@ -22,7 +22,7 @@ This template uses explicit placeholder syntax to avoid Markdown/HTML rendering 
 
 Placeholder replacement rules apply **only** to template prose and tables. Content inside fenced code blocks is literal example text and MUST NOT be treated as placeholders.
 
-In particular, double-bracket constructs inside code blocks (e.g., `[[importlinter:contract:layers]]` in an `import-linter` config) are tool syntax, not document placeholders.
+For example, INI `[importlinter:contract:spine]` sections and TOML `[[tool.importlinter.contracts]]` tables are literal tool syntax inside code blocks, not document placeholders; use the syntax of the chosen file format.
 
 **Do not** use angle-bracket placeholders like `<...>` in this doc; many Markdown renderers treat them as HTML.
 
@@ -269,7 +269,7 @@ Optional traceability table:
 
 ##### 1.2 Goals and non-goals
 
-**Goals (measurable)**
+**Goals (measurable)** — Record the source, assumptions, metric window, denominator and treatment of failures or missing results. Separate business value, scope for this change and delivery order. Keep prior decisions traceable by ID.
 
 - G1: `{{METRIC_TARGET}}` (example: `answer_citation_coverage >= 0.95`)
 - G2: `[[METRIC_TARGET]]`
@@ -323,17 +323,17 @@ Optional traceability table:
 
 ##### 1.6 Functional requirements (testable)
 
-> Each requirement MUST have: clear inputs/outputs, edge cases, and acceptance criteria.
+> Each requirement MUST have: clear inputs/outputs, edge cases, and acceptance criteria. Record the rule source, unresolved questions and the independent basis for expected results; see `guides/domain-behavior-and-reuse.md` §3 in the selected Standard snapshot.
 
 **Requirement format (copy/paste)**
 
 - **FR-XXX**: `{{TITLE}}`
-  - **Description**: `{{WHAT_MUST_HAPPEN}}`
+  - **Description**: `{{WHAT_MUST_HAPPEN}}`; **rule source / unresolved questions**: `[[SOURCE_REFERENCE_AND_OPEN_QUESTIONS]]`
   - **Actors**: `{{ROLES}}`
   - **Preconditions**: `{{PRECONDITIONS}}`
   - **Main flow**: `{{MAIN_FLOW}}`
   - **Edge cases**: `{{EDGE_CASES}}`
-  - **Acceptance criteria**:
+  - **Acceptance criteria** (state the independent expected-result basis and the observed scope of each check):
     - AC1: `Given {{...}} When {{...}} Then {{...}}`
     - AC2: `Given {{...}} When {{...}} Then {{...}}`
   - **BDD scenarios** (recommended): `SCN-###` → `{{PATH_TO_FEATURE_OR_TEST}}` (see Appendix J)
@@ -357,15 +357,15 @@ _Add FRs below:_
 
 ##### 1.8 UX/UI requirements and design assets
 
-- **Design source of truth**: `{{DESIGN_LINK}}` (Figma or equivalent; prefer a specific file + page)
+- **Design source of truth**: `{{DESIGN_LINK}}` (approved, version-pinned design file or alternative baseline; identify the page, frame, section or other stable location)
 - **Prototype link (recommended)**: `{{PROTOTYPE_LINK}}` (for click-through flows / interactions)
 - **Design system / tokens**: `[[DESIGN_SYSTEM_LINK_OR_PATH]]`
-- **Key screens / frames** (pin to a stable frame ID or URL):
+- **Key screens / frames** (pin to a stable location in the approved design baseline):
   - `{{SCREEN_NAME}}`: `[[LINK]]`
 
-- **UI Spec Appendix** (required if UX is non-trivial): `[[UI_SPEC_APPENDIX_PATH_OR_URL]]` (use Appendix D template)
+- **UI Spec Appendix** (required for every applicable UI surface; a simple UI may use a short form): `[[UI_SPEC_APPENDIX_PATH_OR_URL]]` (use Appendix D template)
 
-**If the UI has non-trivial interactions or ambiguous edge cases**, you MUST either:
+**If the project has an applicable UI surface**, you MUST either:
 1) fill out **Appendix D** in this Master Doc, or
 2) maintain a standalone UI spec doc based on Appendix D and link it above.
 
@@ -386,7 +386,7 @@ Each Workflow `W#` in §1.4 SHOULD map to at least one Screen ID `UI-###` in the
 
 When behavior is better expressed visually (gestures, motion, transitions, complex wizards):
 
-- Link the interactive prototype AND pin a snapshot/version (tag, commit hash, or dated export).
+- Link the approved design baseline AND pin its snapshot/version (tag, commit hash, digest, or dated export); this may be an interactive prototype or an approved alternative under S16.
 - Export and include at least:
   - **state screenshots** (empty/loading/success/error/edge cases)
   - **micro-interaction clips** (GIF/MP4) for animation/transition behavior
@@ -434,15 +434,15 @@ _Add entity list:_
 
 ##### 2.3 Bounded contexts & ubiquitous language (DDD)
 
-> Define domain ownership boundaries and the shared vocabulary. This reduces semantic drift between UI, backend, and contracts.
+> Define domain ownership boundaries and the shared vocabulary. A technical-only module can instead record `{{TECHNICAL_MODULE_PURPOSE_PUBLIC_INTERFACES_DEPENDENCIES}}` here without filling a fictitious context. This reduces semantic drift between UI, backend, and contracts.
 
 - **Ubiquitous Language glossary** (recommended; required for non-trivial domains):
   - Term: `{{TERM}}` — Definition: `{{DEFINITION}}` — Synonyms to avoid: `{{SYNONYMS}}` — Owner: `{{OWNER}}`
-- **Bounded contexts** (map to repos and/or SDMM modules):
-  - Context: `{{CONTEXT_NAME}}`
-    - Owns (data + rules): `{{WHAT_IT_OWNS}}`
-    - Public contracts (APIs/events/schemas): `{{CONTRACT_IDS_OR_LINKS}}`
-    - Upstream/downstream: `{{CONTEXT_MAP_RELATIONSHIP}}`
+- **Bounded contexts** (one context may span modules; one repo may contain isolated contexts):
+  - Context: `{{CONTEXT_NAME}}` — Owner: `{{CONTEXT_OWNER}}` — Implementing repos/modules: `{{IMPLEMENTATION_MAPPING}}`
+    - Owns (data + rules): `{{WHAT_IT_OWNS}}` — System of record / authorized write entry: `{{SYSTEM_OF_RECORD_AND_WRITE_ENTRY}}`
+    - Public contracts (APIs/events/schemas): `{{CONTRACT_IDS_OR_LINKS}}`; retain SDMM isolation, acyclic dependencies and no backdoor data writes.
+    - Upstream/downstream: `{{CONTEXT_MAP_RELATIONSHIP}}`; agreed Shared Kernel, if any: `{{SHARED_SCOPE_JOINT_OWNERS_CHANGE_AND_COMPATIBILITY}}`
 - **Context map** (optional; diagram/link): `[[CONTEXT_MAP]]`
 - **Anti‑corruption layers** (if integrating external/legacy systems): `[[ACL_NOTES]]`
 
@@ -573,8 +573,8 @@ Rules:
 - Build artifact(s): `{{IMAGE_OR_ARTIFACT}}`
 - Promotion rule: `{{SAME_ARTIFACT_OR_REBUILD}}`
 - DB migrations: `{{EXPAND_CONTRACT_STRATEGY}}`
-- Queue/event compatibility: `{{STRATEGY}}`
-- Feature flags: `{{FLAGS_POLICY}}`
+- Queue/event compatibility: `{{STRATEGY}}` (name each reader, writer, draft fixtures, deployment order and stable publication evidence. Apply §13.6 to extensions and §13.7 to native formats.)
+- Feature flags: `{{FLAGS_POLICY}}` (if selected, link the actual versioned configuration and its checks in guide §18)
 - Runbooks: `{{LINKS}}`
 
 ##### 4.5 External dependencies & vendor integrations (required if any)
@@ -693,7 +693,7 @@ Casing examples (serialized):
 | `ID-JOB-TYPES` | job type ids | `{{TEAM}}` | `stable` | `{{PATH}}` |
 | `ID-METRICS` | metric ids | `{{TEAM}}` | `{{STABILITY}}` | `{{PATH}}` |
 | `ID-PROMPTS` | prompt ids + versions | `{{TEAM}}` | `{{STABILITY}}` | `{{PATH}}` |
-| `ID-MODELS` | model ids + versions | `{{TEAM}}` | `{{STABILITY}}` | `{{PATH}}` |
+| `ID-MODELS` | model ids + versions (for execution or generation, see guide §19) | `{{TEAM}}` | `{{STABILITY}}` | `{{PATH}}` |
 
 ##### 5.8 Golden fixtures (examples)
 
@@ -719,7 +719,7 @@ Casing examples (serialized):
 - Primary database engine: `{{DB_ENGINE}}` (example: `PostgreSQL`)
 - Primary database version: `{{DB_VERSION}}` (example: `16`)
 - Migration tooling + location: `{{MIGRATION_TOOLING}}` (example: `Prisma migrations at backend/prisma/migrations/`)
-- Migration policy (expand/contract; rollback posture): `{{DB_MIGRATION_POLICY}}`
+- Migration policy (expand/contract; rollback posture): `{{DB_MIGRATION_POLICY}}` (for transfers, link one mapping, cutover and recovery record per guide §§21–22)
 - Vector database: `[[TYPE]]`
 - Object storage: `[[TYPE]]`
 - Caching: `[[TYPE]]` with key/version policy (cache keys are contracts)
@@ -804,7 +804,7 @@ Casing examples (serialized):
 ##### 7.6 Evaluation as a contract
 
 - Metrics: `{{METRICS}}` (example: faithfulness, answer_relevance, context_relevance)
-- Thresholds: `{{PASS_FAIL_OR_TIERS}}`
+- Thresholds: `{{PASS_FAIL_OR_TIERS}}` (if acceptance relies on an AI reviewer, see guide §20 for independent references and fallback)
 - CI eval set: `{{WHERE_AND_SIZE}}`
 - Offline benchmark: `[[WHERE_AND_SIZE]]`
 - Report schema: `{{SCHEMA_EVAL_REPORT_ID}}`

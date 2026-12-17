@@ -105,7 +105,7 @@ This addendum complements (and does not replace) the unified standard’s core r
 - **Stability tier**: a classification for contract/config surfaces (`proposed`, `experimental`, `stable`, `deprecated`) that defines what downstream code is allowed to rely on (as defined in the project-wide standard).
 - **Profile**: a named configuration bundle selecting defaults (budgets, thresholds, feature flags) for a runtime context (e.g., `prod`, `staging`, `debug`, `shadow`, `benchmark`).
 - **Config ID (`configId`)**: an immutable identifier for a specific configuration snapshot/version applied at runtime. A `profileId` selects a named context (e.g., `prod`); a `configId` identifies the exact config version used for reproducibility and rollback.
-- **Hard budget**: a budget limit that stops work when reached to prevent further cost and side effects (typically emits `budget.exhausted` diagnostics and forces a terminal job outcome).
+- **Hard budget**: a budget limit that blocks new business work under the exhausted budget and triggers bounded stopping; confirmed execution stop and external business outcome remain separate facts, and already-issued actions with unknown outcomes retain their original identity and budget (B10; S10/S13).
 - **Soft budget**: a budget threshold that may be exceeded, but is still recorded for governance and alerting (typically emits `budget.exceeded` diagnostics/metrics).
 - **Module (backend)**: an internally enforced unit of ownership and encapsulation (package/namespace) with a declared public API surface.
 
@@ -186,7 +186,7 @@ For any externally consumed endpoint/event:
 - **SHOULD:** Standardize idempotency key transport (header/field) across clients and services so retries, support tooling, and logs are consistent.
 - **MUST:** Idempotency keys MUST be treated as opaque identifiers. They MUST NOT encode secrets or PII, and MUST NOT be logged in full (log a hash/truncated form if needed).
 - **MUST NOT:** Idempotency keys MUST NOT be used as metric label dimensions or analytics identifiers (high-cardinality and sensitive). If observability requires correlation, log only a hash/truncated form and prefer request/job correlation IDs.
-- **MUST:** If operator tooling can replay/requeue work beyond the deduplication window, it MUST either (a) require a new idempotency key/job ID and treat the replay as a new operation, or (b) retain deduplication records for the full replay window.
+- **MUST:** If operator tooling can replay/requeue work beyond the deduplication window, it MUST retain deduplication records for the full permitted replay window, or require a new idempotency key/job ID only for a separately authorized new business operation. An unknown original outcome MUST be reconciled under the original action/key, request fingerprint, and budget; a new key MUST NOT disguise a retry, clear uncertainty, or reset consumption. The original key alone does not authorize retransmission after remote deduplication retention expires (S10/S13).
 - **SHOULD:** Scope idempotency keys by operation (`operationName`/endpoint/jobType) to prevent cross-operation collisions.
 
 **B7 — Treat model output as untrusted input**
@@ -232,12 +232,12 @@ Canonical structure (matches §4.4.6):
 
 **Terminal status mapping (recommended)**
 
-Apply this mapping **only when the job is terminal** (no further retries will be scheduled, or the job was explicitly cancelled). The orchestrator MUST NOT infer terminality from `runs[-1]` alone; it MUST consider retry policy (`attempt.count` vs `attempt.max`) and cancellation state.
-
+Apply this mapping **only when the declared job lifecycle is confirmed terminal**: actual execution has stopped and no further retries will be scheduled. The orchestrator MUST NOT infer terminality from `runs[-1]`, a cancellation request, or a cancellation acknowledgment alone; it MUST consider retry policy (`attempt.count` vs `attempt.max`) and confirmed execution state.
+Cancellation requested, confirmed execution stop, and external business outcome MUST remain distinct facts. A terminal local lifecycle state MUST NOT imply that an already-issued remote action did not execute or that its unknown business outcome is settled; retain the original action/key, reservations, and reconciliation reference under S10/S13 without adding undeclared fields to closed legacy envelopes.
 - If terminal and `runs[-1].result.status = ok` → `job.status = succeeded`
 - If terminal and `runs[-1].result.status = degraded` → `job.status = degraded`
 - If terminal and `runs[-1].result.status = error` → `job.status = failed`
-- If the job is explicitly cancelled → `job.status = cancelled` (even if the last run result is absent)
+- If cancellation has actually stopped the job execution within the declared cancellation contract → `job.status = cancelled` (even if the last run result is absent); this lifecycle status does not settle an unknown external business outcome.
 
 If `runs[-1].result.status = error` but retries remain, `job.status` SHOULD remain `queued` (waiting to retry) or `running` (retry in progress), depending on the orchestrator state machine.
 
@@ -265,14 +265,14 @@ This avoids schema drift between “algo output” and “backend envelope” an
 - **SHOULD:** Support best-effort cancellation for long jobs and propagate cancellation downstream when safe.
 - **MUST:** Each job type MUST define explicit budgets (time, steps/iterations, external calls, and cost where applicable).
   - Budgets MUST be classified as **hard** or **soft**:
-    - **Hard budget:** reaching the limit MUST stop further work and MUST prevent additional side effects. The job MUST transition to a terminal outcome and MUST emit a stable diagnostic code (e.g., `budget.exhausted`) indicating which budget triggered. If a partial/best-effort result is safe to return, the outcome MUST be `degraded`; otherwise it MUST be `failed`.
+    - **Hard budget:** reaching the limit MUST block new work and new business side effects under that budget, initiate the applicable bounded safety stop, and emit a stable diagnostic code (e.g., `budget.exhausted`) identifying the limiting budget. A terminal job outcome MUST be supported by confirmed execution state; budget exhaustion alone is not proof of termination or a settled business outcome. Where confirmed terminal execution and the declared result contract support a settled result, a safely returnable partial/best-effort result MUST be `degraded`; otherwise a confirmed failure MUST be `failed`. Unknown already-issued effects MUST remain unresolved under the original action/key and budget, as specified in B8.1 and S10/S13.
     - **Soft budget:** exceeding the limit MAY allow the job to continue, but MUST emit a stable diagnostic code or metric (e.g., `budget.exceeded`) for cost governance. Soft budgets MUST be explicitly documented per job type/stage/profile (including rationale, owner, and rollback/sunset plan), and SHOULD be used only when a hard cutoff would cause worse outcomes or when spend can only be estimated until completion.
 - **MUST:** Budget limits and consumption (or, at minimum, the limiting budget and its classification) MUST be recorded in the job envelope and emitted in metrics so cost regressions are observable and replayability is possible.
 - **SHOULD:** Budget checks SHOULD be performed in-loop and at stage boundaries (not only at the end).
 - **MUST:** Define concurrency and queue backpressure limits (max in-flight jobs, max queue depth policy) and expose them via metrics.
 - **SHOULD:** Backpressure behavior SHOULD be explicit (reject, shed load, queue, or degrade).
 - **MUST:** Backpressure behavior MUST be observable (metrics/logs/traces).
-
+- **MUST:** Reconciliation, polling, external cleanup/compensation, and resumed execution MUST have the applicable current authorization and explicit bounded resources under S10/S13; an exhausted or renewed budget MUST NOT clear original actions, consumption, or unknown outcomes. The preapproved local safety stop in S13 does not depend on fresh business authorization or an unavailable primary audit service. If authorized reconciliation resources are unavailable, retain the unresolved state.
 ##### 1.5 Persistence and migrations
 
 **B11 — Expand/contract migrations are the default**
@@ -357,7 +357,7 @@ The harness exists because, in Compatibility Mode, “everything was green in my
 
 
 **I4a — UI smoke coverage and UX evidence (when a user-facing UI exists)**
-- **MUST:** If the system has a user-facing UI (web/mobile/admin), the harness SHOULD include at least one **browser-level** smoke scenario (`smoke-ui`) for each canonical workflow (or document why API-level smoke is sufficient).
+- **MUST:** If the system has a user-facing UI (web/mobile/admin), the harness MUST cover each canonical workflow with a browser smoke scenario or document why API-level smoke is sufficient before using that alternative. The harness SHOULD prefer a **browser-level** scenario (`smoke-ui`). API coverage leaves applicable UI-specific checks in place.
 - **MUST:** UI smoke tests MUST use stable selectors (e.g., `data-testid`) and SHOULD align with the UI Spec Appendix’s Screen IDs (`UI-###`).
 - **MUST:** UI smoke failures MUST produce diagnosable artifacts (screenshot + trace/DOM snapshot where supported) and MUST surface correlation/request IDs so backend/job logs can be traced.
 - **SHOULD:** Keep UI smoke as deterministic as practical using seeded/scrubbed data, pinned versions, and stubs/snapshots for non-deterministic AI calls.
@@ -493,13 +493,13 @@ At minimum, support these tiers (use the canonical definitions in §7.3):
   - thresholds (pass/fail or tiers)
   - sampling policy (what cases are included and why)
   - reporting schema (how results are emitted and compared)
-- **MUST:** Evaluation logic used for gating MUST be runnable locally with pinned versions.
+- **MUST:** Evaluation logic used for gating MUST be runnable with pinned versions in its authorized environment: ordinary shared evaluations remain locally reproducible, while sealed scoring material MUST run only in an authorized isolated scoring environment under S17 and MUST NOT be copied into the development or candidate execution domain.
 
 **D8 — Scoring logic belongs to a shared contract surface**
-- **SHOULD:** If multiple repos/pipelines need the same “definition of success,” the scoring implementation SHOULD be distributed as a version-pinned scoring artifact.
+- **SHOULD:** If multiple repos/pipelines need the same “definition of success,” the ordinary shared scoring implementation SHOULD be distributed as a version-pinned scoring artifact; this does not authorize distribution of sealed scoring material.
   The artifact SHOULD be small and dependency-light (package or equivalent) and referenced from the contract hub.
 - **MUST:** Scoring artifacts used for CI/release gating MUST be version-pinned (no implicit `latest`), and the version used MUST be recorded in eval run manifests.
-- **MUST:** Success criteria MUST NOT exist only as private scripts in a single repo that other producers/consumers cannot run.
+- **MUST:** For ordinary shared evaluations, success criteria MUST NOT exist only as private scripts in a single repo that authorized producers/consumers cannot run. For sealed evaluations, authorized scoring runs in the isolated scoring domain under S17; developers receive the approved public criteria and bounded feedback contract, not secret inputs, labels, or scoring material. Public formulas do not become secret merely because an evaluation is sealed.
 
 **D9 — Two-tier eval suites (recommended)**
 - **SHOULD:** Maintain:
@@ -607,7 +607,7 @@ This chapter combines release/ops and security/privacy because they are operatio
 - **MUST:** Expand/contract rules MUST be followed for schema evolution.
 - **SHOULD:** For destructive changes (drops, narrowing types), require explicit annotation and extra review gates.
 
-**P8 — Contract publishing and upgrade hygiene**
+**P8 — Contract publishing and upgrade hygiene**. Prepare drafts and fixtures first. Deploy readers before enabling writers in each direction. Use §13.6 for extension handling and §13.7 for native format mappings.
 - **SHOULD:** Prefer automation to publish contract artifacts and open consumer upgrade PRs.
 - **MUST:** Do not publish or advertise a new **stable** contract version unless at least one producer deployment supports it in shared environments; use `proposed`/`experimental` tiers for contracts that are not yet broadly deployable.
 - **MUST:** Consumers MUST pin contract versions/tags; builds MUST NOT rely on “latest.”
@@ -639,11 +639,11 @@ This chapter combines release/ops and security/privacy because they are operatio
 - **MUST:** Enforce request size limits, timeouts, and rate limits at internet-facing boundaries.
 - **SHOULD:** Enforce per-tenant budgets in multi-tenant systems.
 - **MUST:** Budget/limit enforcement MUST be explicit and typed:
-  - **Hard limits/budgets** MUST fail fast (or terminate a job) with a stable, diagnosable outcome and stable diagnostic codes.
+  - **Hard limits/budgets** MUST reject new business work under an exhausted budget or initiate the applicable bounded safety stop, with a stable, diagnosable response and stable diagnostic codes; they MUST NOT claim a job has terminated before execution stop is confirmed.
   - **Soft budgets** MAY allow completion, but MUST emit stable diagnostics/metrics for cost governance and MUST be explicitly documented.
-- **MUST:** Limit/budget exhaustion MUST be handled explicitly and MUST NOT crash the process; it MUST produce a typed, diagnosable response or terminal job outcome and emit stable diagnostic codes.
+- **MUST:** Limit/budget exhaustion MUST be handled explicitly and MUST NOT crash the process; it MUST produce a typed, diagnosable response or a confirmed lifecycle outcome and emit stable diagnostic codes, while preserving unknown already-issued business effects separately under the original action/key and budget (B8.1/B10; S10/S13).
   - For synchronous APIs, return a stable error envelope/code (and an HTTP status consistent with your contract, e.g., `429`, `503`, or a typed `degraded` response).
-  - For async jobs, resolve to a terminal `failed` or `degraded` outcome with `budget.exhausted` (or equivalent) diagnostics.
+  - For async jobs, emit `budget.exhausted` (or equivalent) diagnostics and stop new business work under that budget; use terminal `failed` or `degraded` only when supported by confirmed execution state and the declared result contract, and never substitute either for an unknown external business outcome.
 - **SHOULD:** Prefer safe degradation modes (reduced quality, smaller result sets, delayed processing) over unbounded retries.
 
 ##### 4.4 Security baseline
@@ -928,7 +928,7 @@ Recommended options:
 - a standalone `UI_SPEC.md` / `docs/ui_spec_appendix.md` based on the same template
 
 Minimum required content:
-- design source of truth link (prototype)
+- approved, version-pinned design source of truth reference (prototype, or the approved UI Spec / alternative design baseline allowed by S16), with a stable locator and change record; do not invent prototype/frame IDs when that source is unavailable
 - screen inventory with stable Screen IDs (`UI-###`) and route IDs (if applicable)
 - workflow→screen maps for canonical workflows (`W#`)
 - per-screen state coverage for critical screens (loading/empty/error/permission)

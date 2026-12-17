@@ -1,0 +1,216 @@
+"""Current author revisions cannot rewrite or silently replace their history."""
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import zipfile
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+H = 'appendices/appendix-h-ui-design-review-checklist.md'
+spec = importlib.util.spec_from_file_location('history_validator', ROOT / 'tools/validate_modules.py')
+validator = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(validator)
+
+# Reviewed Q03 corrections and the explicit DEC05 candidate revision. These literal before/after pairs are independent
+# of both current catalogs and generated diffs; every other semantic field stays
+# frozen to the immutable Beta1 candidate, including IDs, ownership and scope.
+BETA2_REVIEWED_SEMANTIC_REVISIONS = {
+    ('das.architecture-modularity.domain.unjustified-boundary-merge-or-formalize', 'activation'): (
+        {'op': 'all', 'args': [
+            {'op': 'fact', 'key': 'activity.repo_or_sdmm_boundary'},
+            {'op': 'fact', 'key': 'boundary.no_context_rationale'}]},
+        {'op': 'all', 'args': [
+            {'op': 'fact', 'key': 'activity.repo_or_sdmm_boundary'},
+            {'op': 'fact', 'key': 'boundary.no_responsibility_rationale'}]},
+    ),
+    ('das.governance.verification-release.tooling.report-artifact-count-refs', 'strength'): ('SHOULD', 'MUST'),
+    ('das.governance.verification-release.tooling.report-executed', 'strength'): ('SHOULD', 'MUST'),
+    ('das.governance.verification-release.tooling.report-expected', 'strength'): ('SHOULD', 'MUST'),
+    ('das.governance.verification-release.verify.provide-full-gate', 'strength'): ('SHOULD', 'MUST'),
+    ('das.interaction.hfvi.hfvi.vis-header-doc-id', 'strength'): ('SHOULD', 'MUST'),
+    ('das.interaction.hfvi.hfvi.vis-header-governing-standard', 'strength'): ('SHOULD', 'MUST'),
+    ('das.interaction.hfvi.hfvi.vis-header-interaction-profile', 'strength'): ('SHOULD', 'MUST'),
+    ('das.interaction.hfvi.hfvi.vis-header-owner', 'strength'): ('SHOULD', 'MUST'),
+    ('das.interaction.hfvi.hfvi.vis-header-parent-master-doc', 'strength'): ('SHOULD', 'MUST'),
+    ('das.interaction.hfvi.hfvi.vis-header-scope', 'strength'): ('SHOULD', 'MUST'),
+    ('das.interaction.hfvi.hfvi.vis-header-status', 'strength'): ('SHOULD', 'MUST'),
+    ('das.interaction.hfvi.hfvi.vis-header-updated', 'strength'): ('SHOULD', 'MUST'),
+    ('das.ai-runtime-evaluation.data.no-private-only-success', 'activation'): (
+        {'op': 'fact', 'key': 'activity.eval_success_criteria'},
+        {'op': 'all', 'args': [
+            {'op': 'fact', 'key': 'activity.eval_success_criteria'},
+            {'op': 'fact', 'key': 'evaluation.ordinary_shared'}]},
+    ),
+    ('das.ai-runtime-evaluation.data.shared-scoring-artifact', 'activation'): (
+        {'op': 'fact', 'key': 'activity.shared_scoring_logic'},
+        {'op': 'all', 'args': [
+            {'op': 'fact', 'key': 'activity.shared_scoring_logic'},
+            {'op': 'fact', 'key': 'evaluation.ordinary_shared'}]},
+    ),
+    ('das.architecture-modularity.bdd.tier2-cost-controls', 'activation'): (
+        {'op': 'all', 'args': [
+            {'op': 'fact', 'key': 'activity.bdd_scenario'},
+            {'op': 'fact', 'key': 'scenario.tier_2'}]},
+        {'op': 'all', 'args': [
+            {'op': 'fact', 'key': 'activity.bdd_scenario'},
+            {'op': 'fact', 'key': 'scenario.live_service_check'}]},
+    ),
+    ('das.architecture-modularity.bdd.tier2-isolated', 'activation'): (
+        {'op': 'all', 'args': [
+            {'op': 'fact', 'key': 'activity.bdd_scenario'},
+            {'op': 'fact', 'key': 'scenario.tier_2'}]},
+        {'op': 'all', 'args': [
+            {'op': 'fact', 'key': 'activity.bdd_scenario'},
+            {'op': 'fact', 'key': 'scenario.live_service_check'}]},
+    ),
+    ('das.contracts-compatibility.multirepo.no-hidden-success-definition', 'activation'): (
+        {'op': 'fact', 'key': 'activity.cross_repo_scoring_contract'},
+        {'op': 'all', 'args': [
+            {'op': 'fact', 'key': 'activity.cross_repo_scoring_contract'},
+            {'op': 'fact', 'key': 'evaluation.ordinary_shared'}]},
+    ),
+    ('das.contracts-compatibility.multirepo.scoring-locally-runnable', 'activation'): (
+        {'op': 'fact', 'key': 'activity.cross_repo_scoring_contract'},
+        {'op': 'all', 'args': [
+            {'op': 'fact', 'key': 'activity.cross_repo_scoring_contract'},
+            {'op': 'fact', 'key': 'evaluation.ordinary_shared'}]},
+    ),
+    ('das.interaction.standard-ui.ui.ambiguous-behavior-enough-exported-images', 'activation'): (
+        {'op': 'all', 'args': [
+            {'op': 'any', 'args': [
+                {'op': 'fact', 'key': 'surface.ui'},
+                {'op': 'fact', 'key': 'surface.hfvi'}]},
+            {'op': 'fact', 'key': 'activity.ui_spec_doc'},
+            {'op': 'fact', 'key': 'ui.behavior_ambiguous_in_words'}]},
+        {'op': 'all', 'args': [
+            {'op': 'any', 'args': [
+                {'op': 'fact', 'key': 'surface.ui'},
+                {'op': 'fact', 'key': 'surface.hfvi'}]},
+            {'op': 'fact', 'key': 'activity.ui_spec_doc'},
+            {'op': 'fact', 'key': 'ui.behavior_ambiguous_in_words'},
+            {'op': 'fact', 'key': 'design.interactive_prototype_baseline'}]},
+    ),
+    ('das.interaction.standard-ui.ui.ambiguous-behavior-prototype-link', 'activation'): (
+        {'op': 'all', 'args': [
+            {'op': 'any', 'args': [
+                {'op': 'fact', 'key': 'surface.ui'},
+                {'op': 'fact', 'key': 'surface.hfvi'}]},
+            {'op': 'fact', 'key': 'activity.ui_spec_doc'},
+            {'op': 'fact', 'key': 'ui.behavior_ambiguous_in_words'}]},
+        {'op': 'all', 'args': [
+            {'op': 'any', 'args': [
+                {'op': 'fact', 'key': 'surface.ui'},
+                {'op': 'fact', 'key': 'surface.hfvi'}]},
+            {'op': 'fact', 'key': 'activity.ui_spec_doc'},
+            {'op': 'fact', 'key': 'ui.behavior_ambiguous_in_words'},
+            {'op': 'fact', 'key': 'design.interactive_prototype_baseline'}]},
+    ),
+}
+
+
+@pytest.fixture
+def bundle(tmp_path):
+    return Path(shutil.copytree(ROOT, tmp_path / 'standard'))
+
+
+def inputs(root):
+    return validator.load(root / 'standard_modules.json'), validator.load(root / 'migration/legacy_normative_baseline.json')
+
+
+def test_current_clarification_and_historical_candidate_keep_distinct_meanings():
+    catalog, baseline = inputs(ROOT)
+    source = next(item for item in baseline['sources'] if item['path'] == H)
+    historical = validator.legacy_source(ROOT, source)
+    current = (ROOT / H).read_text()
+    old_row = next(line for line in historical.splitlines() if line.startswith('| Accessibility |'))
+    new_row = next(line for line in current.splitlines() if line.startswith('| Accessibility |'))
+    assert '| P0 | Yes |' in old_row
+    assert '| P0 | Partial |' in new_row
+    validator.validate(catalog, baseline)
+    rendered = validator.render_views(catalog, baseline)
+    assert new_row in rendered['modules/requirements.md']
+    for source in baseline['sources']:
+        assert hashlib.sha256(validator.legacy_source(ROOT, source).encode()).hexdigest() == source['sha256']
+    with zipfile.ZipFile(ROOT / 'tests/compat/v1.5.0-beta.1/standard-content.zip') as archive:
+        assert archive.read('VERSION') == b'1.5.0-beta.1\n'
+        assert json.loads(archive.read('standard_manifest.json'))['standardVersion'] == '1.5.0-beta.1'
+        old = json.loads(archive.read('standard_requirements.json'))
+    new = validator.load(ROOT / 'standard_requirements.json')
+    semantic_fields = ('id', 'ownerModule', 'parentClause', 'legacyUnitId', 'strength',
+                       'applicability', 'criterion', 'activation')
+    assert [leaf['id'] for leaf in old['requirements']] == [leaf['id'] for leaf in new['requirements']]
+    assert len(BETA2_REVIEWED_SEMANTIC_REVISIONS) == 21
+    assert sum(field == 'strength' for _, field in BETA2_REVIEWED_SEMANTIC_REVISIONS) == 12
+    assert sum(field == 'activation' for _, field in BETA2_REVIEWED_SEMANTIC_REVISIONS) == 9
+    checked_revisions = set()
+    for historical_leaf, current_leaf in zip(old['requirements'], new['requirements'], strict=True):
+        for field in semantic_fields:
+            identity = (historical_leaf['id'], field)
+            if identity in BETA2_REVIEWED_SEMANTIC_REVISIONS:
+                before, after = BETA2_REVIEWED_SEMANTIC_REVISIONS[identity]
+                assert before != after, identity
+                assert historical_leaf.get(field) == before, identity
+                assert current_leaf.get(field) == after, identity
+                checked_revisions.add(identity)
+            else:
+                assert historical_leaf.get(field) == current_leaf.get(field), identity
+    assert checked_revisions == set(BETA2_REVIEWED_SEMANTIC_REVISIONS)
+
+
+@pytest.mark.parametrize('fault', ['legacy-bytes', 'beta1-archive', 'extra-current-change'])
+def test_direct_leaf_validation_rejects_history_or_unreviewed_author_changes(bundle, fault):
+    if fault == 'legacy-bytes':
+        path = bundle / 'migration/legacy/v1.4.0' / H
+        path.write_text(path.read_text().replace('MUST', 'MAY', 1))
+    elif fault == 'beta1-archive':
+        path = bundle / 'tests/compat/v1.5.0-beta.1/standard-content.zip'
+        path.write_bytes(path.read_bytes() + b'changed historical archive')
+    else:
+        path = bundle / H
+        path.write_text(path.read_text().replace('MUST', 'MAY', 1))
+    with pytest.raises(ValueError):
+        validator.validate_requirements(*inputs(bundle), bundle)
+
+
+def test_governed_status_examples_use_the_manifest_vocabulary():
+    status = json.loads((ROOT / "standard_manifest.json").read_text())
+    governance = (ROOT / "DAS_GOVERNANCE_COLLABORATION.md").read_text()
+    prompt = (ROOT / "templates/prompts/reverse_engineer_a_master_doc.md").read_text()
+    assert "Status: deprecated" in governance and "Status: Deprecated" not in governance
+    assert "Status: draft" in prompt and 'Use "Draft"' not in prompt
+    assert prompt.index("Document Control header") < prompt.rindex("Conformance Summary")
+    assert {'draft', 'deprecated'} <= set(status['enums']['docStatuses'])
+
+
+def test_snapshot_summary_keeps_publication_and_mirror_scopes_separate():
+    appendix = (ROOT / "appendices/appendix-l-tooling-standard.md").read_text()
+    summary = appendix.split("### Release snapshots\n", 1)[1].split("## L.3", 1)[0]
+    assert "Canonical standard releases MUST be consumable as immutable snapshots" in summary
+    assert "Governed mirrors SHOULD" in summary and "MUST reference" in summary
+    assert "Canonical standard releases and governed mirrors SHOULD" not in summary
+
+
+def test_contract_rollout_preserves_reader_direction_and_field_policy():
+    guide = (ROOT / "guides/domain-behavior-and-reuse.md").read_text()
+    assert "先部署并验证服务端" in guide and "先让所有相关客户端" in guide
+    assert "stable" in guide and "共享环境" in guide
+    for letter in ('c', 'e', 'g'):
+        appendix = next((ROOT / 'appendices').glob(f'appendix-{letter}-*.md')).read_text()
+        assert "§13.6" in appendix and "§13.7" in appendix
+
+
+def test_beta2_optional_claims_reference_their_guidance():
+    guide = (ROOT / 'guides/domain-behavior-and-reuse.md').read_text()
+    history = (ROOT / 'migration/author-history.md').read_text()
+    master = next((ROOT / 'appendices').glob('appendix-c-*.md')).read_text()
+    module = next((ROOT / 'appendices').glob('appendix-m-*.md')).read_text()
+    for number in range(6, 12):
+        decision = f'DEC{number:02d}'
+        assert f'| {decision} |' in history
+        heading = next(line for line in guide.splitlines() if line.startswith(f'## {number + 11}. '))
+        assert decision in heading
+    assert 'guide §17' in module
+    assert all(ref in master for ref in ('guide §18', 'guide §19', 'guide §20', 'guide §§21–22'))

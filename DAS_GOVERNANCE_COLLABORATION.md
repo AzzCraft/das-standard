@@ -5,8 +5,8 @@
 - Owner: DAS Maintainers
 - Status: active
 - Governing standard: SPECIFICATION.md
-- Last updated: 2026-10-06
-- Scope: Roles, decision rights, review workflow, approval expectations, break-glass protocol, and dispute-resolution guidance shipped with the DAS v1.4.0 release.
+- Last updated: 2026-12-11
+- Scope: Roles, decision rights, review workflow, approval expectations, break-glass protocol, and dispute-resolution guidance shipped with this DAS standard release.
 - Parent standard: SPECIFICATION.md
 - Doc family role: subordinate_doc
 - Addendum kind: governance
@@ -33,7 +33,7 @@ This addendum **does not** replace your organization’s security/compliance pol
 
 ## Relationship to the main standard
 
-This addendum is subordinate to the Docs as Software (DAS) Standard v1.5.0-beta.1. It elaborates the governance guidance in §9.1 and §9.6 without changing the main standard's conformance, precedence, or verification rules.
+This addendum is subordinate to the Docs as Software (DAS) Standard v1.5.0-beta.2. It elaborates the governance guidance in §§9.1–9.2, §9.6, and §9.8 without changing the main standard's conformance, precedence, or verification rules.
 
 ---
 
@@ -98,12 +98,12 @@ Every doc in the **Master Doc set** (including sub-docs) MUST begin with a minim
 - Doc Title
 - Doc ID (stable)
 - Owner
-- Status (Draft/Active/Deprecated)
+- Status (`draft | active | frozen | deprecated`, from `standard_manifest.json`)
 - Last updated (YYYY-MM-DD)
 - Scope (what this doc covers / does not cover)
+- Governing standard
 
 Recommended additional fields:
-
 - Decision Owner(s)
 - Related contracts (IDs)
 - Related repos/modules
@@ -118,7 +118,7 @@ The main DAS Standard allows a Master Doc to be implemented as a **doc set** (ca
 Rules:
 
 - **MUST:** There MUST be exactly one canonical Master Doc entrypoint.
-- **MUST:** The entrypoint MUST contain the minimum required content (§9.4 of the main standard) and MUST link to any delegated content; multi-party governance requirements are described in §9.6.
+- **MUST:** The entrypoint MUST contain the minimum required content (§9.1 and §9.6 of the main standard) and MUST link to any delegated content; subordinate-document metadata is required by §9.2, and multi-party governance requirements are described in §9.8.
 - **MUST:** All links in the canonical doc set MUST be stable (prefer repo-relative paths).
 - **SHOULD:** Avoid duplicating the same truth in multiple places. If duplication is unavoidable, you MUST declare which one is SSOT.
 
@@ -169,7 +169,7 @@ An RFC template is provided in §10.2.
 
 - **MUST:** Deprecations MUST be explicit and time-bounded.
 - **MUST:** A deprecated doc MUST link to its replacement.
-- **SHOULD:** Use a consistent front-matter marker, e.g., `Status: Deprecated` + `Superseded by: ...`.
+- **SHOULD:** Use a consistent front-matter marker, e.g., `Status: deprecated` + `Superseded by: ...`.
 
 ---
 
@@ -300,8 +300,8 @@ Copy/paste:
 ---
 Doc ID: DOC-XXX
 Owner: <team or person>
-Decision Owner: <team or person>  # optional if no cross-boundary decisions
-Governing standard: Docs as Software (DAS) Standard v1.5.0-beta.1
+Doc Title: <title>
+Governing standard: Docs as Software (DAS) Standard v1.5.0-beta.2
 Status: draft | active | frozen | deprecated
 Last updated: YYYY-MM-DD
 Scope: <what this doc covers and what it explicitly does not>
@@ -312,14 +312,14 @@ Scope: <what this doc covers and what it explicitly does not>
 
 ```md
 # RFC-YYYY-NNN: <title>
-
+- Doc ID: RFC-YYYY-NNN
 - Status: draft | active | frozen | deprecated
-- Owners: <names/teams>
+- Owner: <name/team; richer Owners or RACI detail may be added separately>
 - Decision Owner: <name/team>
-- Related repos: <...>
-- Related contracts/IDs: <...>
+- Scope: <what this RFC covers / excludes; affected repos and contract IDs>
+- Governing standard: <canonical standard reference and pinned version>
 - Last updated: YYYY-MM-DD
-
+- Parent Master Doc: <canonical entrypoint>
 ## Problem
 
 ## Goals / non-goals
@@ -327,7 +327,7 @@ Scope: <what this doc covers and what it explicitly does not>
 ## Options considered
 
 ## Decision
-
+- RFC outcome: <accepted | rejected | superseded when decided; separate from document Status>
 ## Compatibility / migration plan
 
 ## Verification plan

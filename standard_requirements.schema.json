@@ -4316,6 +4316,7 @@
                                                             },
                                                             "strength": {
                                                               "enum": [
+                                                                "MUST",
                                                                 "SHOULD"
                                                               ]
                                                             },
@@ -4381,7 +4382,36 @@
                                                             "activation": {
                                                               "$ref": "#/$defs/expression"
                                                             }
-                                                          }
+                                                          },
+                                                          "allOf": [
+                                                            {
+                                                              "if": {
+                                                                "properties": {
+                                                                  "criterion": {
+                                                                    "enum": [
+                                                                      "report-artifact-count-refs",
+                                                                      "report-executed",
+                                                                      "report-expected"
+                                                                    ]
+                                                                  }
+                                                                }
+                                                              },
+                                                              "then": {
+                                                                "properties": {
+                                                                  "strength": {
+                                                                    "const": "MUST"
+                                                                  }
+                                                                }
+                                                              },
+                                                              "else": {
+                                                                "properties": {
+                                                                  "strength": {
+                                                                    "const": "SHOULD"
+                                                                  }
+                                                                }
+                                                              }
+                                                            }
+                                                          ]
                                                         },
                                                         "else": {
                                                           "if": {

@@ -91,6 +91,23 @@ Notes:
 
 <!-- DAS-EDITION-1.5-CHANGELOG -->
 
+## 1.5.0-beta.2 — 2026-12-14 review update (unpublished content candidate)
+
+- Correct existing replay, full-verification, VIS header and report-field conflicts; retain proportionate small-repository verification.
+- Separate live-service checks from determinism tiers; preserve frozen historical requirements and record the exact 20 current semantic field changes in `migration/author-history.md`.
+- Clarify composite invariants, hard-budget/unknown outcomes, ordinary versus sealed evaluation, approved design alternatives, document status and BDD W/FR traceability.
+- Correct the Import Linter 2.5.2 example and test actual legal and illegal dependencies.
+- Include the clause-linked glossary as supporting material; regenerate current catalogs, reading views, contract copies and content snapshot.
+- Complete semantic equality with Beta1, product acceptance and publication eligibility are not claimed. Existing local build receipts apply only to their recorded bytes.
+
+## 1.5.0-beta.2 — 2026-12-11 (unpublished content candidate)
+
+- Separate frozen 1.4 originals and the complete Beta1 content archive from current authors.
+- ST02: Appendix H accessibility automation is Partial; separate scan, browser and human evidence. Existing obligation identities and strengths remain unchanged.
+- Include the informative domain, behavior and reuse guide.
+- Carry the four explicitly adopted Game files and their GS/GA mapping in the Standard content package.
+
+
 ## v1.5.0-beta.1 — unpublished content candidate, 2026-10-06
 
 Normative additions cover approved applicability, precise exchange boundaries,

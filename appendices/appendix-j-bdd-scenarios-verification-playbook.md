@@ -18,14 +18,14 @@ BDD here is not a specific framework. It is the practice of:
   - or `W1.S1`, `W1.S2`, … (workflow-scoped)
 
 Each scenario MUST reference:
-- the workflow (`W#`) and/or functional requirement (`FR-###`) it validates,
+- the workflow (`W#`) and functional requirement (`FR-###`) it validates,
 - the contract surface(s) it exercises (route IDs, schema IDs, job types),
 - and the gate(s) that run it.
-
+A workflow-only or requirement-only link is insufficient: each scenario records both relationships, while its selected tests retain their actual verification scope (J.5).
 **Gherkin template (example)**
 
 ```gherkin
-Feature: {{FEATURE_NAME}}  # maps to F-### and/or W#
+Feature: {{FEATURE_NAME}}  # feature association F-###; each scenario below records both W# and FR-###
 
   # Traceability:
   # - Workflows: W1
@@ -48,7 +48,7 @@ Feature: {{FEATURE_NAME}}  # maps to F-### and/or W#
   - adapter behavior (API/job handlers),
   - and boundary validations (contract tests).
 - **Integration-harness scenarios** MUST cover:
-  - cross-repo flows (frontend → backend → algo),
+  - cross-repo flows through the actual applicable components (for example frontend → backend → algo when all three exist),
   - compatibility windows (old/new fixtures),
   - and critical production smoke flows.
 
@@ -60,7 +60,7 @@ Scenarios that exercise AI pipelines MUST declare their determinism expectations
   - use cassettes, snapshots, or pinned fixtures,
   - treat model outputs as untrusted input and validate against schemas,
   - and enforce budgets with explicit termination codes.
-- **Tier 2** scenarios MAY call live services, but MUST be isolated from the default `verify` gate and MUST have explicit cost controls.
+- Separately approved live-service scenarios MAY call live services within the approved network and resource bounds, regardless of determinism tier, but MUST be isolated from the default `verify` gate and MUST have explicit cost controls. Tier 2 still means bitwise deterministic; live connectivity does not establish that property.
 
 ### J.5 Turning scenarios into gates
 
@@ -68,10 +68,10 @@ A practical mapping:
 
 - `unit`: domain invariants and transformations (fast, deterministic).
 - `contract`: schema + fixture validation + compatibility decoding.
-- `integration`: adapter-level tests (HTTP/job handlers) with fake infra.
+- `integration`: adapter-level tests (HTTP/job handlers) may use fake infra; such tests establish the exercised adapter behavior, not real persistence, transaction isolation, migration or external-effect correctness.
 - `e2e smoke`: a small set of critical scenarios, cross-module or cross-repo.
 - `replay/eval`: pipeline scenarios with golden fixtures + deterministic reports.
-
+For a real storage or external-effect claim, select an appropriate real integration check; record rule sources, unresolved questions and independently justified expected results. See [verification boundaries and examples, §3](../guides/domain-behavior-and-reuse.md). This does not require all infrastructure or UI E2E on every change.
 **SHOULD:** Every critical workflow (`W#`) SHOULD have at least one automated scenario in a CI gate.
 
 **MUST:** If that is infeasible in the short term, the Master Doc MUST document the gap, the owner, and a milestone date.

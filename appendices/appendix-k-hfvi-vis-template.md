@@ -20,11 +20,11 @@ Non-goals:
 
 ## K.2 Minimum Document Control header
 
-A governed VIS SHOULD include, at minimum:
+A governed VIS MUST include, at minimum (main standard §9.2):
 
 - `Doc ID`
 - `Owner`
-- `Status`
+- `Status`: `draft | active | frozen | deprecated`
 - `Governing standard`
 - `Last updated`
 - `Scope`
@@ -54,9 +54,9 @@ Rules:
 
 ## K.4 Visual aggregates and component anchors (required)
 
-Each composite HFVI entity MUST be modeled as a visual aggregate with explicit invariants.
+Each composite HFVI entity MUST be modeled as a visual aggregate with explicit invariants. A composite entity is a set of elements that move, participate in hit testing, or transform together in one interaction and therefore have relationships across elements; a single element or a grouping used only for organization is not made composite by this rule. Other visual aggregates follow the recommendation in §6.8.5; debug invariant checks remain SHOULD for all aggregates.
 
-For each aggregate:
+For each composite aggregate:
 
 - Aggregate ID: `AGG-###`
 - Inputs (domain/sim state): what state it consumes and from where
@@ -193,6 +193,6 @@ Template:
 ## K.8 Verification expectations
 
 - HFVI products SHOULD treat scene state and interaction state as contract-adjacent surfaces.
-- Replay fixtures SHOULD be deterministic enough for CI to detect regressions without relying on manual eyeballing alone.
+- The visual verification gate MUST run deterministic input replay (cassette-based) for critical interactions and capture screenshot baselines for key frames, as required by §6.8.6.
 - Visual regression SHOULD be paired with semantic state assertions so purely pixel-based baselines do not become the only source of truth.
 - Frontend repos that ship HFVI surfaces MUST provide a `verify --visual` gate or an equivalent replay/visual baseline workflow.

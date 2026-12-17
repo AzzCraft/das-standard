@@ -85,6 +85,10 @@ def validate_content_inventory(root, manifest):
     if missing:
         raise ValueError(f'required repo-canonical content omitted: {sorted(missing)}')
     for name in members:
+        # Frozen original bytes are archival validation inputs. Their original
+        # relative links belong to that historical tree, not today's navigation.
+        if name.startswith('migration/legacy/v1.4.0/'):
+            continue
         if not name.endswith('.md'):
             continue
         text = (root / name).read_text(encoding='utf-8')

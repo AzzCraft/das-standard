@@ -189,9 +189,15 @@ def test_collaboration_and_visual_companions_preserve_optional_advice_and_author
     assert 'Slow gates MAY be deferred' in validator.source_fragment(ROOT, collaboration['regulated-break-glass-required-compliance-no-bypass']['contextRefs'][0])
     ui = 'das.interaction.standard-ui.ui.'
     hfvi = 'das.interaction.hfvi.hfvi.'
-    assert by_id[ui+'ambiguous-behavior-prototype-link']['activation']['args'][-1]['key'] == 'ui.behavior_ambiguous_in_words'
+    for criterion in ('ambiguous-behavior-prototype-link', 'ambiguous-behavior-enough-exported-images'):
+        assert by_id[ui+criterion]['activation'] == {'op': 'all', 'args': [
+            {'op': 'any', 'args': [
+                {'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]},
+            {'op': 'fact', 'key': 'activity.ui_spec_doc'},
+            {'op': 'fact', 'key': 'ui.behavior_ambiguous_in_words'},
+            {'op': 'fact', 'key': 'design.interactive_prototype_baseline'}]}
     assert by_id[ui+'boundary-workflow-contract-map']['activation']['args'][-1]['key'] == 'workflow.crosses_boundary'
-    assert all(by_id[hfvi+'vis-header-'+field]['strength'] == 'SHOULD' for field in (
+    assert all(by_id[hfvi+'vis-header-'+field]['strength'] == 'MUST' for field in (
         'doc-id', 'owner', 'status', 'governing-standard', 'updated', 'scope', 'parent-master-doc', 'interaction-profile'))
     assert by_id[hfvi+'scene-frame-budget']['strength'] == 'SHOULD'
     assert any(ref['path'].endswith('appendix-d-ui-spec-appendix-template.md') for ref in by_id[ui+'repair-ux']['contextRefs'])
@@ -200,7 +206,8 @@ def test_collaboration_and_visual_companions_preserve_optional_advice_and_author
 
 
 @pytest.mark.parametrize('fault', ['severity-as-permission', 'weaken-independent-review',
-                                 'force-rfc', 'omit-compliance-precedence', 'strengthen-vis-advice'])
+                                 'force-rfc', 'omit-compliance-precedence', 'strengthen-vis-advice',
+                                 'weaken-vis-header', 'force-prototype-on-alternative-baseline'])
 def test_companion_scope_and_advice_cannot_be_rewritten(bundle, fault):
     leaves = validator.load(bundle / 'standard_requirements.json')
     by_id = {leaf['id']: leaf for leaf in leaves['requirements']}
@@ -209,7 +216,9 @@ def test_companion_scope_and_advice_cannot_be_rewritten(bundle, fault):
     elif fault == 'weaken-independent-review': by_id[prefix+'break-glass-independent-senior-review']['strength'] = 'SHOULD'
     elif fault == 'force-rfc': by_id[prefix+'high-impact-or-contentious-rfc']['strength'] = 'MUST'
     elif fault == 'omit-compliance-precedence': by_id[prefix+'regulated-break-glass-required-compliance-no-bypass']['contextRefs'].pop()
-    else: by_id['das.interaction.hfvi.hfvi.vis-header-parent-master-doc']['strength'] = 'MUST'
+    elif fault == 'strengthen-vis-advice': by_id['das.interaction.hfvi.hfvi.scene-frame-budget']['strength'] = 'MUST'
+    elif fault == 'weaken-vis-header': by_id['das.interaction.hfvi.hfvi.vis-header-parent-master-doc']['strength'] = 'SHOULD'
+    else: by_id['das.interaction.standard-ui.ui.ambiguous-behavior-prototype-link']['activation']['args'].pop()
     (bundle / 'standard_requirements.json').write_text(json.dumps(leaves) + '\n')
     with pytest.raises((ValueError, ValidationError)):
         validator.validate(*inputs(bundle), bundle)
@@ -411,7 +420,13 @@ def test_tooling_appendix_reuses_main_rules_and_preserves_recommendations():
     tooling = [leaf for leaf in leaves['requirements'] if leaf['id'].startswith(
         'das.governance.verification-release.tooling.')]
     assert len(tooling) == 26
-    assert {leaf['strength'] for leaf in tooling} == {'SHOULD'}
+    required_report_fields = {'report-expected', 'report-executed', 'report-artifact-count-refs'}
+    assert {leaf['criterion'] for leaf in tooling if leaf['strength'] == 'MUST'} == required_report_fields
+    for leaf in tooling:
+        assert leaf['strength'] == ('MUST' if leaf['criterion'] in required_report_fields else 'SHOULD')
+        if leaf['criterion'] in required_report_fields:
+            assert leaf['activation'] == {'op': 'fact', 'key': 'activity.governed_verify_report'}
+            assert validator.source_fragment(ROOT, leaf['strengthRef']) == 'MUST'
     assert by_id['das.governance.verification-release.verify.reproducible-tooling-lock']['strength'] == 'MUST'
     assert by_id['das.governance.verification-release.verify.closure-structured-pins']['activation'] == {
         'op': 'fact', 'key': 'activity.release_or_adoption_closure'}
@@ -432,7 +447,9 @@ def test_tooling_appendix_reuses_main_rules_and_preserves_recommendations():
 
 @pytest.mark.parametrize('fault', ['promote-lock-fields', 'hide-output-condition',
                                  'drop-pin-context', 'weaken-existing-pin',
-                                 'hide-missing-results', 'drop-release-check'])
+                                 'hide-missing-results', 'drop-release-check',
+                                 'weaken-report-expected', 'weaken-report-executed',
+                                 'weaken-report-artifact-count-refs'])
 def test_tooling_appendix_cannot_weaken_pins_or_turn_optional_mechanisms_into_mandates(bundle, fault):
     catalog, baseline = inputs(bundle)
     leaves = validator.load(bundle / 'standard_requirements.json')
@@ -448,6 +465,8 @@ def test_tooling_appendix_cannot_weaken_pins_or_turn_optional_mechanisms_into_ma
     elif fault == 'hide-missing-results':
         by_id['das.governance.verification-release.verify.report-no-results-fails']['activation'] = {
             'op': 'fact', 'key': 'permission.results_available'}
+    elif fault.startswith('weaken-report-'):
+        by_id['das.governance.verification-release.tooling.' + fault.removeprefix('weaken-')]['strength'] = 'SHOULD'
     else:
         leaves['requirements'].remove(by_id['das.governance.verification-release.tooling.check-pinned-refs'])
     (bundle / 'standard_requirements.json').write_text(json.dumps(leaves) + '\n')
@@ -483,9 +502,15 @@ def test_original_playbooks_keep_migration_ui_review_and_scenario_scope():
         {'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}
     assert deferred['args'][1]['args'][-1]['key'] == 'ui.p1_deferred'
     assert by_id['das.architecture-modularity.ddd.shallow-inheritance']['strength'] == 'SHOULD'
-    live = by_id['das.architecture-modularity.bdd.tier2-isolated']
-    assert live['activation']['args'][-1]['key'] == 'scenario.tier_2'
-    assert 'MAY call live services' in validator.source_fragment(ROOT, live['contextRefs'][0])
+    for criterion in ('tier2-isolated', 'tier2-cost-controls'):
+        live = by_id['das.architecture-modularity.bdd.' + criterion]
+        assert live['activation'] == {'op': 'all', 'args': [
+            {'op': 'fact', 'key': 'activity.bdd_scenario'},
+            {'op': 'fact', 'key': 'scenario.live_service_check'}]}
+        context = validator.source_fragment(ROOT, live['contextRefs'][0])
+        assert 'MAY call live services' in context
+        assert 'regardless of determinism tier' in context
+        assert 'Tier 2 still means bitwise deterministic' in context
     for identity, source in (
         ('das.architecture-modularity.domain.scenario-trace-contracts', 'appendix-j-'),
         ('das.architecture-modularity.domain.critical-executable-scenarios', 'appendix-j-'),
@@ -496,7 +521,7 @@ def test_original_playbooks_keep_migration_ui_review_and_scenario_scope():
 
 
 @pytest.mark.parametrize('fault', ['all-required-triggers', 'approval-hides-ui-duty',
-                                 'tier2-only-live', 'upgrade-inheritance',
+                                 'tier2-only-live', 'live-hidden-until-used', 'upgrade-inheritance',
                                  'cutover-loses-tier', 'drop-original-scenario-context'])
 def test_playbook_mapping_rejects_weakened_scope_or_promoted_guidance(bundle, fault):
     catalog, baseline = inputs(bundle)
@@ -508,6 +533,9 @@ def test_playbook_mapping_rejects_weakened_scope_or_promoted_guidance(bundle, fa
         by_id['das.interaction.standard-ui.review.judgement-human']['activation'] = {
             'op': 'fact', 'key': 'permission.ui_review_approved'}
     elif fault == 'tier2-only-live':
+        by_id['das.architecture-modularity.bdd.tier2-isolated']['activation']['args'].append({
+            'op': 'fact', 'key': 'scenario.tier_2'})
+    elif fault == 'live-hidden-until-used':
         by_id['das.architecture-modularity.bdd.tier2-isolated']['activation']['args'].append({
             'op': 'fact', 'key': 'scenario.live_services_used'})
     elif fault == 'upgrade-inheritance':
@@ -555,8 +583,8 @@ def test_ui_smoke_choice_keeps_recommendation_and_api_alternative_in_its_body():
     leaf = next(row for row in leaves['requirements'] if row['id'] ==
                 'das.governance.verification-release.integration.browser-smoke-or-api-rationale')
     body = validator.source_fragment(ROOT, leaf['bodyRefs'][0])
-    assert body == ('SHOULD include at least one **browser-level** smoke scenario (`smoke-ui`) '
-                    'for each canonical workflow (or document why API-level smoke is sufficient).')
+    assert body == ('cover each canonical workflow with a browser smoke scenario or document why '
+                    'API-level smoke is sufficient before using that alternative.')
     assert leaf['strength'] == 'MUST'
     assert validator.source_fragment(ROOT, leaf['strengthRef']) == 'MUST'
     assert leaf['activation'] == {'op': 'all', 'args': [
@@ -566,6 +594,9 @@ def test_ui_smoke_choice_keeps_recommendation_and_api_alternative_in_its_body():
     # browser mechanism or remove the original documented API alternative.
     context = validator.source_fragment(ROOT, leaf['contextRefs'][0])
     assert '**MUST:** If the system has a user-facing UI' in context
+    assert 'the harness MUST ' + body in context
+    assert 'SHOULD prefer a **browser-level** scenario (`smoke-ui`)' in context
+    assert 'API coverage leaves applicable UI-specific checks in place.' in context
     assert body in context
 
 
@@ -641,6 +672,12 @@ def test_data_evals_keep_immutable_pointer_choices_privacy_and_original_tiers():
     assert 'Tier 2 (bitwise / fully deterministic)' in context
     assert data['eval-run-environment-fingerprint']['strength'] == 'SHOULD'
     assert data['stochastic-regression-detection']['strength'] == 'SHOULD'
+    for criterion, activity in (
+            ('no-private-only-success', 'activity.eval_success_criteria'),
+            ('shared-scoring-artifact', 'activity.shared_scoring_logic')):
+        assert data[criterion]['activation'] == {'op': 'all', 'args': [
+            {'op': 'fact', 'key': activity},
+            {'op': 'fact', 'key': 'evaluation.ordinary_shared'}]}
     assert leaves['qualificationEligible'] is False
 
 
@@ -654,7 +691,8 @@ def test_data_evaluation_module_covers_pure_data_without_fabricating_ai_capabili
 
 @pytest.mark.parametrize('fault', ['optional-uri-always', 'snapshot-without-condition', 'hide-debug-controls',
                                  'label-all-datasets', 'upgrade-fingerprint', 'omit-network-duty',
-                                 'drop-tier-context', 'drop-dataset-context', 'missing-appendix-parent'])
+                                 'drop-tier-context', 'drop-dataset-context', 'missing-appendix-parent',
+                                 'force-sealed-scoring-distribution'])
 def test_data_evals_mapping_rejects_lost_choices_and_fake_privacy_exemptions(bundle, fault):
     catalog, baseline = inputs(bundle)
     leaves = validator.load(bundle / 'standard_requirements.json')
@@ -668,6 +706,7 @@ def test_data_evals_mapping_rejects_lost_choices_and_fake_privacy_exemptions(bun
     elif fault == 'omit-network-duty': leaves['requirements'].remove(by_id[prefix + 'no-unstable-gating-network'])
     elif fault == 'drop-tier-context': by_id[prefix + 'eval-determinism-tier']['contextRefs'].pop()
     elif fault == 'drop-dataset-context': by_id['das.contracts-compatibility.contract.dataset-hash-method']['contextRefs'].pop()
+    elif fault == 'force-sealed-scoring-distribution': by_id[prefix + 'shared-scoring-artifact']['activation']['args'].pop()
     else:
         owner = next(module for module in catalog['modules'] if module['id'] == 'das.ai-runtime-evaluation')
         owner['clauseIds'].remove('A-G')
@@ -841,6 +880,10 @@ def test_multirepo_contract_rules_preserve_independent_owner_and_pure_helpers():
     assert rules['strict-internet-version-negotiation']['activation'] == {'op': 'all', 'args': [
         {'op': 'fact', 'key': 'activity.internet_facing_contract'},
         {'op': 'fact', 'key': 'contract.strict_decoding_selected'}]}
+    for key in ('scoring-locally-runnable', 'no-hidden-success-definition'):
+        assert rules[key]['activation'] == {'op': 'all', 'args': [
+            {'op': 'fact', 'key': 'activity.cross_repo_scoring_contract'},
+            {'op': 'fact', 'key': 'evaluation.ordinary_shared'}]}
     assert rules['contract-pr-codegen']['activation']['args'][-1]['key'] == 'change.contract_codegen_applicable'
     assert rules['breaking-strategy-stored-data-migration']['activation']['args'][-1]['key'] == 'change.persisted_data_migration_applicable'
     assert validator.source_fragment(ROOT, rules['consumer-compatible-changes']['strengthRef']) == 'Consumer MUST'
@@ -857,7 +900,7 @@ def test_multirepo_contract_rules_preserve_independent_owner_and_pure_helpers():
 @pytest.mark.parametrize('fault', ['drop-owner', 'weaken-hidden-success-ban', 'lose-strict-condition',
                                  'require-codegen-update', 'require-helper-constructors',
                                  'runtime-exception-permission', 'strengthen-semver', 'fake-parent',
-                                 'rewrite-source', 'hide-breaking-migration'])
+                                 'rewrite-source', 'hide-breaking-migration', 'force-sealed-local-reproduction'])
 def test_multirepo_mapping_cannot_invent_authority_or_weaken_original_contracts(bundle, fault):
     leaves = validator.load(bundle / 'standard_requirements.json')
     rules = {leaf['criterion']: leaf for leaf in leaves['requirements']
@@ -871,6 +914,7 @@ def test_multirepo_mapping_cannot_invent_authority_or_weaken_original_contracts(
     elif fault == 'strengthen-semver': rules['contract-semver']['strength'] = 'MUST'
     elif fault == 'fake-parent': rules['producer-implementation']['parentClause'] = 'cl-6.3'
     elif fault == 'rewrite-source': rules['producer-implementation']['bodyRefs'][0]['path'] = 'SPECIFICATION.md'
+    elif fault == 'force-sealed-local-reproduction': rules['scoring-locally-runnable']['activation']['args'].pop()
     else: rules['breaking-strategy-stored-data-migration']['activation'] = {'op': 'fact', 'key': 'permission.migration_approved'}
     (bundle / 'standard_requirements.json').write_text(json.dumps(leaves) + '\n')
     with pytest.raises((ValueError, ValidationError)):
@@ -1030,7 +1074,7 @@ def test_verify_rules_keep_not_run_no_results_and_optional_artifact_semantics():
         {'op': 'fact', 'key': 'gate.failure_on_no_results'},
         {'op': 'fact', 'key': 'gate.blocking_or_source_of_truth'}]}
     assert rules['emit-machine-report']['strength'] == 'SHOULD'
-    assert rules['provide-full-gate']['strength'] == 'SHOULD'
+    assert rules['provide-full-gate']['strength'] == 'MUST'
     assert rules['two-standard-modes']['strength'] == 'MUST'
     assert rules['registry-expected-artifacts']['activation']['args'][-1]['key'] == 'gate.governed_output_expected'
     assert rules['closure-policy-pack-version']['activation']['args'][-1]['key'] == 'suite.policy_pack_applicable'
@@ -1065,7 +1109,7 @@ def test_domain_rules_keep_actual_boundaries_offline_scenarios_and_owner_accepta
 @pytest.mark.parametrize('fault', ['drop-not-run', 'skip-is-pass', 'require-optional-report',
                                  'require-optional-version', 'drop-governed-output-condition',
                                  'weaken-no-floating', 'drop-owner-review', 'permission-hides-invariants',
-                                 'require-acl', 'drop-offline', 'wrong-domain-force'])
+                                 'require-acl', 'drop-offline', 'wrong-domain-force', 'weaken-full-gate'])
 def test_verification_and_domain_duties_cannot_misstate_evidence_or_owner_authority(bundle, fault):
     leaves = validator.load(bundle / 'standard_requirements.json')
     by_id = {leaf['id']: leaf for leaf in leaves['requirements']}
@@ -1081,6 +1125,7 @@ def test_verification_and_domain_duties_cannot_misstate_evidence_or_owner_author
     elif fault == 'permission-hides-invariants': dm('core-entity-invariants-tested')['activation'] = {'op': 'fact', 'key': 'permission.domain_approved'}
     elif fault == 'require-acl': dm('external-legacy-acl')['strength'] = 'MUST'
     elif fault == 'drop-offline': dm('tier-bdd-offline-default')['activation'] = {'op': 'const', 'value': False}
+    elif fault == 'weaken-full-gate': vr('provide-full-gate')['strength'] = 'SHOULD'
     else: dm('no-backdoor-context-writes')['strengthRef'] = deepcopy(dm('domain-glossary')['strengthRef'])
     (bundle / 'standard_requirements.json').write_text(json.dumps(leaves) + '\n')
     with pytest.raises((ValueError, ValidationError)):
@@ -2107,7 +2152,7 @@ def test_dataset_template_reuses_equivalent_original_obligations():
     ('avoid-or-review-production-locks', 281,
      'Avoid production-impacting locks; when unavoidable, require explicit review and a rollout plan.', 'SHOULD'),
     ('hard-budget-safe-outcome', 268,
-     'If a partial/best-effort result is safe to return, the outcome MUST be `degraded`; otherwise it MUST be `failed`.', 'MUST'),
+     'Where confirmed terminal execution and the declared result contract support a settled result, a safely returnable partial/best-effort result MUST be `degraded`; otherwise a confirmed failure MUST be `failed`.', 'MUST'),
     ('soft-budget-justification', 269,
      'SHOULD be used only when a hard cutoff would cause worse outcomes or when spend can only be estimated until completion.', 'SHOULD'),
 ])

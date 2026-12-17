@@ -54,3 +54,24 @@ identity record, not a new execution report for each invocation; registry
 `producesArtifacts`/`expectedArtifactCount` describe that declared artifact
 contract and do not prove a file was freshly produced.
 `diff_standard old [new] [--stat]` compares only `SPECIFICATION.md` and appendices.
+
+## Writing a reviewable rule
+
+Name the responsible actor, triggering condition, action, observable result
+and authoritative source. Expand an unfamiliar abbreviation on first use.
+Keep the requirement ID stable. A workflow ID identifies a user journey, a
+scenario ID identifies an example, and an expanded test ID identifies one
+execution case. Link them without treating them as interchangeable.
+
+**Before** — “The harness should generally check the UI.”
+
+**After** — “For a user-facing UI, the integration harness MUST cover each
+canonical workflow with a browser smoke scenario or document in advance
+why API-level smoke suffices. Browser coverage is recommended. Retain any
+applicable UI checks.” See Appendix G I4a for the authoritative wording.
+
+For an editorial clarification, compare the original and revised actor,
+scope, exception, strength and expected observation. For a proposed new duty,
+label the proposal and record its decision, rationale, applicability,
+compatibility impact and affected tests before activation. Keep examples
+informative unless a normative author explicitly assigns them force.

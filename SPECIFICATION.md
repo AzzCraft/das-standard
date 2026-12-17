@@ -2,12 +2,12 @@
 > **The Unified Engineering Methodology for AI-Enabled Products**
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Version: v1.5.0-beta.1](https://img.shields.io/badge/Version-v1.5.0-beta.1-blue.svg)](CHANGELOG.md)
+[![Version: v1.5.0-beta.2](https://img.shields.io/badge/Version-v1.5.0-beta.2-blue.svg)](CHANGELOG.md)
 
 **Name:** Docs as Software (DAS) Standard (中文：**文码合一标准**)
 **Maintained by:** AzzCraft Inc. (重庆艾之舟科技有限公司)
 **Copyright:** © 2026 AzzCraft Inc. (重庆艾之舟科技有限公司)
-**Last updated:** 2026-10-06
+**Last updated:** 2026-12-11
 
 ---
 
@@ -120,7 +120,7 @@ Practical profile guidance (non-exhaustive):
 | Compatibility discipline | Compatibility for persisted/external only; internal boundaries MAY use Refactor Mode if you can deploy atomically. | Compatibility default for cross-boundary; Refactor Mode allowed for truly internal, atomically deployed surfaces. | Compatibility is the default; refactor-mode exceptions are rare and must be documented. |
 | Design tokens | Tokens REQUIRED only for shared UI kit; prototypes MAY use “magic values” in bounded areas. | Tokens REQUIRED for shared surfaces; use token incubation for rapid iteration. | Strict token enforcement across the codebase (no “magic values” outside token sources). |
 | Verify gates | PR gates MUST be fast; heavy E2E/visual gates MAY run nightly or pre-release. | Balanced PR gates + nightly full gates. | Comprehensive gates; visual + E2E are expected as merge gates for critical repos. |
-| Determinism / replay | Replay harness SHOULD exist for Tier 0/1, but can be non-blocking early; prefer invariant-based assertions. | Replay harness required for Tier 0/1 critical paths; keep fixtures small and maintainable. | Replay and evaluation gating are strict and audited. |
+| Determinism / replay | Replay harness and fixtures MUST exist for Tier 0/1 pipelines and be part of the applicable CI gates (§7.3, §12.4); keep the selected set small and prefer invariant-based assertions. | Replay harness required for Tier 0/1 critical paths; keep fixtures small and maintainable. | Replay and evaluation gating are strict and audited. |
 
 Profiles are cost controls, not loopholes.
 
@@ -443,7 +443,7 @@ Multi-repo without an integration harness degenerates into “it compiles in my 
 **MUST:** Provide an `integration` repo (or an equivalent location) that can:
 
 - stand up the minimal system locally (compose/k8s/devcontainer),
-- run an end-to-end smoke flow across Frontend → Backend → Algorithm,
+- run an end-to-end smoke flow across the actual components of the applicable workflow (for example Frontend → Backend → Algorithm when all three exist),
 - run **compatibility-mode decoding tests** using fixtures from the contract hub,
 - run replay tests for algorithm runs when external dependencies exist.
 
@@ -489,7 +489,7 @@ Internal implementation MAY use language idioms (e.g., `snake_case` in Python), 
 
 For Compatibility Mode surfaces:
 
-- **MUST:** Readers MUST be tolerant of unknown fields (ignore what you do not understand).
+- **MUST:** Readers MUST be tolerant of unknown fields on legacy surfaces with that contract. For current objects apply §13.6 to extensions and §13.7 to native formats. Closed objects reject unknown fields.
 - **MUST:** Writers MUST NOT remove or repurpose existing fields without a dual-support window.
 - **MUST:** Defaults MUST be explicit and documented (do not rely on “missing means false” without stating it).
 - **SHOULD:** Prefer additive fields over changing meaning of existing fields.
@@ -769,7 +769,7 @@ Rules:
 - **MUST:** include `profileId` AND (`configId` OR `configHash`) so the execution configuration is reproducible.
 - **MUST:** include `runs[].manifestRef` so results are explainable and auditable.
 - **MUST:** if both `runs[].manifestRef` and `runs[].result.manifestRef` are present, they MUST be identical. Treat `runs[].manifestRef` as the canonical pointer; `runs[].result.manifestRef` exists because PipelineResult is portable outside the JobEnvelope.
-- **MUST:** ignore unknown fields (“tolerant reader”) to enable additive evolution.
+- **MUST:** ignore unknown fields (“tolerant reader”) to enable additive evolution of this legacy envelope. New protected envelopes follow §13.6.
 
 #### 4.4.7 DatasetManifest (evaluation inputs; pinned datasets)
 
@@ -831,7 +831,7 @@ Rules:
 - **MUST:** at least one entry in `artifactRefs` MUST be present.
 - **SHOULD:** prefer content-addressing (`contentHash`) when feasible.
 - **SHOULD:** `schemaRef` SHOULD point to a machine-checkable record schema (JSON Schema, Protobuf descriptor, etc.).
-- **MAY:** include additional fields such as `storageUri` (convenience pointer) or `notes`; consumers MUST ignore unknown fields.
+- **MAY:** include additional fields such as `storageUri` (convenience pointer) or `notes`; consumers MUST ignore unknown fields in this legacy manifest. New profiles follow §13.6.
 
 #### 4.4.8 EvalReport (bounded summary + pointers)
 
@@ -1045,7 +1045,7 @@ These rules apply to *all* SDMM tracks.
 This standard uses two evolution modes. They determine whether changes MUST preserve backward compatibility.
 
 - **Compatibility Mode**: required when the artifact or interface is **externally observed or persisted** (APIs, events, DB rows, on-disk manifests, job envelopes, evaluation datasets, logs consumed by other systems).
-  - **MUST:** Use additive changes and tolerant readers.
+  - **MUST:** Use additive changes and tolerant readers within the declared policy (§13.6, §13.7).
   - **MUST:** Provide migration windows for breaking changes (expand/contract).
 
 - **Refactor Mode**: allowed when the interface is **internal and not persisted**.
@@ -1164,7 +1164,7 @@ Every frontend repo MUST provide a single `verify` entrypoint that runs locally 
 Cost-control principle (aligned with §10):
 
 - **MUST:** `verify` MUST be “review-loop fast” and deterministic.
-- **SHOULD:** If full end-to-end or visual suites are slow, repos SHOULD provide a **full mode** (e.g., `./scripts/verify --full`) used in nightly or pre-release gates rather than on every PR.
+- **SHOULD:** If end-to-end or visual suites are slow, repos SHOULD schedule them in the required **full mode** (§10.1) for nightly or pre-release checks. This scheduling advice leaves the fast and full entrypoints and required PR checks unchanged.
 
 Minimum required gates (run in the default `verify` unless explicitly documented otherwise):
 
@@ -1274,7 +1274,7 @@ Minimum VIS coverage (per Appendix K):
 #### 6.8.5 Debug overlay and invariants
 
 - MUST: HFVI components MUST implement a debug overlay mode (Appendix K) that can render hit areas, bounding boxes, anchor points, and key vectors.
-- SHOULD: HFVI visual aggregates SHOULD define explicit invariants (spatial relationships) and validate them in debug mode (fail fast with actionable errors).
+- SHOULD: HFVI visual aggregates SHOULD define explicit invariants (spatial relationships); composite HFVI entities as defined in Appendix K.4 MUST define them. Aggregates SHOULD validate them in debug mode (fail fast with actionable errors); the runtime-check recommendation is distinct from the composite entity's required specification.
 
 #### 6.8.6 Verification gates: replay + visual regression
 
@@ -1672,7 +1672,7 @@ To control cost while keeping discipline, `verify` MUST support **two standard m
    - It MUST NOT require external, non-hermetic dependencies unless explicitly documented and stubbed.
 
 2. **Full mode (coverage gate)**  
-   Repos SHOULD provide a full gate that can be scheduled nightly and/or pre-release:
+   Repos MUST provide a full gate that can be scheduled nightly and/or pre-release; a small repo MAY use the same implementation and selected checks for both modes:
    - Canonical invocation: `./scripts/verify --full` (or `./scripts/verify-full`).
    - It MAY include slow suites (full E2E, visual regression, long evals), and it MAY take hours.
 
@@ -1885,12 +1885,12 @@ The goal is not to “rename” this standard into DDD/BDD, but to make DDD/BDD 
 
 ### 12.1 Mapping: this standard ↔ DDD ↔ BDD
 
-**Repo / SDMM module boundaries ↔ bounded contexts (DDD)**
+**Repo / SDMM module boundaries ↔ business and technical responsibilities (DDD)**
 
-- A repo boundary or SDMM module boundary SHOULD correspond to a **bounded context** with a clear owner, a clear system of record, and a clear public contract surface.
-- If a boundary exists *without* a bounded-context rationale, it SHOULD be treated as suspect and either:
-  - merged back into a single bounded context, or
-  - formalized as a bounded context (language + invariants + contracts).
+- A repo boundary or SDMM module boundary SHOULD have an explicit responsibility: a business module relates to its **bounded context**, owner, system of record and public contracts; a technical module states its technical purpose, public interfaces and dependencies without inventing business semantics.
+- If a boundary exists *without* a business or technical rationale, it SHOULD be reconsidered and either:
+  - merged into an appropriate existing boundary, or
+  - justified by its actual responsibility and interfaces. One bounded context MAY span several modules; one repo MAY contain multiple contexts with the existing SDMM isolation, public-entry and data-ownership requirements intact.
 
 **Canonical contracts ↔ ubiquitous language (DDD)**
 
@@ -2012,10 +2012,10 @@ Example (`.importlinter`):
 [importlinter]
 root_package = algo
 
-# NOTE: The double-bracket sections below (e.g., [[importlinter:contract:layers]]) are import-linter config syntax, not document placeholders.
-
+# Import Linter 2.5.2: unique INI section names and explicit contract types.
 # Spine: integration depends on evals depends on pipelines depends on core/contracts.
-[[importlinter:contract:layers]]
+[importlinter:contract:spine]
+type = layers
 name = spine layering
 layers =
     algo.integration
@@ -2023,50 +2023,50 @@ layers =
     algo.pipelines
     algo.core
     algo.contracts
-
 # Pipelines may depend on adapters/prompts/tools (all are “siblings” beneath pipelines).
-[[importlinter:contract:layers]]
+[importlinter:contract:pipelines-adapters]
+type = layers
 name = pipelines may depend on adapters
 layers =
     algo.pipelines
     algo.adapters
     algo.core
     algo.contracts
-
-[[importlinter:contract:layers]]
+[importlinter:contract:pipelines-prompts]
+type = layers
 name = pipelines may depend on prompts
 layers =
     algo.pipelines
     algo.prompts
     algo.core
     algo.contracts
-
-[[importlinter:contract:layers]]
+[importlinter:contract:pipelines-tools]
+type = layers
 name = pipelines may depend on tools
 layers =
     algo.pipelines
     algo.tools
     algo.core
     algo.contracts
-
 # Sibling isolation: siblings must not import each other.
-[[importlinter:contract:forbidden]]
+[importlinter:contract:adapters-isolation]
+type = forbidden
 name = adapters must not import prompts or tools
 source_modules =
     algo.adapters
 forbidden_modules =
     algo.prompts
     algo.tools
-
-[[importlinter:contract:forbidden]]
+[importlinter:contract:prompts-isolation]
+type = forbidden
 name = prompts must not import adapters or tools
 source_modules =
     algo.prompts
 forbidden_modules =
     algo.adapters
     algo.tools
-
-[[importlinter:contract:forbidden]]
+[importlinter:contract:tools-isolation]
+type = forbidden
 name = tools must not import adapters or prompts
 source_modules =
     algo.tools
@@ -2254,7 +2254,7 @@ Index:
 
 Generated view. Edit modules/edition-1.5.md and modules/acceptance-1.5.md; never edit this tail independently.
 
-Effect: **normative**. Edition: `1.5.0-beta.1`. Lifecycle: **draft / unpublished content candidate**.
+Effect: **normative**. Edition: `1.5.0-beta.2`. Lifecycle: **draft / unpublished content candidate**.
 
 This file is the single author for the new edition's requirements. Chapter 13 of
 [SPECIFICATION.md](SPECIFICATION.md#edition-1-5) is its generated reading view.
@@ -2638,7 +2638,7 @@ projectId、changeId 和完整 taskKey 的权威分配不得在对象删除、�
 
 意图、行为变更、设计取舍、执行计划可内嵌或引用，不要求固定四个文件。实质变更目标/范围/合同/责任/验收义务时新建 Task 并保留 lineage；非实质澄清可增 revision。失败重试增 attempt；同一义务完成后返工增 cycle。
 
-父 Change active 时可按规则返工；closing 要先撤回关闭准备；closed/cancelled/superseded 后通过关联新 Change 承接。行政误关闭撤销沿用  §4.1 的窄例外：仅适用于能够证明无部署、无迁移、无外部依赖影响的误关闭，并核对该关闭是否已被后续资格或动作消费。存在外部影响、真实返工需求或事实不明时，通过后继 Change 处理。符合例外时由独立有权主体批准，追加 `closureRescinded`、保留原关闭事件并更新状态代次；不得改写原义务、原结果或把取消/替代包装成行政误关闭。
+父 Change active 时可按规则返工；closing 要先撤回关闭准备；closed/cancelled/superseded 后通过关联新 Change 承接。行政误关闭撤销仅适用本节的窄例外：仅适用于能够证明无部署、无迁移、无外部依赖影响的误关闭，并核对该关闭是否已被后续资格或动作消费。存在外部影响、真实返工需求或事实不明时，通过后继 Change 处理。符合例外时由独立有权主体批准，追加 `closureRescinded`、保留原关闭事件并更新状态代次；不得改写原义务、原结果或把取消/替代包装成行政误关闭。
 
 父 Change 的当前状态、受批准任务集合、任务集合摘要、关闭义务与状态代次属于受保护权威，不能从可编辑子任务列表即时推定。进入 closing 时固定当前任务集合及关闭条件，禁止并发新增、删除任务或开启返工周期；已纳入关闭计划的在途任务只可按明确许可继续结算。普通 closed 提交须在同一受保护事务内核对状态代次、完整任务集合、各必需任务当前 cycle 的有效完成、Change 级验收及不存在未决副作用。任务完成、返工和关闭使用同一串行化边界，避免“检查全部完成之后又新增任务”。取消、被替代和行政终止保留独立终态，不计作合规成功；实质缩减目标须按新 Change/Task 及 lineage 承接，不能删掉失败任务来关闭原义务。
 

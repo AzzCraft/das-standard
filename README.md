@@ -8,7 +8,7 @@ This repository is self-contained: it can be read, adopted, validated, cited, an
 - Machine-readable schemas, the [standard manifest](standard_manifest.json), stable IDs, templates, and governed appendices.
 - Governance, adoption, registry, verification, and reproducible release-snapshot materials.
 
-The current source edition is **1.5.0-beta.1, an unpublished content candidate**.
+The current source edition is **1.5.0-beta.2, an unpublished content candidate**.
 The [normative additions](modules/edition-1.5.md) author the new semantics;
 Chapter 13 of the specification is their generated view. The
 [acceptance obligations](modules/acceptance-1.5.md) preserve all 136 product cases.
@@ -105,3 +105,11 @@ PYCODE
 
 Missing Git objects are an unavailable provenance check, not a content PASS.
 Normal offline content verification needs no Git-history retrieval.
+
+## Current authors and frozen history
+
+Current author paths remain canonical. [Author history](migration/author-history.md) records the reviewed Beta2 revision, independent historical inputs, and the distinction between historical carrier hashes and current fragment hashes. The [domain, behavior and reuse guide](guides/domain-behavior-and-reuse.md) is informative.
+
+## Game supplement
+
+The [Game supplement](supplements/game/README.md) ships with this Standard candidate. Its GS/GA requirements apply only to the explicitly adopted scope and actual capability conditions; inclusion in the bundle does not activate them for every project.

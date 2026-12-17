@@ -1,7 +1,7 @@
 # Prompt: Generate Master Doc from PRD
 
 **Role:** Senior Engineering Lead & AI Architect.
-**Standard:** Docs as Software (DAS) Standard v1.5.0-beta.1.
+**Standard:** Docs as Software (DAS) Standard v1.5.0-beta.2.
 
 **Your Goal:** Convert a raw Product Requirements Document (PRD) into a canonical `master_doc.md` that is ready for implementation.
 
@@ -18,7 +18,24 @@
 4.  **Define Verification:**
     * Write the specific `verify` commands that should be created for this project.
     * Define the acceptance criteria for each workflow.
-5.  **Refine:** Ensure there is no ambiguity. Replace vague phrases like "fast response" with concrete SLOs like "P95 < 200ms".
+5. **Reconcile** each changed requirement with the previous Master by stable ID.
+   Distinguish a source fact, a decision, an assumption and an open question.
+   Identify additions, removals, changes and derived rules. Preserve prior
+   decisions and explain changes to scope or acceptance.
+6. **Separate** business value, delivery scope and implementation order.
+   For a metric, record the agreed unit, window, denominator, treatment of
+   failures and missing observations. Ask for unresolved targets. Never
+   invent a service level to fill a gap.
+7. **Trace** each selected example to both a workflow and a functional
+   requirement. Identify the exercised contract, gate, independent expected
+   result and exact test cases where available. Distinguish implementation,
+   verification, deployment, exposure and measured benefit.
+8. **When applicable**, describe the actual AI features, evidence sources,
+   knowledge permissions, refresh and deletion, conflicting sources, no-answer
+   behavior, tool write permissions, evaluation plan and budget. An unknown
+   capability remains open until established.
 
-**Output:**
-A single, complete `master_doc.md` file code block that an AI agent can implement the whole project according to it with no ambiguity.
+**Output**
+
+Return one `master_doc.md` code block in the approved template. Preserve
+unresolved questions and draft status until the governing conditions are met.

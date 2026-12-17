@@ -25,9 +25,9 @@ You SHOULD apply this playbook when any of the following are true:
 
 ### I.3 Mapping DDD to this standard
 
-**Bounded Context ↔ SDMM module (preferred) or repo boundary**  
-- In a modular monolith, each bounded context SHOULD be implemented as an SDMM module with a public entrypoint (no deep imports).
-- In multi-repo, a repo SHOULD contain one primary bounded context; multiple contexts in one repo MUST still be separated by SDMM boundaries.
+**Bounded Context ↔ explicitly mapped implementation boundaries**
+- In a modular monolith, each bounded context SHOULD have a documented mapping to its implementing SDMM module or modules, owner, system of record and public contracts. One context MAY span multiple modules; existing public-entry and no-deep-import requirements still apply.
+- In multi-repo, a repo SHOULD state its primary responsibility and the context or contexts it implements; multiple contexts in one repo MUST still be separated by SDMM boundaries. Multiple contexts MAY share a repo without becoming one semantic model.
 
 **Ubiquitous Language ↔ canonical contracts + docs**  
 - Contract field names, enums, and diagnostic codes MUST match the ubiquitous language.
@@ -65,7 +65,7 @@ backend/
 **Rules**
 - `domain/` MUST NOT depend on infrastructure (DB/network). Keep it testable and deterministic.
 - Cross-context calls MUST go through `adapters/` (API) or explicit event/command contracts.
-- “Shared” code MUST be carefully scoped. Sharing domain logic across contexts SHOULD be avoided; share via contracts and adapters instead.
+- “Shared” code MUST be carefully scoped. Sharing domain logic across contexts SHOULD be avoided; share via contracts and adapters instead. An explicitly agreed small Shared Kernel is a possible exception to this recommendation: document the shared model, joint owners, change coordination and compatibility checks. It does not permit backdoor writes or remove data ownership.
 
 ### I.5 Classes, inheritance, and derived types (OOP guidance)
 

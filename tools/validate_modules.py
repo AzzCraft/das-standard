@@ -1091,7 +1091,7 @@ MULTIREPO_LEAVES = (
     ('consumer-compatible-changes', '0021', 358, 'tolerate backward‑compatible changes', 'MUST', ('activity.contract_consumer',)),
     ('consumer-no-undocumented-interpretation', '0021', 358, 'MUST NOT invent undocumented interpretations', 'MUST', ('activity.contract_consumer',)),
     ('consumer-ignore-unknown-default', '0022', 362, 'ignore unknown fields by default', 'SHOULD', ('activity.contract_consumer',)),
-    ('producer-no-tightening-without-window', '0022', 363, 'tightening validation without a migration window', 'SHOULD', ('activity.contract_producer',)),
+    ('producer-no-tightening-without-window', '0022', 363, '**SHOULD:** Producers do not break consumers by tightening validation without a migration window.', 'SHOULD', ('activity.contract_producer',)),
     ('strict-internet-version-negotiation', '0023', 365, 'explicit versioning/negotiation', 'MUST', ('activity.internet_facing_contract', 'contract.strict_decoding_selected')),
     ('boundary-one-drift-check', '0024', 369, 'At least one of the following MUST exist', 'MUST', ('activity.contract_boundary',)),
     ('critical-two-check-layers', '0025', 375, 'at least two layers', 'SHOULD', ('activity.critical_contract_boundary',)),
@@ -1704,6 +1704,7 @@ DATA_LEAVES = (
     ("aggregate-redacted-report", "0053", 545, "aggregate metrics and redacted snippets under access control", "SHOULD", ("activity.eval_qualitative_debug_report",)),
 )
 DATA_FORCE = {
+    "gating-eval-local-pinned": (496, "MUST be"),
     "manifest-metadata-only": (435, "MUST"),
     "no-raw-content-in-manifest": (435, "MUST NOT"),
     "manifest-schema-field": (437, "MUST"),
@@ -1851,6 +1852,7 @@ PLATFORM_LEAVES = (
     ("corrective-contract-evolution", "0078", 732, "change contracts MUST follow contract evolution rules", "MUST", ("activity.incident_contract_change",)),
 )
 PLATFORM_FORCE = {
+    "hard-exhaustion-fast-terminal-diagnostic": (642, "MUST"),
     "generated-handwritten-separated": (578, "MUST"),
     "no-hand-edited-generated-artifact": (578, "MUST NOT"),
     "no-observability-secrets": (635, "MUST NOT"),
@@ -2062,7 +2064,7 @@ PLAYBOOKS = (
         ('domain-no-infrastructure', '0005', 66, 'depend on infrastructure (DB/network)', 'MUST', ('activity.domain_layer',), (45, 68), (66, 'MUST NOT')),
         ('cross-context-api-or-contract', '0005', 67, 'through `adapters/` (API) or explicit event/command contracts', 'MUST', ('activity.cross_context_call',), (65, 68), (67, 'MUST')),
         ('shared-code-scoped', '0005', 68, 'carefully scoped', 'MUST', ('activity.shared_context_code',), (65, 68), (68, 'MUST')),
-        ('no-shared-domain-logic', '0005', 68, 'Sharing domain logic across contexts', 'SHOULD', ('activity.cross_context_domain_sharing',), (65, 68), (68, 'SHOULD')),
+        ('no-shared-domain-logic', '0005', 68, 'Sharing domain logic across contexts SHOULD be avoided; share via contracts and adapters instead.', 'SHOULD', ('activity.cross_context_domain_sharing',), (65, 68), (68, 'SHOULD')),
         ('shallow-inheritance', '0006', 74, 'shallow (0–1 levels)', 'SHOULD', ('activity.domain_inheritance',), (70, 87), (74, 'SHOULD')),
         ('no-inheritance-reuse-hack', '0006', 74, 'used as a code reuse hack', 'SHOULD', ('activity.domain_inheritance',), (70, 87), (74, 'SHOULD NOT')),
         ('class-construction-or-transition-validation', '0006', 80, 'validate on construction or on state transitions', 'SHOULD', ('activity.domain_class',), (70, 87), (78, 'SHOULD')),
@@ -2346,6 +2348,10 @@ PLAYBOOKS += (
     )),
 )
 
+# The whole lead-in governs each list item, including the condition on activation.
+DOC_READINESS = (109, 'A branch copy of this Master Doc **MUST NOT** be marked `active` unless:')
+OUTPUT_VALIDATION = (757, '**MUST:** Model outputs are validated against schemas before:')
+
 # Reviewed remaining Appendix C/E obligations. Template rules apply only to
 # actual adoption; role gates and suggested layouts keep their original SHOULD.
 PLAYBOOKS += (
@@ -2412,9 +2418,9 @@ PLAYBOOKS += (
         ('retryable-boundary-keys', '0063', 751, 'idempotency keys', 'MUST', ('activity.retryable_boundary',), (747, 753), (749, 'MUST')),
         ('retryable-boundary-dedup', '0063', 752, 'dedup behavior', 'MUST', ('activity.retryable_boundary',), (747, 753), (749, 'MUST')),
         ('retryable-boundary-retry-classification', '0063', 753, 'safe retry classification', 'MUST', ('activity.retryable_boundary',), (747, 753), (749, 'MUST')),
-        ('model-schema-validation-before-system-of-record', '0064', 759, 'persisting to the system of record', 'MUST', ('activity.model_output_persistence',), (755, 767), (757, 'MUST')),
-        ('model-schema-validation-before-side-effects', '0064', 760, 'triggering side effects', 'MUST', ('activity.model_output_side_effect',), (755, 767), (757, 'MUST')),
-        ('model-schema-validation-before-visible-nondraft-output', '0064', 761, 'unless explicitly marked “draft/unverified”', 'MUST', ('activity.model_output_display', 'output.not_explicitly_draft_or_unverified'), (755, 767), (757, 'MUST')),
+        ('model-schema-validation-before-system-of-record', '0064', 759, 'persisting to the system of record', 'MUST', ('activity.model_output_persistence',), (755, 767), OUTPUT_VALIDATION),
+        ('model-schema-validation-before-side-effects', '0064', 760, 'triggering side effects', 'MUST', ('activity.model_output_side_effect',), (755, 767), OUTPUT_VALIDATION),
+        ('model-schema-validation-before-visible-nondraft-output', '0064', 761, 'showing user‑visible results (unless explicitly marked “draft/unverified”).', 'MUST', ('activity.model_output_display', 'output.not_explicitly_draft_or_unverified'), (755, 767), OUTPUT_VALIDATION),
         ('security-sensitive-prompt', '0066', 777, 'prompt templates', 'SHOULD', ('activity.ai_security_configuration',), (769, 777), (777, 'SHOULD')),
         ('security-sensitive-tool', '0066', 777, 'tool configurations', 'SHOULD', ('activity.ai_security_configuration',), (769, 777), (777, 'SHOULD')),
         ('security-sensitive-retrieval', '0066', 777, 'retrieval sources', 'SHOULD', ('activity.ai_security_configuration',), (769, 777), (777, 'SHOULD')),
@@ -2469,14 +2475,14 @@ PLAYBOOKS += (
     ('das.governance.documentation', 'template', 'legacy-text-5046745a-', (
         ('fenced-literals-not-placeholder-replacement', '0001', 23, 'MUST NOT be treated as placeholders', 'MUST', ('activity.project_master_doc_template',), (14, 27), (23, 'MUST NOT')),
         ('canonical-doc-path-stable-across-branches', '0002', 81, 'stable across branches', 'MUST', ('activity.project_master_doc_template',), (76, 105), (81, 'MUST')),
-        ('activation-filled-required-prose-table-fields', '0003', 111, 'All `{{REQUIRED_PLACEHOLDER}}` fields are filled.', 'MUST', ('activity.project_master_doc_template', 'activity.document_activation'), (107, 119), (109, 'MUST NOT')),
-        ('activation-actual-hfvi-populated-vis', '0003', 112, 'Appendix K (VIS) exists and is populated for each HFVI surface', 'MUST', ('activity.project_master_doc_template', 'activity.document_activation', 'profile.hfvi'), (107, 119), (109, 'MUST NOT')),
-        ('activation-l2-current-context-pack', '0003', 113, 'Context Pack', 'MUST', ('activity.project_master_doc_template', 'activity.document_activation', 'profile.l2'), (107, 119), (109, 'MUST NOT')),
-        ('activation-blockers-resolved-or-adr-deferred', '0003', 114, 'resolved or explicitly deferred via ADR', 'MUST', ('activity.project_master_doc_template', 'activity.document_activation'), (107, 119), (109, 'MUST NOT')),
-        ('activation-complete-boundary-contract-index', '0003', 115, 'complete **Contract Inventory Index**', 'MUST', ('activity.project_master_doc_template', 'activity.document_activation'), (107, 119), (109, 'MUST NOT')),
-        ('activation-exact-verify-commands', '0003', 117, 'exact `verify` commands', 'MUST', ('activity.project_master_doc_template', 'activity.document_activation'), (107, 119), (109, 'MUST NOT')),
-        ('activation-initial-wbs-scopes', '0003', 118, 'initial WBS', 'MUST', ('activity.project_master_doc_template', 'activity.document_activation'), (107, 119), (109, 'MUST NOT')),
-        ('activation-acceptance-checklist', '0003', 119, 'acceptance checklist', 'MUST', ('activity.project_master_doc_template', 'activity.document_activation'), (107, 119), (109, 'MUST NOT')),
+        ('activation-filled-required-prose-table-fields', '0003', 111, 'All `{{REQUIRED_PLACEHOLDER}}` fields are filled.', 'MUST', ('activity.project_master_doc_template', 'activity.document_activation'), (107, 119), DOC_READINESS),
+        ('activation-actual-hfvi-populated-vis', '0003', 112, 'If `{{INTERACTION_PROFILE}} = hfvi_canvas_webgl_game`, Appendix K (VIS) exists and is populated for each HFVI surface.', 'MUST', ('activity.project_master_doc_template', 'activity.document_activation', 'profile.hfvi'), (107, 119), DOC_READINESS),
+        ('activation-l2-current-context-pack', '0003', 113, 'If `{{CONFORMANCE_PROFILE}} = L2`, the Context Pack (`[[CONTEXT_PACK_PATH]]`) exists and is updated for this revision (scope, invariants, contracts summary, `verify`, and current tasks).', 'MUST', ('activity.project_master_doc_template', 'activity.document_activation', 'profile.l2'), (107, 119), DOC_READINESS),
+        ('activation-blockers-resolved-or-adr-deferred', '0003', 114, 'All **Blocker? = Y** items in **§10.2 Open Questions** are resolved or explicitly deferred via ADR.', 'MUST', ('activity.project_master_doc_template', 'activity.document_activation'), (107, 119), DOC_READINESS),
+        ('activation-complete-boundary-contract-index', '0003', 115, '§5 Contracts contains a complete **Contract Inventory Index** for all cross-boundary flows.', 'MUST', ('activity.project_master_doc_template', 'activity.document_activation'), (107, 119), DOC_READINESS),
+        ('activation-exact-verify-commands', '0003', 117, 'exact `verify` commands', 'MUST', ('activity.project_master_doc_template', 'activity.document_activation'), (107, 119), DOC_READINESS),
+        ('activation-initial-wbs-scopes', '0003', 118, 'initial WBS (`T-###` tasks) with explicit scopes', 'MUST', ('activity.project_master_doc_template', 'activity.document_activation'), (107, 119), DOC_READINESS),
+        ('activation-acceptance-checklist', '0003', 119, 'acceptance checklist.', 'MUST', ('activity.project_master_doc_template', 'activity.document_activation'), (107, 119), DOC_READINESS),
         ('material-doc-change-changelog', '0005', 184, '§0.7 Change Log', 'MUST', ('activity.project_master_doc_template', 'change.master_doc_material'), (176, 186), (183, 'MUST')),
         ('material-doc-change-pr-or-adr', '0005', 185, 'PR/ADR', 'MUST', ('activity.project_master_doc_template', 'change.master_doc_material'), (176, 186), (183, 'MUST')),
         ('material-doc-change-relevant-sections', '0005', 186, 'update relevant sections', 'MUST', ('activity.project_master_doc_template', 'change.master_doc_material'), (176, 186), (183, 'MUST')),
@@ -4728,6 +4734,26 @@ def validate(catalog, baseline, root=ROOT):
         raise ValueError('unfinished content migration cannot confer beta qualification')
 
 
+def legacy_excerpt(root, leaf):
+    force = leaf['strengthRef']
+    ref, = leaf['bodyRefs']
+    strength = source_fragment(root, force).strip()
+    body = source_fragment(root, ref).strip()
+    # The three nested checklist items also depend on the §11 parent bullet.
+    if strength == DOC_READINESS[1] and ref['startLine'] > 116:
+        scope = leaf['contextRefs'][0]
+        parent = source_fragment(root, scope).splitlines()[116 - scope['startLine']]
+        body = parent.removeprefix('- ') + ' ' + body
+    # A complete quotation can already contain its modal, even after a condition.
+    if re.search(r'(?<!\w)' + re.escape(strength) + r'(?!\w)', body):
+        return body
+    # Adjacent references can share the same verb in the original sentence.
+    if (force['path'] == ref['path'] and force['startLine'] == ref['startLine']
+            and force['startColumn'] < ref['startColumn'] < force['endColumn'] < ref['endColumn']):
+        return strength + body[force['endColumn'] - ref['startColumn']:]
+    return strength + ' ' + body
+
+
 def render_views(catalog, baseline, root=ROOT):
     units = legacy_units(root, baseline)
     leaves = load(root / 'standard_requirements.json')
@@ -4762,12 +4788,7 @@ def render_views(catalog, baseline, root=ROOT):
             'Applicability: ' + scope_links(leaf['conditionRefs']), ''])
         reading.extend(['Activation: `' + json.dumps(leaf['activation'], sort_keys=True, separators=(',', ':')) + '`.', ''])
         reading.extend(['Context and exceptions: ' + scope_links(leaf['contextRefs']), ''])
-        body = ' '.join(source_fragment(root, ref).strip() for ref in leaf['bodyRefs'])
-        # A complete quotation can already contain its modal, even after a condition.
-        strength = source_fragment(root, leaf['strengthRef']).strip()
-        if not re.search(r'(?<!\w)' + re.escape(strength) + r'(?!\w)', body):
-            body = strength + ' ' + body
-        reading.extend([body, '',
+        reading.extend([legacy_excerpt(root, leaf), '',
                         '[Normative source](../' + units[leaf['legacyUnitId']]['source'] + '); legacy unit: `' + leaf['legacyUnitId'] + '`.', ''])
     reading.extend(['# Edition requirement leaves', '',
         f"The {len(leaves['editionRequirements'])} leaves below map existing Z01–Z12 results and all S01–S21 sections, without adding obligations. Full source contexts preserve scope, enforcement, evidence and exceptions. The original S13 connection constraint proof remains SHOULD; SQLite-specific mandatory behavior retains its actual SQLite condition. Legacy and edition leaf mapping is complete; full product acceptance is not complete. Mapping coverage alone does not establish consumer correctness or qualification.", '',

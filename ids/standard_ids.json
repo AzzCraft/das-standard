@@ -1,6 +1,6 @@
 {
   "$schema": "../standard_ids.schema.json",
-  "standardVersion": "1.5.0-beta.4",
+  "standardVersion": "1.5.0-beta.2",
   "description": "DAS stable ID registry. Every ID listed here MUST never be reused; deprecated IDs are retired with replacement pointers.",
   "clauseIds": {
     "C-001": "Standard purpose and scope",

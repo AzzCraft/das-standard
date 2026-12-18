@@ -1,6 +1,6 @@
 # DAS 1.5 normative additions
 
-Effect: **normative**. Edition: `1.5.0-beta.4`. Lifecycle: **draft / unpublished content candidate**.
+Effect: **normative**. Edition: `1.5.0-beta.2`. Lifecycle: **draft / unpublished content candidate**.
 
 This file is the single author for the new edition's requirements. Chapter 13 of
 [SPECIFICATION.md](../SPECIFICATION.md#edition-1-5) is its generated reading view.

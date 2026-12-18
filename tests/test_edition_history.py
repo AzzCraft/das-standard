@@ -126,7 +126,50 @@ def requirement_excerpts():
     return validator.render_views(*inputs(ROOT))['modules/requirements.md']
 
 
+DOC_READY = 'A branch copy of this Master Doc **MUST NOT** be marked `active` unless: '
+EXECUTION_PLAN = '§11 AI Execution Plan contains: '
+VALIDATE_OUTPUT = '**MUST:** Model outputs are validated against schemas before: '
+
+
 @pytest.mark.parametrize('identity, expected', [
+    ('das.ai-runtime-evaluation.data.gating-eval-local-pinned',
+     'MUST be runnable with pinned versions in its authorized environment'),
+    ('das.governance.verification-release.platform.hard-exhaustion-fast-terminal-diagnostic',
+     'MUST reject new business work under an exhausted budget or initiate the applicable bounded safety stop'),
+    ('das.architecture-modularity.ddd.no-shared-domain-logic',
+     'Sharing domain logic across contexts SHOULD be avoided; share via contracts and adapters instead.'),
+    ('das.contracts-compatibility.multirepo.producer-no-tightening-without-window',
+     '**SHOULD:** Producers do not break consumers by tightening validation without a migration window.'),
+    ('das.governance.documentation.doc.headless-pointer-governing-link',
+     'MUST point to the governing Headless Surface Note'),
+    ('das.governance.documentation.doc.package-na-profile-explicit',
+     'MUST say so explicitly outside the project-level interaction-profile enum'),
+    ('das.governance.verification-release.verify.distinguish-collection-enforcement',
+     'MUST distinguish “metadata collection” from “enforcement”'),
+    ('das.governance.verification-release.verify.report-explicit-not-run',
+     'MUST be represented explicitly as `not_run` or `error`'),
+    ('das.governance.documentation.template.activation-acceptance-checklist',
+     DOC_READY + EXECUTION_PLAN + 'acceptance checklist.'),
+    ('das.governance.documentation.template.activation-actual-hfvi-populated-vis',
+     DOC_READY + 'If `{{INTERACTION_PROFILE}} = hfvi_canvas_webgl_game`, Appendix K (VIS) exists and is populated for each HFVI surface.'),
+    ('das.governance.documentation.template.activation-blockers-resolved-or-adr-deferred',
+     DOC_READY + 'All **Blocker? = Y** items in **§10.2 Open Questions** are resolved or explicitly deferred via ADR.'),
+    ('das.governance.documentation.template.activation-complete-boundary-contract-index',
+     DOC_READY + '§5 Contracts contains a complete **Contract Inventory Index** for all cross-boundary flows.'),
+    ('das.governance.documentation.template.activation-exact-verify-commands',
+     DOC_READY + EXECUTION_PLAN + 'exact `verify` commands'),
+    ('das.governance.documentation.template.activation-filled-required-prose-table-fields',
+     DOC_READY + 'All `{{REQUIRED_PLACEHOLDER}}` fields are filled.'),
+    ('das.governance.documentation.template.activation-initial-wbs-scopes',
+     DOC_READY + EXECUTION_PLAN + 'initial WBS (`T-###` tasks) with explicit scopes'),
+    ('das.governance.documentation.template.activation-l2-current-context-pack',
+     DOC_READY + 'If `{{CONFORMANCE_PROFILE}} = L2`, the Context Pack (`[[CONTEXT_PACK_PATH]]`) exists and is updated for this revision (scope, invariants, contracts summary, `verify`, and current tasks).'),
+    ('das.architecture-modularity.repo.model-schema-validation-before-side-effects',
+     VALIDATE_OUTPUT + 'triggering side effects'),
+    ('das.architecture-modularity.repo.model-schema-validation-before-system-of-record',
+     VALIDATE_OUTPUT + 'persisting to the system of record'),
+    ('das.architecture-modularity.repo.model-schema-validation-before-visible-nondraft-output',
+     VALIDATE_OUTPUT + 'showing user‑visible results (unless explicitly marked “draft/unverified”).'),
     ('das.architecture-modularity.repo.avoid-prose-only-schema',
      '**SHOULD:** Avoid “schema in prose only.”'),
     ('das.contracts-compatibility.multirepo.helper-no-duplicate-cyclic-dependencies',
@@ -143,6 +186,17 @@ def requirement_excerpts():
 def test_excerpt_preserves_instruction_once(requirement_excerpts, identity, expected):
     section = requirement_excerpts.split(f'## {identity}\n', 1)[1].split('\n## ', 1)[0]
     assert expected in section.splitlines()
+
+
+@pytest.mark.parametrize('criterion, force', [
+    ('gating-eval-local-pinned', 'MUST be'),
+    ('hard-exhaustion-fast-terminal-diagnostic', 'MUST'),
+    ('no-private-only-success', 'MUST NOT'),
+])
+def test_excerpt_force_belongs_to_the_referenced_clause(criterion, force):
+    leaves = validator.load(ROOT / 'standard_requirements.json')['requirements']
+    leaf, = [row for row in leaves if row['criterion'] == criterion]
+    assert validator.source_fragment(ROOT, leaf['strengthRef']) == force
 
 
 def test_excerpts_have_no_repeated_modal(requirement_excerpts):

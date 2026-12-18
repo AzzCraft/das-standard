@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "STD-001",
-  "standardVersion": "1.5.0-beta.3",
+  "standardVersion": "1.5.0-beta.4",
   "compatibilityWindow": {
     "minReadableVersion": "1.1.0",
     "supportedVersions": [
@@ -9,17 +9,18 @@
       "1.4.0",
       "1.5.0-beta.1",
       "1.5.0-beta.2",
-      "1.5.0-beta.3"
+      "1.5.0-beta.3",
+      "1.5.0-beta.4"
     ]
   },
   "artifacts": {
     "sbom": {
       "path": "SBOM.spdx.json",
-      "sha256": "4532698cb77b44b1f508e8b25da1af74bbced8981d591537f0262fcc4aa440b5"
+      "sha256": "94b971ce6f054bcb03a4ae8cb8c78206e3b0daf50dd15a2453427cff3400fb04"
     },
     "changelog": {
       "path": "CHANGELOG.md",
-      "sha256": "2a300ab0a02c61a668cfa519608b566019724165d80e66a36259efb2df23baae"
+      "sha256": "2e78154eff66cfbbd49bc6287cfd85b6e78d517819b9a371aa2909349d652b15"
     },
     "historicalFixture": {
       "path": "tests/compat/v1.1.0/standard_manifest.json",
@@ -27,7 +28,7 @@
     },
     "compatWindow": {
       "path": "tests/compat/compat_window.json",
-      "sha256": "24b2c88078d740c0356a3a14e9139501d84f2e664013bc5acf90f2d03e0adf56"
+      "sha256": "46c0c308da280f4249feb6f864d593eb397a2219d007eaa8ff22da3d99629028"
     }
   },
   "recordPurpose": "content-self-conformance-inputs",

@@ -3,6 +3,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import re
 import shutil
 import zipfile
 
@@ -118,6 +119,34 @@ def bundle(tmp_path):
 
 def inputs(root):
     return validator.load(root / 'standard_modules.json'), validator.load(root / 'migration/legacy_normative_baseline.json')
+
+
+@pytest.fixture(scope='module')
+def requirement_excerpts():
+    return validator.render_views(*inputs(ROOT))['modules/requirements.md']
+
+
+@pytest.mark.parametrize('identity, expected', [
+    ('das.architecture-modularity.repo.avoid-prose-only-schema',
+     '**SHOULD:** Avoid “schema in prose only.”'),
+    ('das.contracts-compatibility.multirepo.helper-no-duplicate-cyclic-dependencies',
+     '**MUST:** Avoid runtime dependencies that risk duplication or dependency cycles.'),
+    ('das.governance.verification-release.collaboration.cross-org-proprietary-copy-agreement',
+     '**SHOULD:** Avoid copying proprietary content across organizations without an explicit agreement.'),
+    ('das.security-agent.operational.no-unsafe-deserialization-evaluation',
+     '**MUST:** Avoid unsafe deserialization and unsafe dynamic evaluation.'),
+    ('das.ai-runtime-evaluation.data.all-dataset-provenance-license',
+     'Every dataset MUST document source/provenance and license/terms'),
+    ('das.ai-runtime-evaluation.data.no-private-only-success',
+     'MUST NOT exist only as private scripts'),
+])
+def test_excerpt_preserves_instruction_once(requirement_excerpts, identity, expected):
+    section = requirement_excerpts.split(f'## {identity}\n', 1)[1].split('\n## ', 1)[0]
+    assert expected in section.splitlines()
+
+
+def test_excerpts_have_no_repeated_modal(requirement_excerpts):
+    assert not re.search(r'^(MUST NOT|MUST|SHOULD NOT|SHOULD|MAY) \1\b', requirement_excerpts, re.MULTILINE)
 
 
 def test_current_clarification_and_historical_candidate_keep_distinct_meanings():

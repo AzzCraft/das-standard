@@ -1,7 +1,7 @@
 {
   "$schema": "./standard_modules.schema.json",
   "schemaVersion": "1.0.0",
-  "standardVersion": "1.5.0-beta.3",
+  "standardVersion": "1.5.0-beta.4",
   "migrationStage": "logical-mapping",
   "baselineSha256": "d0c337fd2dc69b9343b6ddc500b0c4209947dca5288f3b6a017662abc7081caf",
   "modules": [

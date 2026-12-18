@@ -520,7 +520,7 @@ Activation: `{"key":"activity.dataset_in_use","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:456–458](#requirement-context-012)
 
-MUST Every dataset MUST document source/provenance and license/terms
+Every dataset MUST document source/provenance and license/terms
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0041`.
 
@@ -562,7 +562,7 @@ Activation: `{"key":"activity.dataset_in_use","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:434–454](#requirement-context-015)
 
-MUST Every dataset used in development, evaluation, or gating MUST include a machine-readable manifest
+Every dataset used in development, evaluation, or gating MUST include a machine-readable manifest
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0040`.
 
@@ -576,7 +576,7 @@ Activation: `{"key":"activity.dataset_update","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:470–473](#requirement-context-016)
 
-MUST version MUST change
+version MUST change
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0043`.
 
@@ -590,7 +590,7 @@ Activation: `{"args":[{"key":"activity.dataset_manifest","op":"fact"},{"key":"da
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:780–840](#requirement-context-017)
 
-MUST If both are present, they MUST refer to the same bytes/snapshot.
+If both are present, they MUST refer to the same bytes/snapshot.
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-guide-g-dataset-pointer`.
 
@@ -646,7 +646,7 @@ Activation: `{"key":"activity.eval_run","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:533–541](#requirement-context-020)
 
-recommended environment fingerprint (optional but recommended)
+environment fingerprint (optional but recommended)
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0052`.
 
@@ -786,7 +786,7 @@ Activation: `{"args":[{"key":"activity.gating_dataset","op":"fact"},{"key":"data
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:434–454](#requirement-context-015), [appendices/appendix-g-ai-product-engineering-principles-addendum.md:780–840](#requirement-context-017)
 
-SHOULD `contentHash` SHOULD be used for CI/release gating when feasible
+`contentHash` SHOULD be used for CI/release gating when feasible
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0040`.
 
@@ -800,7 +800,7 @@ Activation: `{"key":"activity.gating_scoring_artifact","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:498–502](#requirement-context-023)
 
-MUST version used MUST be recorded in eval run manifests
+version used MUST be recorded in eval run manifests
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0047`.
 
@@ -828,7 +828,7 @@ Activation: `{"args":[{"key":"activity.gating_dataset","op":"fact"},{"key":"data
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:434–454](#requirement-context-015), [appendices/appendix-g-ai-product-engineering-principles-addendum.md:780–840](#requirement-context-017)
 
-MUST `snapshotId` MUST be used for CI/release gating if `contentHash` is not feasible
+`snapshotId` MUST be used for CI/release gating if `contentHash` is not feasible
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0040`.
 
@@ -1038,7 +1038,7 @@ Activation: `{"key":"activity.dataset_manifest","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:434–454](#requirement-context-015)
 
-MUST format/schema MUST be versioned
+format/schema MUST be versioned
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0040`.
 
@@ -1150,7 +1150,7 @@ Activation: `{"args":[{"key":"activity.eval_success_criteria","op":"fact"},{"key
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:498–502](#requirement-context-023)
 
-MUST NOT MUST NOT exist only as private scripts
+MUST NOT exist only as private scripts
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0047`.
 
@@ -1164,7 +1164,7 @@ Activation: `{"key":"activity.dataset_repository_content","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:460–468](#requirement-context-013)
 
-MUST NOT Raw production PII MUST NOT be committed to repos
+Raw production PII MUST NOT be committed to repos
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0042`.
 
@@ -1178,7 +1178,7 @@ Activation: `{"key":"activity.dataset_manifest","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:434–454](#requirement-context-015)
 
-MUST NOT MUST NOT embed raw dataset contents
+MUST NOT embed raw dataset contents
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0040`.
 
@@ -1206,7 +1206,7 @@ Activation: `{"args":[{"key":"activity.dataset_production_decision_or_external_d
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:456–458](#requirement-context-012)
 
-MUST NOT MUST NOT be used for production decision-making or distributed outside approved scopes
+MUST NOT be used for production decision-making or distributed outside approved scopes
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0041`.
 
@@ -1234,7 +1234,7 @@ Activation: `{"args":[{"key":"activity.dataset_manifest","op":"fact"},{"key":"da
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:434–454](#requirement-context-015), [appendices/appendix-g-ai-product-engineering-principles-addendum.md:780–840](#requirement-context-017)
 
-MUST immutable/versioned and MUST correspond to the same bytes
+immutable/versioned and MUST correspond to the same bytes
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0040`.
 
@@ -1808,7 +1808,7 @@ Activation: `{"key":"activity.retryable_backend_write","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:171–190](#requirement-context-035)
 
-MUST The deduplication window MUST cover the maximum end-to-end retry/redelivery window for that operation (client retries, gateway retries, and queue redelivery), or the system MUST ensure that retries cannot occur beyond the deduplication window.
+The deduplication window MUST cover the maximum end-to-end retry/redelivery window for that operation (client retries, gateway retries, and queue redelivery), or the system MUST ensure that retries cannot occur beyond the deduplication window.
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0011`.
 
@@ -1836,7 +1836,7 @@ Activation: `{"args":[{"key":"activity.backend_algorithm_job","op":"fact"},{"key
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:222–255](#requirement-context-038)
 
-MUST NOT MUST NOT be treated as the canonical source
+MUST NOT be treated as the canonical source
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0018`.
 
@@ -2368,7 +2368,7 @@ Activation: `{"key":"activity.backend_state_change","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:146–151](#requirement-context-045)
 
-MUST NOT MUST NOT be the authority for canonical state
+MUST NOT be the authority for canonical state
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0008`.
 
@@ -2396,7 +2396,7 @@ Activation: `{"key":"activity.backend_job_transition","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:201–218](#requirement-context-037)
 
-MUST NOT Terminal states MUST NOT transition back
+Terminal states MUST NOT transition back
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0013`.
 
@@ -2438,7 +2438,7 @@ Activation: `{"key":"activity.backend_algorithm_job","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:222–255](#requirement-context-038)
 
-MUST NOT MUST NOT infer terminality from `runs[-1]`, a cancellation request, or a cancellation acknowledgment alone
+MUST NOT infer terminality from `runs[-1]`, a cancellation request, or a cancellation acknowledgment alone
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0015`.
 
@@ -2578,7 +2578,7 @@ Activation: `{"key":"activity.backend_operator_replay_beyond_dedup_window","op":
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:171–190](#requirement-context-035)
 
-MUST If operator tooling can replay/requeue work beyond the deduplication window, it MUST retain deduplication records for the full permitted replay window, or require a new idempotency key/job ID only for a separately authorized new business operation. An unknown original outcome MUST be reconciled under the original action/key, request fingerprint, and budget; a new key MUST NOT disguise a retry, clear uncertainty, or reset consumption. The original key alone does not authorize retransmission after remote deduplication retention expires (S10/S13).
+If operator tooling can replay/requeue work beyond the deduplication window, it MUST retain deduplication records for the full permitted replay window, or require a new idempotency key/job ID only for a separately authorized new business operation. An unknown original outcome MUST be reconciled under the original action/key, request fingerprint, and budget; a new key MUST NOT disguise a retry, clear uncertainty, or reset consumption. The original key alone does not authorize retransmission after remote deduplication retention expires (S10/S13).
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0011`.
 
@@ -2830,7 +2830,7 @@ Activation: `{"key":"activity.backend_sensitive_artifact","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:284–288](#requirement-context-026)
 
-MUST For artifacts classified as sensitive, encryption-at-rest MUST be enabled (or an explicit documented exception approved by the appropriate owner).
+For artifacts classified as sensitive, encryption-at-rest MUST be enabled (or an explicit documented exception approved by the appropriate owner).
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0022`.
 
@@ -2928,7 +2928,7 @@ Activation: `{"args":[{"key":"activity.backend_long_running_job","op":"fact"},{"
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:266–275](#requirement-context-031)
 
-SHOULD SHOULD be used only when a hard cutoff would cause worse outcomes or when spend can only be estimated until completion.
+SHOULD be used only when a hard cutoff would cause worse outcomes or when spend can only be estimated until completion.
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0020`.
 
@@ -3726,7 +3726,7 @@ Activation: `{"key":"activity.multiple_context_repository","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-i-ddd-playbook.md:28–30](#requirement-context-058)
 
-MUST multiple contexts in one repo MUST still be separated by SDMM boundaries
+multiple contexts in one repo MUST still be separated by SDMM boundaries
 
 [Normative source](../appendices/appendix-i-ddd-playbook.md); legacy unit: `legacy-text-329162a7-0002`.
 
@@ -3978,7 +3978,7 @@ Activation: `{"args":[{"key":"domain.non_trivial","op":"fact"},{"key":"activity.
 
 Context and exceptions: [SPECIFICATION.md:1907–1925](#requirement-context-061)
 
-MUST invariants MUST be stated
+invariants MUST be stated
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0152`.
 
@@ -4048,7 +4048,7 @@ Activation: `{"key":"activity.cross_repo_e2e_scenario","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1957–1962](#requirement-context-067), [appendices/appendix-j-bdd-scenarios-verification-playbook.md:46–53](#requirement-context-068)
 
-MUST MUST live in the **integration harness**
+MUST live in the **integration harness**
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0156`.
 
@@ -4118,7 +4118,7 @@ Activation: `{"args":[{"key":"domain.non_trivial","op":"fact"},{"key":"activity.
 
 Context and exceptions: [SPECIFICATION.md:1907–1921](#requirement-context-064)
 
-MUST Data ownership MUST be enforced
+Data ownership MUST be enforced
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0151`.
 
@@ -4146,7 +4146,7 @@ Activation: `{"key":"activity.domain_event","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1933–1944](#requirement-context-063)
 
-MUST MUST avoid leaking internal implementation details
+MUST avoid leaking internal implementation details
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0154`.
 
@@ -4188,7 +4188,7 @@ Activation: `{"args":[{"key":"domain.non_trivial","op":"fact"},{"key":"activity.
 
 Context and exceptions: [SPECIFICATION.md:1907–1915](#requirement-context-071)
 
-MUST MUST be treated as **contracts**
+MUST be treated as **contracts**
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0150`.
 
@@ -4216,7 +4216,7 @@ Activation: `{"key":"activity.released_contract_terminology","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1897–1898](#requirement-context-072)
 
-MUST NOT MUST NOT “silently rename”
+MUST NOT “silently rename”
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0147`.
 
@@ -4440,7 +4440,7 @@ Activation: `{"args":[{"key":"activity.replay_suite","op":"fact"},{"key":"replay
 
 Context and exceptions: [appendices/appendix-f-sdmm-refactoring-migration-playbook.md:56–65](#requirement-context-009)
 
-MUST failures MUST block merges
+failures MUST block merges
 
 [Normative source](../appendices/appendix-f-sdmm-refactoring-migration-playbook.md); legacy unit: `legacy-text-e80f2d11-0002`.
 
@@ -5126,7 +5126,7 @@ Activation: `{"key":"activity.contract_surface","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:401–404](#requirement-context-086)
 
-SHOULD schema in prose only
+**SHOULD:** Avoid “schema in prose only.”
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0027`.
 
@@ -5574,7 +5574,7 @@ Activation: `{"key":"activity.pure_contract_execution","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:166–184](#requirement-context-099)
 
-MUST NOT MUST NOT require network/persistence
+MUST NOT require network/persistence
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0009`.
 
@@ -6568,7 +6568,7 @@ Activation: `{"key":"activity.module_boundary","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1012–1015](#requirement-context-119)
 
-MUST NOT MUST NOT self-assemble across boundaries
+MUST NOT self-assemble across boundaries
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0058`.
 
@@ -6820,7 +6820,7 @@ Activation: `{"key":"activity.cross_repo_boundary","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:303–303](#requirement-context-128), [appendices/appendix-e-multi-repo-contract-driven-standard.md:40–53](#requirement-context-129), [appendices/appendix-e-multi-repo-contract-driven-standard.md:517–525](#requirement-context-092)
 
-MUST **MUST:** Treat all cross-repo boundaries as **Compatibility Mode** unless you can prove and enforce atomic cutover.
+**MUST:** Treat all cross-repo boundaries as **Compatibility Mode** unless you can prove and enforce atomic cutover.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0018`.
 
@@ -6834,7 +6834,7 @@ Activation: `{"key":"component.data_evals","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:369–369](#requirement-context-130), [appendices/appendix-e-multi-repo-contract-driven-standard.md:232–241](#requirement-context-131)
 
-MUST **MUST:** contain scrubbed/synthetic data only unless explicitly approved by compliance.
+**MUST:** contain scrubbed/synthetic data only unless explicitly approved by compliance.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0023`.
 
@@ -7240,7 +7240,7 @@ Activation: `{"args":[{"key":"activity.citation_output","op":"fact"},{"key":"cit
 
 Context and exceptions: [SPECIFICATION.md:858–915](#requirement-context-149)
 
-MUST `offsetUnit` MUST be explicitly set
+`offsetUnit` MUST be explicitly set
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0052`.
 
@@ -7324,7 +7324,7 @@ Activation: `{"args":[{"key":"activity.citation_output","op":"fact"},{"key":"cit
 
 Context and exceptions: [SPECIFICATION.md:858–915](#requirement-context-149)
 
-RECOMMENDED `utf16CodeUnit` is RECOMMENDED
+`utf16CodeUnit` is RECOMMENDED
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0052`.
 
@@ -7548,7 +7548,7 @@ Activation: `{"key":"activity.legacy_dataset_manifest","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:774–834](#requirement-context-154)
 
-MUST consumers MUST ignore unknown fields
+consumers MUST ignore unknown fields
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0050`.
 
@@ -7898,7 +7898,7 @@ Activation: `{"args":[{"key":"activity.job_envelope","op":"fact"},{"key":"job.bo
 
 Context and exceptions: [SPECIFICATION.md:690–772](#requirement-context-158)
 
-MUST they MUST be identical
+they MUST be identical
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0049`.
 
@@ -8290,7 +8290,7 @@ Activation: `{"key":"activity.run_manifest","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:579–596](#requirement-context-164)
 
-MUST MUST be immutable
+MUST be immutable
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0044`.
 
@@ -8444,7 +8444,7 @@ Activation: `{"args":[{"key":"activity.algorithm_execution","op":"fact"},{"key":
 
 Context and exceptions: [SPECIFICATION.md:558–577](#requirement-context-147)
 
-MUST `termination.code` MUST be set to a stable value
+`termination.code` MUST be set to a stable value
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0043`.
 
@@ -9046,7 +9046,7 @@ Activation: `{"key":"activity.contract_boundary","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:367–375](#requirement-context-172)
 
-MUST At least one of the following MUST exist
+At least one of the following MUST exist
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0024`.
 
@@ -9256,7 +9256,7 @@ Activation: `{"key":"activity.contract_consumer","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:355–365](#requirement-context-177)
 
-MUST NOT MUST NOT invent undocumented interpretations
+MUST NOT invent undocumented interpretations
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0021`.
 
@@ -9284,7 +9284,7 @@ Activation: `{"key":"activity.contract_change","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:527–535](#requirement-context-171)
 
-MUST Every contract change MUST be labeled
+Every contract change MUST be labeled
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0043`.
 
@@ -9508,7 +9508,7 @@ Activation: `{"key":"activity.generated_contract_helper","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:406–426](#requirement-context-183)
 
-MUST dependencies that risk duplication or dependency cycles
+**MUST:** Avoid runtime dependencies that risk duplication or dependency cycles.
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0030`.
 
@@ -10026,7 +10026,7 @@ Activation: `{"args":[{"key":"activity.standard_release","op":"fact"},{"key":"st
 
 Context and exceptions: [SPECIFICATION.md:227–230](#requirement-context-186)
 
-MUST NOT MUST NOT be presented as the canonical governed release
+MUST NOT be presented as the canonical governed release
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0014`.
 
@@ -11020,7 +11020,7 @@ Activation: `{"key":"activity.principles_exception","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:35–63](#requirement-context-202)
 
-MUST NOT MUST NOT violate applicable law/regulation or organizational security/compliance policy
+MUST NOT violate applicable law/regulation or organizational security/compliance policy
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0005`.
 
@@ -11034,7 +11034,7 @@ Activation: `{"key":"activity.repo_specific_principle","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:35–63](#requirement-context-202), [SPECIFICATION.md:70–79](#requirement-context-203)
 
-MUST NOT MUST NOT weaken higher-priority requirements
+MUST NOT weaken higher-priority requirements
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0004`.
 
@@ -11048,7 +11048,7 @@ Activation: `{"key":"activity.normative_authoring","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:13–33](#requirement-context-196), [SPECIFICATION.md:30–40](#requirement-context-199), [appendices/appendix-e-multi-repo-contract-driven-standard.md:11–23](#requirement-context-200)
 
-SHOULD authors SHOULD prefer the primary keywords
+authors SHOULD prefer the primary keywords
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0001`.
 
@@ -11524,7 +11524,7 @@ Activation: `{"key":"activity.master_doc_delegation","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1588–1598](#requirement-context-217)
 
-MUST NOT MUST NOT create a “link farm
+MUST NOT create a “link farm
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0115`.
 
@@ -11888,7 +11888,7 @@ Activation: `{"args":[{"key":"profile.headless","op":"fact"},{"key":"activity.he
 
 Context and exceptions: [SPECIFICATION.md:1530–1534](#requirement-context-227)
 
-MUST NOT MUST NOT be treated as the substantive headless interaction spec
+MUST NOT be treated as the substantive headless interaction spec
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0109`.
 
@@ -12462,7 +12462,7 @@ Activation: `{"key":"activity.pure_package_library_tooling_doc","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1547–1568](#requirement-context-237)
 
-MUST NOT MUST NOT be forced to invent a fake interaction profile
+MUST NOT be forced to invent a fake interaction profile
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0112`.
 
@@ -12826,7 +12826,7 @@ Activation: `{"args":[{"key":"activity.worker_or_service_doc","op":"fact"},{"key
 
 Context and exceptions: [SPECIFICATION.md:1547–1568](#requirement-context-237)
 
-MUST MUST be `headless`
+MUST be `headless`
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0112`.
 
@@ -12862,11 +12862,11 @@ MUST operator/API/job/runtime surfaces
 
 Owner: `das.governance.documentation`; parent: `cl-2.5`; strength: **MUST**; criterion: `l2-master-doc-requires-context-pack`.
 
-Applicability: [standard_manifest.json:798–812](#requirement-context-251)
+Applicability: [standard_manifest.json:799–813](#requirement-context-251)
 
 Activation: `{"args":[{"key":"document.kind_master_doc","op":"fact"},{"key":"document.conformance_l2","op":"fact"}],"op":"all"}`.
 
-Context and exceptions: [standard_manifest.json:798–812](#requirement-context-252)
+Context and exceptions: [standard_manifest.json:799–813](#requirement-context-252)
 
 "requires" {
         "linkedDocTypes": [
@@ -12881,11 +12881,11 @@ Context and exceptions: [standard_manifest.json:798–812](#requirement-context-
 
 Owner: `das.governance.documentation`; parent: `cl-2.5`; strength: **MUST**; criterion: `master-doc-requires-canonical-entrypoint-role`.
 
-Applicability: [standard_manifest.json:875–888](#requirement-context-253)
+Applicability: [standard_manifest.json:876–889](#requirement-context-253)
 
 Activation: `{"key":"document.kind_master_doc","op":"fact"}`.
 
-Context and exceptions: [standard_manifest.json:875–888](#requirement-context-254)
+Context and exceptions: [standard_manifest.json:876–889](#requirement-context-254)
 
 "requires" {
         "metadataValues": {
@@ -12902,11 +12902,11 @@ Context and exceptions: [standard_manifest.json:875–888](#requirement-context-
 
 Owner: `das.governance.documentation`; parent: `cl-2.5`; strength: **MUST**; criterion: `module-doc-requires-module-doc-role`.
 
-Applicability: [standard_manifest.json:889–902](#requirement-context-255)
+Applicability: [standard_manifest.json:890–903](#requirement-context-255)
 
 Activation: `{"key":"document.kind_module_doc","op":"fact"}`.
 
-Context and exceptions: [standard_manifest.json:889–902](#requirement-context-256)
+Context and exceptions: [standard_manifest.json:890–903](#requirement-context-256)
 
 "requires" {
         "metadataValues": {
@@ -12923,11 +12923,11 @@ Context and exceptions: [standard_manifest.json:889–902](#requirement-context-
 
 Owner: `das.governance.documentation`; parent: `cl-2.5`; strength: **MUST**; criterion: `normative-addendum-requires-subordinate-role`.
 
-Applicability: [standard_manifest.json:932–945](#requirement-context-257)
+Applicability: [standard_manifest.json:933–946](#requirement-context-257)
 
 Activation: `{"key":"document.kind_normative_addendum","op":"fact"}`.
 
-Context and exceptions: [standard_manifest.json:932–945](#requirement-context-258)
+Context and exceptions: [standard_manifest.json:933–946](#requirement-context-258)
 
 "requires" {
         "metadataValues": {
@@ -12944,11 +12944,11 @@ Context and exceptions: [standard_manifest.json:932–945](#requirement-context-
 
 Owner: `das.governance.documentation`; parent: `cl-2.5`; strength: **MUST**; criterion: `worker-service-module-docs-require-interaction-profile`.
 
-Applicability: [standard_manifest.json:859–874](#requirement-context-259)
+Applicability: [standard_manifest.json:860–875](#requirement-context-259)
 
 Activation: `{"args":[{"key":"document.kind_module_doc","op":"fact"},{"args":[{"key":"document.module_worker","op":"fact"},{"key":"document.module_service","op":"fact"}],"op":"any"}],"op":"all"}`.
 
-Context and exceptions: [standard_manifest.json:859–874](#requirement-context-260)
+Context and exceptions: [standard_manifest.json:860–875](#requirement-context-260)
 
 "requires" {
         "metadataFields": [
@@ -13263,7 +13263,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:643–665](#requirement-context-264), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-MUST NOT Terminal states MUST NOT transition back to non-terminal states
+Terminal states MUST NOT transition back to non-terminal states
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0029`.
 
@@ -13333,7 +13333,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:202–226](#requirement-context-263), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-MUST MUST list all
+MUST list all
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0007`.
 
@@ -13571,7 +13571,7 @@ Activation: `{"key":"activity.project_master_doc_template","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:228–240](#requirement-context-159), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-SHOULD SHOULD be defined here
+SHOULD be defined here
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0008`.
 
@@ -13585,7 +13585,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:574–592](#requirement-context-272), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-SHOULD CI SHOULD avoid live vendor calls
+CI SHOULD avoid live vendor calls
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0022`.
 
@@ -13781,7 +13781,7 @@ Activation: `{"key":"activity.project_master_doc_template","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:886–909](#requirement-context-275), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-SHOULD NOT SHOULD NOT include code-level details
+SHOULD NOT include code-level details
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0032`.
 
@@ -13851,7 +13851,7 @@ Activation: `{"key":"activity.project_master_doc_template","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:14–27](#requirement-context-276), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-MUST NOT MUST NOT be treated as placeholders
+MUST NOT be treated as placeholders
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0001`.
 
@@ -14733,7 +14733,7 @@ Activation: `{"args":[{"key":"activity.multiparty_document_governance","op":"fac
 
 Context and exceptions: [DAS_GOVERNANCE_COLLABORATION.md:202–211](#requirement-context-292), [DAS_GOVERNANCE_COLLABORATION.md:20–36](#requirement-context-287)
 
-MUST incident commander (IC) MUST be named
+incident commander (IC) MUST be named
 
 [Normative source](../DAS_GOVERNANCE_COLLABORATION.md); legacy unit: `legacy-text-1be6a1ed-0020`.
 
@@ -14845,7 +14845,7 @@ Activation: `{"args":[{"key":"activity.multiparty_document_governance","op":"fac
 
 Context and exceptions: [DAS_GOVERNANCE_COLLABORATION.md:114–123](#requirement-context-290), [DAS_GOVERNANCE_COLLABORATION.md:20–36](#requirement-context-287)
 
-MUST All links in the canonical doc set MUST be stable
+All links in the canonical doc set MUST be stable
 
 [Normative source](../DAS_GOVERNANCE_COLLABORATION.md); legacy unit: `legacy-text-1be6a1ed-0012`.
 
@@ -14859,7 +14859,7 @@ Activation: `{"args":[{"key":"activity.multiparty_document_governance","op":"fac
 
 Context and exceptions: [DAS_GOVERNANCE_COLLABORATION.md:233–243](#requirement-context-293), [DAS_GOVERNANCE_COLLABORATION.md:20–36](#requirement-context-287)
 
-MUST it MUST be documented
+it MUST be documented
 
 [Normative source](../DAS_GOVERNANCE_COLLABORATION.md); legacy unit: `legacy-text-1be6a1ed-0024`.
 
@@ -14887,7 +14887,7 @@ Activation: `{"args":[{"key":"activity.multiparty_document_governance","op":"fac
 
 Context and exceptions: [DAS_GOVERNANCE_COLLABORATION.md:176–184](#requirement-context-294), [DAS_GOVERNANCE_COLLABORATION.md:20–36](#requirement-context-287)
 
-MUST Branch protection MUST enforce required reviews
+Branch protection MUST enforce required reviews
 
 [Normative source](../DAS_GOVERNANCE_COLLABORATION.md); legacy unit: `legacy-text-1be6a1ed-0018`.
 
@@ -14901,7 +14901,7 @@ Activation: `{"args":[{"key":"activity.multiparty_document_governance","op":"fac
 
 Context and exceptions: [DAS_GOVERNANCE_COLLABORATION.md:233–243](#requirement-context-293), [DAS_GOVERNANCE_COLLABORATION.md:20–36](#requirement-context-287)
 
-SHOULD without an explicit agreement
+**SHOULD:** Avoid copying proprietary content across organizations without an explicit agreement.
 
 [Normative source](../DAS_GOVERNANCE_COLLABORATION.md); legacy unit: `legacy-text-1be6a1ed-0024`.
 
@@ -15111,7 +15111,7 @@ Activation: `{"args":[{"key":"activity.multiparty_document_governance","op":"fac
 
 Context and exceptions: [DAS_GOVERNANCE_COLLABORATION.md:168–172](#requirement-context-298), [DAS_GOVERNANCE_COLLABORATION.md:20–36](#requirement-context-287)
 
-MUST Deprecations MUST be explicit
+Deprecations MUST be explicit
 
 [Normative source](../DAS_GOVERNANCE_COLLABORATION.md); legacy unit: `legacy-text-1be6a1ed-0017`.
 
@@ -15251,7 +15251,7 @@ Activation: `{"args":[{"key":"activity.multiparty_document_governance","op":"fac
 
 Context and exceptions: [DAS_GOVERNANCE_COLLABORATION.md:148–166](#requirement-context-286), [DAS_GOVERNANCE_COLLABORATION.md:20–36](#requirement-context-287)
 
-SHOULD teams SHOULD use an RFC process
+teams SHOULD use an RFC process
 
 [Normative source](../DAS_GOVERNANCE_COLLABORATION.md); legacy unit: `legacy-text-1be6a1ed-0015`.
 
@@ -15545,7 +15545,7 @@ Activation: `{"args":[{"key":"activity.multiparty_document_governance","op":"fac
 
 Context and exceptions: [DAS_GOVERNANCE_COLLABORATION.md:213–217](#requirement-context-306), [DAS_GOVERNANCE_COLLABORATION.md:20–36](#requirement-context-287)
 
-MUST NOT MUST NOT bypass required compliance gates
+MUST NOT bypass required compliance gates
 
 [Normative source](../DAS_GOVERNANCE_COLLABORATION.md); legacy unit: `legacy-text-1be6a1ed-0021`.
 
@@ -15559,7 +15559,7 @@ Activation: `{"args":[{"key":"activity.multiparty_document_governance","op":"fac
 
 Context and exceptions: [DAS_GOVERNANCE_COLLABORATION.md:213–217](#requirement-context-306), [DAS_GOVERNANCE_COLLABORATION.md:20–36](#requirement-context-287)
 
-Tailoring MUST Tailoring MUST be defined in the profile/master doc
+Tailoring MUST be defined in the profile/master doc
 
 [Normative source](../DAS_GOVERNANCE_COLLABORATION.md); legacy unit: `legacy-text-1be6a1ed-0021`.
 
@@ -15573,7 +15573,7 @@ Activation: `{"args":[{"key":"activity.multiparty_document_governance","op":"fac
 
 Context and exceptions: [DAS_GOVERNANCE_COLLABORATION.md:125–133](#requirement-context-289), [DAS_GOVERNANCE_COLLABORATION.md:20–36](#requirement-context-287)
 
-MUST NOT Restricted material MUST NOT be copied
+Restricted material MUST NOT be copied
 
 [Normative source](../DAS_GOVERNANCE_COLLABORATION.md); legacy unit: `legacy-text-1be6a1ed-0013`.
 
@@ -15601,7 +15601,7 @@ Activation: `{"args":[{"key":"activity.multiparty_document_governance","op":"fac
 
 Context and exceptions: [DAS_GOVERNANCE_COLLABORATION.md:114–123](#requirement-context-290), [DAS_GOVERNANCE_COLLABORATION.md:20–36](#requirement-context-287)
 
-MUST you MUST declare which one is SSOT
+you MUST declare which one is SSOT
 
 [Normative source](../DAS_GOVERNANCE_COLLABORATION.md); legacy unit: `legacy-text-1be6a1ed-0012`.
 
@@ -15769,7 +15769,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:188–191](#requirement-context-311), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-MUST Base images and build environments MUST be pinned
+Base images and build environments MUST be pinned
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0018`.
 
@@ -15811,7 +15811,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:201–219](#requirement-context-314), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-MUST Cache keys MUST be versioned
+Cache keys MUST be versioned
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0021`.
 
@@ -15825,7 +15825,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:101–107](#requirement-context-315), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-MUST build inputs MUST be pinned
+build inputs MUST be pinned
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0007`.
 
@@ -15839,7 +15839,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:101–107](#requirement-context-315), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-MUST pipeline MUST provide provenance
+pipeline MUST provide provenance
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0007`.
 
@@ -15853,7 +15853,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:101–107](#requirement-context-315), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-MUST builds MUST be reproducible
+builds MUST be reproducible
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0007`.
 
@@ -16119,7 +16119,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:183–186](#requirement-context-321), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-SHOULD SHOULD capture provenance metadata
+SHOULD capture provenance metadata
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0017`.
 
@@ -16175,7 +16175,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:70–82](#requirement-context-322), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-MUST endpoints and credentials MUST be treated as secrets/config
+endpoints and credentials MUST be treated as secrets/config
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0004`.
 
@@ -16301,7 +16301,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:287–295](#requirement-context-316), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-MUST Rollback constraints MUST be explicit
+Rollback constraints MUST be explicit
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0032`.
 
@@ -16315,7 +16315,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:164–168](#requirement-context-323), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-MUST CI MUST build in “frozen lockfile” mode
+CI MUST build in “frozen lockfile” mode
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0014`.
 
@@ -16357,7 +16357,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"arg
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:143–147](#requirement-context-324), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-MUST Cloud resources used by production systems MUST be defined in IaC
+Cloud resources used by production systems MUST be defined in IaC
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0012`.
 
@@ -16385,7 +16385,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:183–186](#requirement-context-321), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-MUST deployment system MUST verify signatures
+deployment system MUST verify signatures
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0017`.
 
@@ -16525,7 +16525,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:170–173](#requirement-context-329), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-MUST Every production artifact MUST produce an SBOM
+Every production artifact MUST produce an SBOM
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0015`.
 
@@ -16623,7 +16623,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:201–219](#requirement-context-314), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-MUST Consumers MUST tolerate unknown fields
+Consumers MUST tolerate unknown fields
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0022`.
 
@@ -16651,7 +16651,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:201–209](#requirement-context-307), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-MUST Backward- and forward-compatible windows MUST be documented
+Backward- and forward-compatible windows MUST be documented
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0020`.
 
@@ -16749,7 +16749,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:70–82](#requirement-context-322), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-MUST NOT Production data MUST NOT be used in non-prod environments by default
+Production data MUST NOT be used in non-prod environments by default
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0004`.
 
@@ -16777,7 +16777,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:94–99](#requirement-context-319), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-MUST Packages MUST have a version
+Packages MUST have a version
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0006`.
 
@@ -17015,7 +17015,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"arg
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:131–137](#requirement-context-326), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-SHOULD Behavioral changes SHOULD be guarded by feature flags
+Behavioral changes SHOULD be guarded by feature flags
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0011`.
 
@@ -17141,7 +17141,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:193–196](#requirement-context-337), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-MUST rotation MUST be treated as an incident with documented remediation
+rotation MUST be treated as an incident with documented remediation
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0019`.
 
@@ -17155,7 +17155,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:124–129](#requirement-context-309), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-MUST Secret rotation procedures MUST exist
+Secret rotation procedures MUST exist
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0010`.
 
@@ -17645,7 +17645,7 @@ Activation: `{"key":"activity.integration_harness","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:389–392](#requirement-context-346)
 
-MUST NOT MUST NOT depend on manual local state or operator steps
+MUST NOT depend on manual local state or operator steps
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0035`.
 
@@ -17673,7 +17673,7 @@ Activation: `{"args":[{"key":"activity.integration_harness","op":"fact"},{"key":
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:336–338](#requirement-context-348)
 
-MUST divergence MUST be documented
+divergence MUST be documented
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0029`.
 
@@ -17729,7 +17729,7 @@ Activation: `{"key":"activity.harness_ci_or_shared_environment","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:340–345](#requirement-context-342)
 
-MUST container images MUST be pinned by immutable digest
+container images MUST be pinned by immutable digest
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0030`.
 
@@ -17785,7 +17785,7 @@ Activation: `{"key":"activity.integration_harness","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:349–355](#requirement-context-345)
 
-MUST Smoke tests MUST be runnable in CI
+Smoke tests MUST be runnable in CI
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0031`.
 
@@ -17869,7 +17869,7 @@ Activation: `{"key":"activity.harness_ui_smoke","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:359–373](#requirement-context-339)
 
-SHOULD SHOULD align with the UI Spec Appendix’s Screen IDs
+SHOULD align with the UI Spec Appendix’s Screen IDs
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0032`.
 
@@ -18149,7 +18149,7 @@ Activation: `{"key":"activity.repository_codegen","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:574–582](#requirement-context-352)
 
-MUST CI MUST verify deterministic codegen outputs
+CI MUST verify deterministic codegen outputs
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0056`.
 
@@ -18177,7 +18177,7 @@ Activation: `{"key":"activity.incident_contract_change","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:730–732](#requirement-context-354)
 
-MUST change contracts MUST follow contract evolution rules
+change contracts MUST follow contract evolution rules
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0078`.
 
@@ -18247,7 +18247,7 @@ Activation: `{"key":"activity.limit_or_budget_exhaustion","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:638–647](#requirement-context-358)
 
-MUST NOT MUST NOT crash the process
+MUST NOT crash the process
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0065`.
 
@@ -18275,7 +18275,7 @@ Activation: `{"key":"activity.database_schema_evolution","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:605–608](#requirement-context-357)
 
-MUST Expand/contract rules MUST be followed
+Expand/contract rules MUST be followed
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0060`.
 
@@ -18471,7 +18471,7 @@ Activation: `{"key":"activity.repository_codegen","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:574–582](#requirement-context-352)
 
-MUST NOT MUST NOT be manually edited
+MUST NOT be manually edited
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0056`.
 
@@ -18485,7 +18485,7 @@ Activation: `{"key":"activity.observability_emission","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:632–636](#requirement-context-362)
 
-MUST NOT MUST NOT contain secrets
+MUST NOT contain secrets
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0064`.
 
@@ -18499,7 +18499,7 @@ Activation: `{"key":"activity.observability_emission","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:632–636](#requirement-context-362)
 
-MUST NOT MUST NOT contain raw sensitive user content unless explicitly required and protected
+MUST NOT contain raw sensitive user content unless explicitly required and protected
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0064`.
 
@@ -18611,7 +18611,7 @@ Activation: `{"key":"activity.repository_codegen","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:574–582](#requirement-context-352)
 
-MUST Generated code MUST be reproducible
+Generated code MUST be reproducible
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0056`.
 
@@ -18709,7 +18709,7 @@ Activation: `{"key":"activity.security_privacy_or_spend_config_change","op":"fac
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:599–603](#requirement-context-364)
 
-MUST security, privacy, or spend MUST be auditable
+security, privacy, or spend MUST be auditable
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0059`.
 
@@ -18765,7 +18765,7 @@ Activation: `{"key":"activity.soft_budget","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:638–647](#requirement-context-358)
 
-MUST MUST be explicitly documented
+MUST be explicitly documented
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0065`.
 
@@ -19311,7 +19311,7 @@ Activation: `{"key":"activity.governed_closure_schema","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1808–1835](#requirement-context-368), [appendices/appendix-l-tooling-standard.md:41–61](#requirement-context-373)
 
-MUST NOT MUST NOT accept legacy bare string refs
+MUST NOT accept legacy bare string refs
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0141`.
 
@@ -19465,7 +19465,7 @@ Activation: `{"key":"activity.release_or_adoption_critical_sync","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1792–1806](#requirement-context-376)
 
-MUST be Locked sync MUST be the default
+Locked sync MUST be the default
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0140`.
 
@@ -19479,7 +19479,7 @@ Activation: `{"key":"activity.release_or_adoption_critical_sync","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1792–1806](#requirement-context-376), [appendices/appendix-l-tooling-standard.md:41–61](#requirement-context-373), [appendices/appendix-l-tooling-standard.md:75–75](#requirement-context-377)
 
-MUST NOT MUST NOT use clone-tip / floating HEAD
+MUST NOT use clone-tip / floating HEAD
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0140`.
 
@@ -19703,7 +19703,7 @@ Activation: `{"key":"activity.repository_verification","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1666–1677](#requirement-context-379), [appendices/appendix-e-multi-repo-contract-driven-standard.md:796–807](#requirement-context-371), [appendices/appendix-c-project-master-doc-template.md:502–523](#requirement-context-384)
 
-MUST NOT MUST NOT require external, non-hermetic dependencies unless explicitly documented and stubbed
+MUST NOT require external, non-hermetic dependencies unless explicitly documented and stubbed
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0124`.
 
@@ -19787,7 +19787,7 @@ Activation: `{"key":"activity.merge_gating_test","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1767–1771](#requirement-context-380)
 
-MUST Tests that gate merges MUST be stable
+Tests that gate merges MUST be stable
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0138`.
 
@@ -19885,7 +19885,7 @@ Activation: `{"key":"activity.metadata_collection_check","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1773–1790](#requirement-context-381)
 
-MUST NOT MUST NOT be counted as a passing enforcement gate unless
+MUST NOT be counted as a passing enforcement gate unless
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0139`.
 
@@ -19899,7 +19899,7 @@ Activation: `{"key":"activity.ci_verification","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1773–1790](#requirement-context-381)
 
-MUST NOT MUST NOT depend on floating tool tags
+MUST NOT depend on floating tool tags
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0139`.
 
@@ -19913,7 +19913,7 @@ Activation: `{"key":"activity.report_or_migration_tool","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1726–1731](#requirement-context-369), [appendices/appendix-l-tooling-standard.md:65–71](#requirement-context-391)
 
-MUST NOT MUST NOT be presented as equivalent to PR-blocking conformance gates
+MUST NOT be presented as equivalent to PR-blocking conformance gates
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0132`.
 
@@ -19927,7 +19927,7 @@ Activation: `{"key":"activity.factory_or_product_standard_copy","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1837–1848](#requirement-context-388)
 
-MUST NOT MUST NOT treat mutable, template-seeded local copies of the standard as canonical unless
+MUST NOT treat mutable, template-seeded local copies of the standard as canonical unless
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0143`.
 
@@ -19941,7 +19941,7 @@ Activation: `{"args":[{"key":"activity.repository_verification","op":"fact"},{"k
 
 Context and exceptions: [SPECIFICATION.md:1749–1753](#requirement-context-374)
 
-MUST NOT MUST NOT claim that a gate is governed if it is omitted
+MUST NOT claim that a gate is governed if it is omitted
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0135`.
 
@@ -20347,7 +20347,7 @@ Activation: `{"key":"activity.release_critical_tooling","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1808–1835](#requirement-context-368), [appendices/appendix-l-tooling-standard.md:75–75](#requirement-context-377)
 
-MUST NOT MUST NOT clone “latest tip” / unpinned HEAD
+MUST NOT clone “latest tip” / unpinned HEAD
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0141`.
 
@@ -20431,7 +20431,7 @@ Activation: `{"key":"activity.governed_verify_report","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1759–1765](#requirement-context-399)
 
-MUST NOT MUST NOT disappear from the report
+MUST NOT disappear from the report
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0137`.
 
@@ -20445,7 +20445,7 @@ Activation: `{"key":"activity.governed_verify_report","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1759–1765](#requirement-context-399)
 
-MUST NOT MUST NOT summarize overall PASS when every expected gate is skipped / not-run
+MUST NOT summarize overall PASS when every expected gate is skipped / not-run
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0137`.
 
@@ -20817,11 +20817,11 @@ MUST validated against `suite_version_closure.schema.json`
 
 Owner: `das.interaction.headless`; parent: `cl-2.5`; strength: **MUST**; criterion: `headless-master-doc-requires-headless-surface-note`.
 
-Applicability: [standard_manifest.json:813–827](#requirement-context-401)
+Applicability: [standard_manifest.json:814–828](#requirement-context-401)
 
 Activation: `{"args":[{"key":"document.kind_master_doc","op":"fact"},{"key":"document.interaction_headless","op":"fact"}],"op":"all"}`.
 
-Context and exceptions: [standard_manifest.json:813–827](#requirement-context-402)
+Context and exceptions: [standard_manifest.json:814–828](#requirement-context-402)
 
 "requires" {
         "linkedDocTypes": [
@@ -20836,11 +20836,11 @@ Context and exceptions: [standard_manifest.json:813–827](#requirement-context-
 
 Owner: `das.interaction.headless`; parent: `cl-2.5`; strength: **MUST**; criterion: `headless-surface-note-requires-headless-interaction-profile`.
 
-Applicability: [standard_manifest.json:918–931](#requirement-context-403)
+Applicability: [standard_manifest.json:919–932](#requirement-context-403)
 
 Activation: `{"key":"document.kind_headless_surface_note","op":"fact"}`.
 
-Context and exceptions: [standard_manifest.json:918–931](#requirement-context-404)
+Context and exceptions: [standard_manifest.json:919–932](#requirement-context-404)
 
 "requires" {
         "metadataValues": {
@@ -20857,11 +20857,11 @@ Context and exceptions: [standard_manifest.json:918–931](#requirement-context-
 
 Owner: `das.interaction.headless`; parent: `cl-2.5`; strength: **MUST**; criterion: `ui-spec-requires-non-headless-interaction-profile`.
 
-Applicability: [standard_manifest.json:903–917](#requirement-context-405)
+Applicability: [standard_manifest.json:904–918](#requirement-context-405)
 
 Activation: `{"key":"document.kind_ui_spec","op":"fact"}`.
 
-Context and exceptions: [standard_manifest.json:903–917](#requirement-context-406)
+Context and exceptions: [standard_manifest.json:904–918](#requirement-context-406)
 
 "requires" {
         "metadataValues": {
@@ -21249,7 +21249,7 @@ Activation: `{"key":"profile.hfvi","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1236–1300](#requirement-context-407), [appendices/appendix-k-hfvi-vis-template.md:93–94](#requirement-context-415)
 
-MUST NOT MUST NOT hardcode motion parameters
+MUST NOT hardcode motion parameters
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0087`.
 
@@ -21719,11 +21719,11 @@ MUST visual verification gate
 
 Owner: `das.interaction.hfvi`; parent: `cl-2.5`; strength: **MUST**; criterion: `hfvi-projects-require-vis-appendix`.
 
-Applicability: [standard_manifest.json:844–858](#requirement-context-422)
+Applicability: [standard_manifest.json:845–859](#requirement-context-422)
 
 Activation: `{"args":[{"key":"document.kind_master_doc","op":"fact"},{"key":"document.interaction_hfvi","op":"fact"}],"op":"all"}`.
 
-Context and exceptions: [standard_manifest.json:844–858](#requirement-context-423)
+Context and exceptions: [standard_manifest.json:845–859](#requirement-context-423)
 
 "requires" {
         "artifactRefs": [
@@ -21738,11 +21738,11 @@ Context and exceptions: [standard_manifest.json:844–858](#requirement-context-
 
 Owner: `das.interaction.standard-ui`; parent: `cl-2.5`; strength: **MUST**; criterion: `ui-projects-require-ui-spec`.
 
-Applicability: [standard_manifest.json:828–843](#requirement-context-424)
+Applicability: [standard_manifest.json:829–844](#requirement-context-424)
 
 Activation: `{"args":[{"key":"document.kind_master_doc","op":"fact"},{"args":[{"key":"document.interaction_standard_ui","op":"fact"},{"key":"document.interaction_hfvi","op":"fact"}],"op":"any"}],"op":"all"}`.
 
-Context and exceptions: [standard_manifest.json:828–843](#requirement-context-425)
+Context and exceptions: [standard_manifest.json:829–844](#requirement-context-425)
 
 "requires" {
         "linkedDocTypes": [
@@ -22771,7 +22771,7 @@ Activation: `{"key":"activity.ui_citation_rendering","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1226–1232](#requirement-context-435), [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-MUST UI interactions for citations MUST be specified
+UI interactions for citations MUST be specified
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0082`.
 
@@ -23177,7 +23177,7 @@ Activation: `{"key":"activity.ui_kit","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1152–1158](#requirement-context-444)
 
-MUST NOT MUST NOT call backend APIs directly
+MUST NOT call backend APIs directly
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0072`.
 
@@ -23205,7 +23205,7 @@ Activation: `{"args":[{"key":"activity.ui_kit","op":"fact"},{"key":"change.ui_ki
 
 Context and exceptions: [SPECIFICATION.md:1176–1182](#requirement-context-430)
 
-RECOMMENDED Running these snapshots in PR gates is RECOMMENDED when UI kit code changes
+Running these snapshots in PR gates is RECOMMENDED when UI kit code changes
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0076`.
 
@@ -23233,7 +23233,7 @@ Activation: `{"args":[{"key":"activity.ui_kit","op":"fact"},{"key":"ui.component
 
 Context and exceptions: [SPECIFICATION.md:1176–1182](#requirement-context-430), [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426), [appendices/appendix-h-ui-design-review-checklist.md:42–53](#requirement-context-428)
 
-MUST states referenced by the UI Spec Appendix MUST be snapshotted
+states referenced by the UI Spec Appendix MUST be snapshotted
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0076`.
 
@@ -23597,7 +23597,7 @@ Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:41–49](#requirement-context-454)
 
-SHOULD Telemetry event names and properties SHOULD be treated as contracts
+Telemetry event names and properties SHOULD be treated as contracts
 
 [Normative source](../appendices/appendix-d-ui-spec-appendix-template.md); legacy unit: `legacy-text-8d48152b-0001`.
 
@@ -24171,7 +24171,7 @@ Activation: `{"key":"activity.secret_storage","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:697–704](#requirement-context-466)
 
-MUST NOT MUST NOT be stored in application databases unless explicitly designed for that purpose and protected
+MUST NOT be stored in application databases unless explicitly designed for that purpose and protected
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0073`.
 
@@ -24199,7 +24199,7 @@ Activation: `{"key":"activity.analytics_emission","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:716–718](#requirement-context-471)
 
-MUST Analytics events MUST avoid sensitive payloads
+Analytics events MUST avoid sensitive payloads
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0076`.
 
@@ -24213,7 +24213,7 @@ Activation: `{"args":[{"key":"activity.llm_tool_retrieval_or_agent","op":"fact"}
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:678–690](#requirement-context-477)
 
-MUST NOT MUST NOT access secrets unless strictly necessary
+MUST NOT access secrets unless strictly necessary
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0071`.
 
@@ -24227,7 +24227,7 @@ Activation: `{"key":"activity.untrusted_input","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:666–670](#requirement-context-472)
 
-MUST unsafe deserialization and unsafe dynamic evaluation
+**MUST:** Avoid unsafe deserialization and unsafe dynamic evaluation.
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0069`.
 
@@ -40710,7 +40710,7 @@ Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendi
   - at least one Contract ID (`API-### / JOB-### / EVT-### / ID-###`) if the step crosses a boundary.
 
 <a id="requirement-context-251"></a>
-## standard_manifest.json:798–812
+## standard_manifest.json:799–813
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 80–180.
 
@@ -40722,7 +40722,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-252"></a>
-## standard_manifest.json:798–812
+## standard_manifest.json:799–813
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–376.
 
@@ -40743,7 +40743,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
     }
 
 <a id="requirement-context-253"></a>
-## standard_manifest.json:875–888
+## standard_manifest.json:876–889
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 90–131.
 
@@ -40752,7 +40752,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-254"></a>
-## standard_manifest.json:875–888
+## standard_manifest.json:876–889
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–368.
 
@@ -40772,7 +40772,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
     }
 
 <a id="requirement-context-255"></a>
-## standard_manifest.json:889–902
+## standard_manifest.json:890–903
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 80–121.
 
@@ -40781,7 +40781,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-256"></a>
-## standard_manifest.json:889–902
+## standard_manifest.json:890–903
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–328.
 
@@ -40801,7 +40801,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
     }
 
 <a id="requirement-context-257"></a>
-## standard_manifest.json:932–945
+## standard_manifest.json:933–946
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 89–138.
 
@@ -40810,7 +40810,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-258"></a>
-## standard_manifest.json:932–945
+## standard_manifest.json:933–946
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–384.
 
@@ -40830,7 +40830,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
     }
 
 <a id="requirement-context-259"></a>
-## standard_manifest.json:859–874
+## standard_manifest.json:860–875
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 99–216.
 
@@ -40843,7 +40843,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-260"></a>
-## standard_manifest.json:859–874
+## standard_manifest.json:860–875
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–476.
 
@@ -41525,7 +41525,7 @@ This addendum **does not** replace your organization’s security/compliance pol
 
 ## Relationship to the main standard
 
-This addendum is subordinate to the Docs as Software (DAS) Standard v1.5.0-beta.3. It elaborates the governance guidance in §§9.1–9.2, §9.6, and §9.8 without changing the main standard's conformance, precedence, or verification rules.
+This addendum is subordinate to the Docs as Software (DAS) Standard v1.5.0-beta.4. It elaborates the governance guidance in §§9.1–9.2, §9.6, and §9.8 without changing the main standard's conformance, precedence, or verification rules.
 
 <a id="requirement-context-288"></a>
 ## DAS_GOVERNANCE_COLLABORATION.md:280–289
@@ -41870,7 +41870,7 @@ This is required for most real-world L1/L2 products. Pure libraries or research-
 
 ## Relationship to the main standard
 
-This addendum is subordinate to the Docs as Software (DAS) Standard v1.5.0-beta.3. It extends the standard's deployment and operations guidance without changing the governing conformance, precedence, or verification rules in the main specification.
+This addendum is subordinate to the Docs as Software (DAS) Standard v1.5.0-beta.4. It extends the standard's deployment and operations guidance without changing the governing conformance, precedence, or verification rules in the main specification.
 
 
 <a id="requirement-context-309"></a>
@@ -43155,7 +43155,7 @@ Interface rules:
 - `verify` output MUST print: mode, git SHA/build ID, pinned tool versions, and the `standardManifestVersion` used by the repo.
 
 <a id="requirement-context-401"></a>
-## standard_manifest.json:813–827
+## standard_manifest.json:814–828
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 95–201.
 
@@ -43167,7 +43167,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-402"></a>
-## standard_manifest.json:813–827
+## standard_manifest.json:814–828
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–557.
 
@@ -43188,7 +43188,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
     }
 
 <a id="requirement-context-403"></a>
-## standard_manifest.json:918–931
+## standard_manifest.json:919–932
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 104–156.
 
@@ -43197,7 +43197,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-404"></a>
-## standard_manifest.json:918–931
+## standard_manifest.json:919–932
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–378.
 
@@ -43217,7 +43217,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
     }
 
 <a id="requirement-context-405"></a>
-## standard_manifest.json:903–917
+## standard_manifest.json:904–918
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 94–132.
 
@@ -43226,7 +43226,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-406"></a>
-## standard_manifest.json:903–917
+## standard_manifest.json:904–918
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–395.
 
@@ -43518,7 +43518,7 @@ Normative scope: [appendices/appendix-k-hfvi-vis-template.md](../appendices/appe
 Each composite HFVI entity MUST be modeled as a visual aggregate with explicit invariants. A composite entity is a set of elements that move, participate in hit testing, or transform together in one interaction and therefore have relationships across elements; a single element or a grouping used only for organization is not made composite by this rule. Other visual aggregates follow the recommendation in §6.8.5; debug invariant checks remain SHOULD for all aggregates.
 
 <a id="requirement-context-422"></a>
-## standard_manifest.json:844–858
+## standard_manifest.json:845–859
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 79–199.
 
@@ -43530,7 +43530,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-423"></a>
-## standard_manifest.json:844–858
+## standard_manifest.json:845–859
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–378.
 
@@ -43551,7 +43551,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
     }
 
 <a id="requirement-context-424"></a>
-## standard_manifest.json:828–843
+## standard_manifest.json:829–844
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 72–217.
 
@@ -43564,7 +43564,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-425"></a>
-## standard_manifest.json:828–843
+## standard_manifest.json:829–844
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–465.
 

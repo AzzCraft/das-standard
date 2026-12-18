@@ -2,12 +2,12 @@
 > **The Unified Engineering Methodology for AI-Enabled Products**
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Version: v1.5.0-beta.3](https://img.shields.io/badge/Version-v1.5.0-beta.3-blue.svg)](CHANGELOG.md)
+[![Version: v1.5.0-beta.4](https://img.shields.io/badge/Version-v1.5.0-beta.4-blue.svg)](CHANGELOG.md)
 
 **Name:** Docs as Software (DAS) Standard (中文：**文码合一标准**)
 **Maintained by:** AzzCraft Inc. (重庆艾之舟科技有限公司)
 **Copyright:** © 2026 AzzCraft Inc. (重庆艾之舟科技有限公司)
-**Last updated:** 2026-12-18
+**Last updated:** 2026-12-19
 
 ---
 
@@ -2254,7 +2254,7 @@ Index:
 
 Generated view. Edit modules/edition-1.5.md and modules/acceptance-1.5.md; never edit this tail independently.
 
-Effect: **normative**. Edition: `1.5.0-beta.3`. Lifecycle: **draft / unpublished content candidate**.
+Effect: **normative**. Edition: `1.5.0-beta.4`. Lifecycle: **draft / unpublished content candidate**.
 
 This file is the single author for the new edition's requirements. Chapter 13 of
 [SPECIFICATION.md](SPECIFICATION.md#edition-1-5) is its generated reading view.

@@ -1102,7 +1102,7 @@ MULTIREPO_LEAVES = (
       for name, line, phrase in (
           ('generated', 422, 'generated from contract artifacts'),
           ('no-network-persistence', 423, 'without network/persistence I/O'),
-          ('no-duplicate-cyclic-dependencies', 424, 'dependencies that risk duplication or dependency cycles'),
+          ('no-duplicate-cyclic-dependencies', 424, '**MUST:** Avoid runtime dependencies that risk duplication or dependency cycles.'),
           ('no-runtime-exceptions', 425, 'Export runtime exception/error classes'))],
     ('helper-data-constructors', '0030', 426, 'construct **data representations**', 'MUST', ('activity.generated_contract_helper', 'helper.constructors_provided')),
     *[('contract-metadata-' + name, '0031', line, phrase, 'SHOULD', ('activity.contract_artifact',))
@@ -1871,7 +1871,7 @@ OPERATIONAL_LEAVES = (
     ("network-segmentation-egress", "0068", 663, "network segmentation and egress controls", "SHOULD", ("activity.networked_service",)),
     ("owned-third-party-egress-allowlist", "0068", 664, "explicit allowlist with owners", "SHOULD", ("activity.third_party_egress",)),
     ("untrusted-input-validation-sanitization", "0069", 667, "Validate and sanitize untrusted inputs", "MUST", ("activity.untrusted_input",)),
-    ("no-unsafe-deserialization-evaluation", "0069", 668, "unsafe deserialization and unsafe dynamic evaluation", "MUST", ("activity.untrusted_input",)),
+    ("no-unsafe-deserialization-evaluation", "0069", 668, "**MUST:** Avoid unsafe deserialization and unsafe dynamic evaluation.", "MUST", ("activity.untrusted_input",)),
     ("untrusted-input-size-limits", "0069", 669, "size limits to prevent resource-exhaustion attacks", "MUST", ("activity.untrusted_input",)),
     ("fail-closed-safe-degradation-no-partial-state", "0069", 670, "while avoiding partial writes or inconsistent state", "SHOULD", ("activity.authorization_or_availability_failure",)),
     ("dependency-container-vulnerability-scans", "0070", 673, "dependency vulnerability scanning and container scanning", "SHOULD", ("activity.software_supply_chain",)),
@@ -2287,7 +2287,7 @@ PLAYBOOKS += (
         ('multi-company-contribution-licensing-attribution', '0024', 241, 'licensed/attributed for project repos', 'MUST', ('activity.multiparty_document_governance', 'component.multi_company_program'), (233, 243), (241, 'MUST')),
         ('chosen-contributor-agreement-documented', '0024', 242, 'it MUST be documented', 'MUST', ('activity.multiparty_document_governance', 'component.multi_company_program', 'activity.contributor_agreement'), (233, 243), (242, 'MUST')),
         ('chosen-contributor-agreement-enforced', '0024', 242, 'enforced', 'MUST', ('activity.multiparty_document_governance', 'component.multi_company_program', 'activity.contributor_agreement'), (233, 243), (242, 'MUST')),
-        ('cross-org-proprietary-copy-agreement', '0024', 243, 'without an explicit agreement', 'SHOULD', ('activity.multiparty_document_governance', 'activity.cross_org_content_transfer'), (233, 243), (243, 'SHOULD')),
+        ('cross-org-proprietary-copy-agreement', '0024', 243, '**SHOULD:** Avoid copying proprietary content across organizations without an explicit agreement.', 'SHOULD', ('activity.multiparty_document_governance', 'activity.cross_org_content_transfer'), (233, 243), (243, 'SHOULD')),
         ('l2-boundary-rule-trace-issue-rfc-adr', '0025', 252, 'an issue/RFC/ADR', 'MUST', {'op': 'all', 'args': [{'op': 'fact', 'key': 'activity.multiparty_document_governance'}, {'op': 'fact', 'key': 'profile.l2'}, {'op': 'any', 'args': [{'op': 'fact', 'key': 'change.contract_surface'}, {'op': 'fact', 'key': 'change.deployment_rule'}, {'op': 'fact', 'key': 'change.security_posture'}]}]}, (245, 254), (251, 'MUST')),
         ('l2-boundary-rule-trace-pr-approvals', '0025', 253, 'PR approvals', 'MUST', {'op': 'all', 'args': [{'op': 'fact', 'key': 'activity.multiparty_document_governance'}, {'op': 'fact', 'key': 'profile.l2'}, {'op': 'any', 'args': [{'op': 'fact', 'key': 'change.contract_surface'}, {'op': 'fact', 'key': 'change.deployment_rule'}, {'op': 'fact', 'key': 'change.security_posture'}]}]}, (245, 254), (251, 'MUST')),
         ('l2-boundary-rule-trace-release-milestone', '0025', 254, 'a release milestone', 'MUST', {'op': 'all', 'args': [{'op': 'fact', 'key': 'activity.multiparty_document_governance'}, {'op': 'fact', 'key': 'profile.l2'}, {'op': 'any', 'args': [{'op': 'fact', 'key': 'change.contract_surface'}, {'op': 'fact', 'key': 'change.deployment_rule'}, {'op': 'fact', 'key': 'change.security_posture'}]}]}, (245, 254), (251, 'MUST')),
@@ -2359,7 +2359,7 @@ PLAYBOOKS += (
         ('ai-output-schema-governed-contract', '0014', 290, 'AI output schemas are contracts', 'MUST', ('activity.ai_output_contract',), (283, 301), (290, 'MUST')),
         ('model-selection-shared-backend-algorithm-contract', '0015', 301, 'backend⇄algo contract', 'SHOULD', ('activity.model_selection',), (292, 301), (301, 'SHOULD')),
         ('boundary-single-contract-authority', '0026', 385, 'exactly one **authoring SSOT**', 'MUST', ('activity.contract_boundary',), (379, 404), (385, 'MUST')),
-        ('avoid-prose-only-schema', '0027', 403, 'schema in prose only', 'SHOULD', ('activity.contract_surface',), (401, 404), (403, 'SHOULD')),
+        ('avoid-prose-only-schema', '0027', 403, '**SHOULD:** Avoid “schema in prose only.”', 'SHOULD', ('activity.contract_surface',), (401, 404), (403, 'SHOULD')),
         ('predictable-small-checked-contract-upgrades', '0039', 511, 'keep upgrades small and require compatibility checks', 'SHOULD', ('activity.consumer_contract_upgrade',), (509, 513), (511, 'SHOULD')),
         ('evolution-assume-partial-upgrades-unless-enforced-atomic', '0041', 519, 'assume partial upgrades', 'MUST', ('activity.cross_repo_boundary',), (517, 525), (519, 'MUST')),
         ('algorithm-output-validation-before-emission', '0051', 615, 'Validate outputs at the boundary', 'MUST', ('activity.algorithm_boundary_output',), (605, 617), (615, 'MUST')),
@@ -4763,9 +4763,10 @@ def render_views(catalog, baseline, root=ROOT):
         reading.extend(['Activation: `' + json.dumps(leaf['activation'], sort_keys=True, separators=(',', ':')) + '`.', ''])
         reading.extend(['Context and exceptions: ' + scope_links(leaf['contextRefs']), ''])
         body = ' '.join(source_fragment(root, ref).strip() for ref in leaf['bodyRefs'])
-        # Both settlement rules quote the complete conditional sentence, including MUST.
-        if leaf['criterion'] not in ('hard-budget-terminal', 'hard-budget-safe-outcome'):
-            body = source_fragment(root, leaf['strengthRef']).strip() + ' ' + body
+        # A complete quotation can already contain its modal, even after a condition.
+        strength = source_fragment(root, leaf['strengthRef']).strip()
+        if not re.search(r'(?<!\w)' + re.escape(strength) + r'(?!\w)', body):
+            body = strength + ' ' + body
         reading.extend([body, '',
                         '[Normative source](../' + units[leaf['legacyUnitId']]['source'] + '); legacy unit: `' + leaf['legacyUnitId'] + '`.', ''])
     reading.extend(['# Edition requirement leaves', '',

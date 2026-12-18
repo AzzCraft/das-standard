@@ -8,8 +8,8 @@ This repository is self-contained: it can be read, adopted, validated, cited, an
 - Machine-readable schemas, the [standard manifest](standard_manifest.json), stable IDs, templates, and governed appendices.
 - Governance, adoption, registry, verification, and reproducible release-snapshot materials.
 
-[DAS Standard 1.5.0-beta.3](https://github.com/AzzCraft/das-standard/releases/tag/v1.5.0-beta.3)
-is the correction to [Beta2](https://github.com/AzzCraft/das-standard/releases/tag/v1.5.0-beta.2).
+[DAS Standard 1.5.0-beta.4](https://github.com/AzzCraft/das-standard/releases/tag/v1.5.0-beta.4)
+corrects the generated requirement excerpts for [Beta2](https://github.com/AzzCraft/das-standard/releases/tag/v1.5.0-beta.2).
 Use the 4.0.0 requirement schema from this edition. Keep earlier catalogs with their original validators and pinned digests. Candidate labels in the content snapshot
 describe the source at the time it was frozen.
 The [normative additions](modules/edition-1.5.md) author the new semantics;

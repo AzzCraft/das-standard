@@ -1,8 +1,8 @@
 {
   "$schema": "./standard_manifest.schema.json",
   "standardId": "das-standard",
-  "standardVersion": "1.5.0-beta.3",
-  "releasedAt": "2026-12-18",
+  "standardVersion": "1.5.0-beta.4",
+  "releasedAt": "2026-12-19",
   "docTypes": [
     "master_doc",
     "prd",
@@ -491,6 +491,7 @@
     "tests/compat/v1.5.0-beta.1/standard-content.zip",
     "tests/compat/v1.5.0-beta.2/standard_manifest.json",
     "tests/compat/v1.5.0-beta.3/standard_manifest.json",
+    "tests/compat/v1.5.0-beta.4/standard_manifest.json",
     "guides/domain-behavior-and-reuse.md",
     "migration/legacy/v1.4.0/CHANGELOG.md",
     "migration/legacy/v1.4.0/DAS_DEPLOYMENT_ADDENDUM.md",

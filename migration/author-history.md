@@ -187,3 +187,10 @@ Earlier editions remain bound to their own version and exact catalog digests.
 The preview exchange and all 2,723 Beta2 requirement IDs, strengths and
 conditions are unchanged. The Appendix G excerpts now retain the blocking
 verb and avoid repeated words. Section 13.19 identifies the 1.4.0 verifier.
+
+## 1.5.0-beta.4 · 2026-12-19
+
+The excerpts for prose-only schemas, runtime dependencies, cross-organization
+copying and unsafe deserialization now quote the full instructions. Quoted
+keywords appear once. All requirement IDs, owners, strengths and activation
+conditions stay the same.

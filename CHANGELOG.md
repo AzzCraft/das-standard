@@ -91,6 +91,10 @@ Notes:
 
 <!-- DAS-EDITION-1.5-CHANGELOG -->
 
+## 1.5.0-beta.4 — 2026-12-19
+
+- Restore the complete “Avoid” instructions in four excerpts and remove redundant prefixes when the quotation already includes the keyword. The rules and their activation conditions are unchanged.
+
 ## 1.5.0-beta.3 — 2026-12-18
 
 - Restore the blocking verb and remove repeated words from the budget and retry summaries.

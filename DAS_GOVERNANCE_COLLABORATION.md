@@ -5,7 +5,7 @@
 - Owner: DAS Maintainers
 - Status: active
 - Governing standard: SPECIFICATION.md
-- Last updated: 2026-12-18
+- Last updated: 2026-12-19
 - Scope: Roles, decision rights, review workflow, approval expectations, break-glass protocol, and dispute-resolution guidance shipped with this DAS standard release.
 - Parent standard: SPECIFICATION.md
 - Doc family role: subordinate_doc
@@ -33,7 +33,7 @@ This addendum **does not** replace your organization’s security/compliance pol
 
 ## Relationship to the main standard
 
-This addendum is subordinate to the Docs as Software (DAS) Standard v1.5.0-beta.3. It elaborates the governance guidance in §§9.1–9.2, §9.6, and §9.8 without changing the main standard's conformance, precedence, or verification rules.
+This addendum is subordinate to the Docs as Software (DAS) Standard v1.5.0-beta.4. It elaborates the governance guidance in §§9.1–9.2, §9.6, and §9.8 without changing the main standard's conformance, precedence, or verification rules.
 
 ---
 
@@ -301,7 +301,7 @@ Copy/paste:
 Doc ID: DOC-XXX
 Owner: <team or person>
 Doc Title: <title>
-Governing standard: Docs as Software (DAS) Standard v1.5.0-beta.3
+Governing standard: Docs as Software (DAS) Standard v1.5.0-beta.4
 Status: draft | active | frozen | deprecated
 Last updated: YYYY-MM-DD
 Scope: <what this doc covers and what it explicitly does not>

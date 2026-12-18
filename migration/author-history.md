@@ -178,3 +178,12 @@ Reviewed normalized template bodies (prior → current)
 Historical navigation unit hashes identify original 1.4 carriers. Current requirement fragments, current generated reading views and the content snapshot identify current author bytes. They serve different purposes and must not be substituted for one another. Only declared governing version/date metadata and generated tails are normalized. Current SPECIFICATION and Context Pack prefixes are rendered from the checked current authors; historical bytes do not overwrite them.
 
 The catalog schema remains 3.0.0. Compatibility fixtures retain their own edition identity. Beta2 remains draft, unpublished and qualification-ineligible until the separately required product and release evidence exists.
+
+## 1.5.0-beta.3 · 2026-12-18
+
+The Beta2 constraints on reporting fields differ from Beta1 under the old
+3.0.0 identifier. This edition names the revised requirements schema 4.0.0.
+Earlier editions remain bound to their own version and exact catalog digests.
+The preview exchange and all 2,723 Beta2 requirement IDs, strengths and
+conditions are unchanged. The Appendix G excerpts now retain the blocking
+verb and avoid repeated words. Section 13.19 identifies the 1.4.0 verifier.

@@ -2,9 +2,9 @@
 
 ## 1. 地位与基线
 
-本目录是 DAS **1.5.0-beta.2 内容候选**中的游戏条件补充，随 Standard 内容包取得；不设独立 Game 版本，也不增加 Suite 组件。项目明确采用后，采用范围中实际适用的要求成为项目附加约束。未采用本补充不免除既有 DAS 核心、无障碍或 HFVI 义务。
+本目录是 DAS **1.5.0-beta.3 内容候选**中的游戏条件补充，随 Standard 内容包取得；不设独立 Game 版本，也不增加 Suite 组件。项目明确采用后，采用范围中实际适用的要求成为项目附加约束。未采用本补充不免除既有 DAS 核心、无障碍或 HFVI 义务。
 
-当前身份由 Standard 版本 `1.5.0-beta.2`、包内路径 `supplements/game/` 及 [内容快照](../../release_snapshot_manifest.json) 的逐文件 SHA-256 共同确定。四文件列为规范材料不代表所有项目自动采用；外部参考资料和实现案例保持资料性。当前候选为 draft、unpublished，文件入包不构成产品验收或发布资格。
+当前身份由 Standard 版本 `1.5.0-beta.3`、包内路径 `supplements/game/` 及 [内容快照](../../release_snapshot_manifest.json) 的逐文件 SHA-256 共同确定。四文件列为规范材料不代表所有项目自动采用；外部参考资料和实现案例保持资料性。当前候选为 draft、unpublished，文件入包不构成产品验收或发布资格。
 
 历史输入保留：[原始游戏补充 ZIP](../../tests/compat/game-supplement/DAS_Game_Supplement.zip)（SHA-256：`76f8033130bf0d8ec4a8782640aca97438f30a461ffe5a72e048fe25f294b362`）及 [冻结 Beta1 内容](../../tests/compat/v1.5.0-beta.1/standard-content.zip)。原补充引用的 `das-standard-main.zip` 摘要是原附件身份，不与本次冻结内容 ZIP 混称同一个归档；原件内的引用保持原样。
 

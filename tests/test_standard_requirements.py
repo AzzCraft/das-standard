@@ -1461,7 +1461,7 @@ def test_negative_duties_keep_the_complete_must_not_force_fragment(criterion):
 
 def test_all_z_table_results_keep_mandatory_context_and_predicates():
     leaves = validator.validate_requirements(*inputs(), ROOT)
-    assert leaves['schemaVersion'] == '3.0.0'
+    assert leaves['schemaVersion'] == '4.0.0'
     table_leaves = [leaf for leaf in leaves['editionRequirements'] if leaf['controlId'].startswith('Z')]
     assert len(table_leaves) == 68
     groups = {}

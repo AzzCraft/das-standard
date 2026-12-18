@@ -1,12 +1,12 @@
-# DAS Standard Context Pack (v1.5.0-beta.2)
+# DAS Standard Context Pack (v1.5.0-beta.3)
 
 ## Document Control
 - Doc ID: DAS-STANDARD-CONTEXT-PACK
 - Owner: DAS Maintainers
 - Status: active
 - Governing standard: SPECIFICATION.md
-- Last updated: 2026-12-11
-- Scope: Read-optimized quick reference for humans and AI agents working from the DAS v1.5.0-beta.2 content candidate.
+- Last updated: 2026-12-18
+- Scope: Read-optimized quick reference for humans and AI agents working from the DAS v1.5.0-beta.3 content candidate.
 - Parent Master Doc: SPECIFICATION.md
 
 ## 1. What DAS is (in one paragraph)

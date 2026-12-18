@@ -132,6 +132,20 @@ def test_current_clarification_and_historical_candidate_keep_distinct_meanings()
     validator.validate(catalog, baseline)
     rendered = validator.render_views(catalog, baseline)
     assert new_row in rendered['modules/requirements.md']
+    schema = validator.load(ROOT / 'standard_requirements.schema.json')
+    assert schema['$id'] == 'https://das-standard.dev/schemas/standard-requirements/4.0.0'
+    assert schema['properties']['schemaVersion']['const'] == '4.0.0'
+    for criterion, expected in (
+        ('hard-budget-no-effects', 'MUST block new business side effects under that budget'),
+        ('hard-budget-terminal', 'A terminal job outcome MUST be supported by confirmed execution state'),
+        ('hard-budget-safe-outcome', 'Where confirmed terminal execution'),
+        ('retry-cancel-terminal-state', 'MUST consider retry policy'),
+    ):
+        heading = f'## das.architecture-modularity.backend.{criterion}\n'
+        section = rendered['modules/requirements.md'].split(heading, 1)[1].split('\n## ', 1)[0]
+        assert '\n' + expected in section
+    assert 'DAS Standard 1.4.0 的 `scripts/verify`' in rendered['SPECIFICATION.md']
+    assert 'github.com/AzzCraft/das-standard/blob/v1.4.0/scripts/verify' in rendered['SPECIFICATION.md']
     for source in baseline['sources']:
         assert hashlib.sha256(validator.legacy_source(ROOT, source).encode()).hexdigest() == source['sha256']
     with zipfile.ZipFile(ROOT / 'tests/compat/v1.5.0-beta.1/standard-content.zip') as archive:

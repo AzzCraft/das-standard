@@ -2004,7 +2004,7 @@ Activation: `{"args":[{"key":"activity.backend_long_running_job","op":"fact"},{"
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:266–275](#requirement-context-031)
 
-MUST new business side effects under that budget
+MUST block new business side effects under that budget
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0020`.
 
@@ -2018,7 +2018,7 @@ Activation: `{"args":[{"key":"activity.backend_long_running_job","op":"fact"},{"
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:266–275](#requirement-context-031)
 
-MUST Where confirmed terminal execution and the declared result contract support a settled result, a safely returnable partial/best-effort result MUST be `degraded`; otherwise a confirmed failure MUST be `failed`.
+Where confirmed terminal execution and the declared result contract support a settled result, a safely returnable partial/best-effort result MUST be `degraded`; otherwise a confirmed failure MUST be `failed`.
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0020`.
 
@@ -2046,7 +2046,7 @@ Activation: `{"args":[{"key":"activity.backend_long_running_job","op":"fact"},{"
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:266–275](#requirement-context-031)
 
-MUST A terminal job outcome MUST be supported by confirmed execution state
+A terminal job outcome MUST be supported by confirmed execution state
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0020`.
 
@@ -2718,7 +2718,7 @@ Activation: `{"key":"activity.backend_algorithm_job","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:222–255](#requirement-context-038)
 
-MUST consider consider retry policy
+MUST consider retry policy (`attempt.count` vs `attempt.max`) and confirmed execution state
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0015`.
 
@@ -12862,11 +12862,11 @@ MUST operator/API/job/runtime surfaces
 
 Owner: `das.governance.documentation`; parent: `cl-2.5`; strength: **MUST**; criterion: `l2-master-doc-requires-context-pack`.
 
-Applicability: [standard_manifest.json:797–811](#requirement-context-251)
+Applicability: [standard_manifest.json:798–812](#requirement-context-251)
 
 Activation: `{"args":[{"key":"document.kind_master_doc","op":"fact"},{"key":"document.conformance_l2","op":"fact"}],"op":"all"}`.
 
-Context and exceptions: [standard_manifest.json:797–811](#requirement-context-252)
+Context and exceptions: [standard_manifest.json:798–812](#requirement-context-252)
 
 "requires" {
         "linkedDocTypes": [
@@ -12881,11 +12881,11 @@ Context and exceptions: [standard_manifest.json:797–811](#requirement-context-
 
 Owner: `das.governance.documentation`; parent: `cl-2.5`; strength: **MUST**; criterion: `master-doc-requires-canonical-entrypoint-role`.
 
-Applicability: [standard_manifest.json:874–887](#requirement-context-253)
+Applicability: [standard_manifest.json:875–888](#requirement-context-253)
 
 Activation: `{"key":"document.kind_master_doc","op":"fact"}`.
 
-Context and exceptions: [standard_manifest.json:874–887](#requirement-context-254)
+Context and exceptions: [standard_manifest.json:875–888](#requirement-context-254)
 
 "requires" {
         "metadataValues": {
@@ -12902,11 +12902,11 @@ Context and exceptions: [standard_manifest.json:874–887](#requirement-context-
 
 Owner: `das.governance.documentation`; parent: `cl-2.5`; strength: **MUST**; criterion: `module-doc-requires-module-doc-role`.
 
-Applicability: [standard_manifest.json:888–901](#requirement-context-255)
+Applicability: [standard_manifest.json:889–902](#requirement-context-255)
 
 Activation: `{"key":"document.kind_module_doc","op":"fact"}`.
 
-Context and exceptions: [standard_manifest.json:888–901](#requirement-context-256)
+Context and exceptions: [standard_manifest.json:889–902](#requirement-context-256)
 
 "requires" {
         "metadataValues": {
@@ -12923,11 +12923,11 @@ Context and exceptions: [standard_manifest.json:888–901](#requirement-context-
 
 Owner: `das.governance.documentation`; parent: `cl-2.5`; strength: **MUST**; criterion: `normative-addendum-requires-subordinate-role`.
 
-Applicability: [standard_manifest.json:931–944](#requirement-context-257)
+Applicability: [standard_manifest.json:932–945](#requirement-context-257)
 
 Activation: `{"key":"document.kind_normative_addendum","op":"fact"}`.
 
-Context and exceptions: [standard_manifest.json:931–944](#requirement-context-258)
+Context and exceptions: [standard_manifest.json:932–945](#requirement-context-258)
 
 "requires" {
         "metadataValues": {
@@ -12944,11 +12944,11 @@ Context and exceptions: [standard_manifest.json:931–944](#requirement-context-
 
 Owner: `das.governance.documentation`; parent: `cl-2.5`; strength: **MUST**; criterion: `worker-service-module-docs-require-interaction-profile`.
 
-Applicability: [standard_manifest.json:858–873](#requirement-context-259)
+Applicability: [standard_manifest.json:859–874](#requirement-context-259)
 
 Activation: `{"args":[{"key":"document.kind_module_doc","op":"fact"},{"args":[{"key":"document.module_worker","op":"fact"},{"key":"document.module_service","op":"fact"}],"op":"any"}],"op":"all"}`.
 
-Context and exceptions: [standard_manifest.json:858–873](#requirement-context-260)
+Context and exceptions: [standard_manifest.json:859–874](#requirement-context-260)
 
 "requires" {
         "metadataFields": [
@@ -20817,11 +20817,11 @@ MUST validated against `suite_version_closure.schema.json`
 
 Owner: `das.interaction.headless`; parent: `cl-2.5`; strength: **MUST**; criterion: `headless-master-doc-requires-headless-surface-note`.
 
-Applicability: [standard_manifest.json:812–826](#requirement-context-401)
+Applicability: [standard_manifest.json:813–827](#requirement-context-401)
 
 Activation: `{"args":[{"key":"document.kind_master_doc","op":"fact"},{"key":"document.interaction_headless","op":"fact"}],"op":"all"}`.
 
-Context and exceptions: [standard_manifest.json:812–826](#requirement-context-402)
+Context and exceptions: [standard_manifest.json:813–827](#requirement-context-402)
 
 "requires" {
         "linkedDocTypes": [
@@ -20836,11 +20836,11 @@ Context and exceptions: [standard_manifest.json:812–826](#requirement-context-
 
 Owner: `das.interaction.headless`; parent: `cl-2.5`; strength: **MUST**; criterion: `headless-surface-note-requires-headless-interaction-profile`.
 
-Applicability: [standard_manifest.json:917–930](#requirement-context-403)
+Applicability: [standard_manifest.json:918–931](#requirement-context-403)
 
 Activation: `{"key":"document.kind_headless_surface_note","op":"fact"}`.
 
-Context and exceptions: [standard_manifest.json:917–930](#requirement-context-404)
+Context and exceptions: [standard_manifest.json:918–931](#requirement-context-404)
 
 "requires" {
         "metadataValues": {
@@ -20857,11 +20857,11 @@ Context and exceptions: [standard_manifest.json:917–930](#requirement-context-
 
 Owner: `das.interaction.headless`; parent: `cl-2.5`; strength: **MUST**; criterion: `ui-spec-requires-non-headless-interaction-profile`.
 
-Applicability: [standard_manifest.json:902–916](#requirement-context-405)
+Applicability: [standard_manifest.json:903–917](#requirement-context-405)
 
 Activation: `{"key":"document.kind_ui_spec","op":"fact"}`.
 
-Context and exceptions: [standard_manifest.json:902–916](#requirement-context-406)
+Context and exceptions: [standard_manifest.json:903–917](#requirement-context-406)
 
 "requires" {
         "metadataValues": {
@@ -21719,11 +21719,11 @@ MUST visual verification gate
 
 Owner: `das.interaction.hfvi`; parent: `cl-2.5`; strength: **MUST**; criterion: `hfvi-projects-require-vis-appendix`.
 
-Applicability: [standard_manifest.json:843–857](#requirement-context-422)
+Applicability: [standard_manifest.json:844–858](#requirement-context-422)
 
 Activation: `{"args":[{"key":"document.kind_master_doc","op":"fact"},{"key":"document.interaction_hfvi","op":"fact"}],"op":"all"}`.
 
-Context and exceptions: [standard_manifest.json:843–857](#requirement-context-423)
+Context and exceptions: [standard_manifest.json:844–858](#requirement-context-423)
 
 "requires" {
         "artifactRefs": [
@@ -21738,11 +21738,11 @@ Context and exceptions: [standard_manifest.json:843–857](#requirement-context-
 
 Owner: `das.interaction.standard-ui`; parent: `cl-2.5`; strength: **MUST**; criterion: `ui-projects-require-ui-spec`.
 
-Applicability: [standard_manifest.json:827–842](#requirement-context-424)
+Applicability: [standard_manifest.json:828–843](#requirement-context-424)
 
 Activation: `{"args":[{"key":"document.kind_master_doc","op":"fact"},{"args":[{"key":"document.interaction_standard_ui","op":"fact"},{"key":"document.interaction_hfvi","op":"fact"}],"op":"any"}],"op":"all"}`.
 
-Context and exceptions: [standard_manifest.json:827–842](#requirement-context-425)
+Context and exceptions: [standard_manifest.json:828–843](#requirement-context-425)
 
 "requires" {
         "linkedDocTypes": [
@@ -40710,7 +40710,7 @@ Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendi
   - at least one Contract ID (`API-### / JOB-### / EVT-### / ID-###`) if the step crosses a boundary.
 
 <a id="requirement-context-251"></a>
-## standard_manifest.json:797–811
+## standard_manifest.json:798–812
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 80–180.
 
@@ -40722,7 +40722,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-252"></a>
-## standard_manifest.json:797–811
+## standard_manifest.json:798–812
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–376.
 
@@ -40743,7 +40743,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
     }
 
 <a id="requirement-context-253"></a>
-## standard_manifest.json:874–887
+## standard_manifest.json:875–888
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 90–131.
 
@@ -40752,7 +40752,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-254"></a>
-## standard_manifest.json:874–887
+## standard_manifest.json:875–888
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–368.
 
@@ -40772,7 +40772,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
     }
 
 <a id="requirement-context-255"></a>
-## standard_manifest.json:888–901
+## standard_manifest.json:889–902
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 80–121.
 
@@ -40781,7 +40781,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-256"></a>
-## standard_manifest.json:888–901
+## standard_manifest.json:889–902
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–328.
 
@@ -40801,7 +40801,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
     }
 
 <a id="requirement-context-257"></a>
-## standard_manifest.json:931–944
+## standard_manifest.json:932–945
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 89–138.
 
@@ -40810,7 +40810,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-258"></a>
-## standard_manifest.json:931–944
+## standard_manifest.json:932–945
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–384.
 
@@ -40830,7 +40830,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
     }
 
 <a id="requirement-context-259"></a>
-## standard_manifest.json:858–873
+## standard_manifest.json:859–874
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 99–216.
 
@@ -40843,7 +40843,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-260"></a>
-## standard_manifest.json:858–873
+## standard_manifest.json:859–874
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–476.
 
@@ -41525,7 +41525,7 @@ This addendum **does not** replace your organization’s security/compliance pol
 
 ## Relationship to the main standard
 
-This addendum is subordinate to the Docs as Software (DAS) Standard v1.5.0-beta.2. It elaborates the governance guidance in §§9.1–9.2, §9.6, and §9.8 without changing the main standard's conformance, precedence, or verification rules.
+This addendum is subordinate to the Docs as Software (DAS) Standard v1.5.0-beta.3. It elaborates the governance guidance in §§9.1–9.2, §9.6, and §9.8 without changing the main standard's conformance, precedence, or verification rules.
 
 <a id="requirement-context-288"></a>
 ## DAS_GOVERNANCE_COLLABORATION.md:280–289
@@ -41870,7 +41870,7 @@ This is required for most real-world L1/L2 products. Pure libraries or research-
 
 ## Relationship to the main standard
 
-This addendum is subordinate to the Docs as Software (DAS) Standard v1.5.0-beta.2. It extends the standard's deployment and operations guidance without changing the governing conformance, precedence, or verification rules in the main specification.
+This addendum is subordinate to the Docs as Software (DAS) Standard v1.5.0-beta.3. It extends the standard's deployment and operations guidance without changing the governing conformance, precedence, or verification rules in the main specification.
 
 
 <a id="requirement-context-309"></a>
@@ -43155,7 +43155,7 @@ Interface rules:
 - `verify` output MUST print: mode, git SHA/build ID, pinned tool versions, and the `standardManifestVersion` used by the repo.
 
 <a id="requirement-context-401"></a>
-## standard_manifest.json:812–826
+## standard_manifest.json:813–827
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 95–201.
 
@@ -43167,7 +43167,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-402"></a>
-## standard_manifest.json:812–826
+## standard_manifest.json:813–827
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–557.
 
@@ -43188,7 +43188,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
     }
 
 <a id="requirement-context-403"></a>
-## standard_manifest.json:917–930
+## standard_manifest.json:918–931
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 104–156.
 
@@ -43197,7 +43197,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-404"></a>
-## standard_manifest.json:917–930
+## standard_manifest.json:918–931
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–378.
 
@@ -43217,7 +43217,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
     }
 
 <a id="requirement-context-405"></a>
-## standard_manifest.json:902–916
+## standard_manifest.json:903–917
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 94–132.
 
@@ -43226,7 +43226,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-406"></a>
-## standard_manifest.json:902–916
+## standard_manifest.json:903–917
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–395.
 
@@ -43518,7 +43518,7 @@ Normative scope: [appendices/appendix-k-hfvi-vis-template.md](../appendices/appe
 Each composite HFVI entity MUST be modeled as a visual aggregate with explicit invariants. A composite entity is a set of elements that move, participate in hit testing, or transform together in one interaction and therefore have relationships across elements; a single element or a grouping used only for organization is not made composite by this rule. Other visual aggregates follow the recommendation in §6.8.5; debug invariant checks remain SHOULD for all aggregates.
 
 <a id="requirement-context-422"></a>
-## standard_manifest.json:843–857
+## standard_manifest.json:844–858
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 79–199.
 
@@ -43530,7 +43530,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-423"></a>
-## standard_manifest.json:843–857
+## standard_manifest.json:844–858
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–378.
 
@@ -43551,7 +43551,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
     }
 
 <a id="requirement-context-424"></a>
-## standard_manifest.json:827–842
+## standard_manifest.json:828–843
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 72–217.
 
@@ -43564,7 +43564,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
       }
 
 <a id="requirement-context-425"></a>
-## standard_manifest.json:827–842
+## standard_manifest.json:828–843
 
 Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–465.
 
@@ -44700,7 +44700,7 @@ Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode of
 <a id="requirement-context-504"></a>
 ## modules/edition-1.5.md:526–546
 
-Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–1978.
+Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–1992.
 
  标准包包含离线完整正文、模块目录、schema、fixtures、迁移映射、条款/规则/工具覆盖及可重复生成的完整视图。标准仓自身不必为了区分 default/--full 人为制造不同检查；输出必须真实列出执行集合。
 
@@ -44710,7 +44710,7 @@ Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode of
 
 正式采用结论须绑定采用主体、标准/工具精确制品、部署配置、受保护目标、事实/政策、适用范围和证据有效区间。它只证明所记录范围与时点的条件，不能形成永久可信标记。身份、隔离、目标保护、信任根或相关运行材料发生影响控制的漂移时，停止受影响动作；经可信影响分析与必要重验后才恢复。新的受保护动作仍逐次检查当前权威，参考部署通过或一次采用批准不能替代该检查。
 
-**验证器自身的可执行门禁。** 安全与发布判定必须使用在支持运行模式下仍然生效的显式检查和失败传播。`assert`、调试日志或被优化器移除的契约检查不能作为唯一授权/摘要/闭包门禁。固定公开基线的 `scripts/verify` 在版本、路径和摘要检查中使用了 Python `assert`；Python 优化模式可移除断言。[VERIFY](../modules/edition-1.5.md#ref-verify)、[PY-ASSERT](../modules/edition-1.5.md#ref-py-assert)。应改成明确条件与异常/非零退出，限制受治理启动环境，并覆盖优化模式、环境注入及未支持运行参数的反例。测试框架内的开发断言与面向不可信输入的生产拒绝分开管理。
+**验证器自身的可执行门禁。** 安全与发布判定必须使用在支持运行模式下仍然生效的显式检查和失败传播。`assert`、调试日志或被优化器移除的契约检查不能作为唯一授权/摘要/闭包门禁。DAS Standard 1.4.0 的 `scripts/verify` 曾使用 Python `assert` 检查版本、路径和摘要。Python 优化模式可移除这些断言。[VERIFY](../modules/edition-1.5.md#ref-verify)、[PY-ASSERT](../modules/edition-1.5.md#ref-py-assert)。应改成明确条件与异常/非零退出，限制受治理启动环境，并覆盖优化模式、环境注入及未支持运行参数的反例。测试框架内的开发断言与面向不可信输入的生产拒绝分开管理。
 
 整个验证入口只有在全部所需子步骤结束、完整报告和必须工件写入成功后才产生最终成功。阶段日志必须标明阶段，不能提前输出易被消费为全链完成的 PASS；包装器正确传播子进程、管道和报告写入失败。消费端按 S12 核验实际报告与执行链，不能搜索控制台中的 PASS 字样决定发布。
 

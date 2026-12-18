@@ -1451,7 +1451,7 @@ BACKEND_LEAVES = (
     ("versioned-job-hub-artifacts", "0013", 218, "stored and versioned in the contract hub", "SHOULD", ("activity.backend_long_running_job",)),
     ("full-pipeline-result-every-attempt", "0014", 224, "full algorithm **PipelineResult** for **each attempt**", "MUST", ("activity.backend_algorithm_job",)),
     ("no-last-run-only-terminality", "0015", 235, "MUST NOT infer terminality from `runs[-1]`, a cancellation request, or a cancellation acknowledgment alone", "MUST", ("activity.backend_algorithm_job",)),
-    ("retry-cancel-terminal-state", "0015", 235, "consider retry policy", "MUST", ("activity.backend_algorithm_job",)),
+    ("retry-cancel-terminal-state", "0015", 235, "retry policy (`attempt.count` vs `attempt.max`) and confirmed execution state", "MUST", ("activity.backend_algorithm_job",)),
     ("retry-state-when-attempts-remain", "0016", 242, "remain `queued`", "SHOULD", ("activity.backend_algorithm_job", "job.last_run_failed_retries_remain")),
     ("normalized-run-error", "0017", 246, "shared `NormalizedError` shape", "MUST", ("activity.backend_algorithm_job_failure",)),
     ("structured-nonfatal-diagnostics", "0017", 247, "shared `Diagnostics` shape", "SHOULD", ("activity.backend_algorithm_job_diagnostics",)),
@@ -1590,7 +1590,7 @@ BACKEND_FORCE = {
     "job-type-budgets": (266, "MUST"),
     "budget-classified": (267, "MUST"),
     "hard-budget-stop": (268, "MUST"),
-    "hard-budget-no-effects": (268, "MUST"),
+    "hard-budget-no-effects": (268, "MUST block"),
     "hard-budget-terminal": (268, "MUST"),
     "hard-budget-diagnostic": (268, "MUST"),
     "hard-budget-safe-outcome": (268, "MUST"),
@@ -4090,7 +4090,7 @@ EDITION_COMPLETION_GROUPS += (
 # its complete exceptions. The independent 1.4 baseline remains unchanged.
 EDITION_COMPLETION_GROUPS += (
     dict(owner=EDITION_OWNERS[19], section=19, scope=[526, 546],
-         sha256="38badb8570fbb9cbc26379d97e5fb08789f25b650a041e683b45f2a676e34624", rows=(
+         sha256="bcf461649a98909559a9887da2599a7a20c31119e782fa5d450abcdc9e78771b", rows=(
         ["offline-full-body-modules-schemas-fixtures-migration-coverage-view-package", 526, "标准包包含离线完整正文、模块目录、schema、fixtures、迁移映射、条款/规则/工具覆盖及可重复生成的完整视图", 526, "标准包包含离线完整正文、模块目录、schema、fixtures、迁移映射、条款/规则/工具覆盖及可重复生成的完整视图", "MUST", ["activity.standard_release"], [526, 546]],
         ["actual-executed-set-no-artificial-default-full-distinction", 526, "输出必须真实列出执行集合", 526, "必须", "MUST", ["activity.standard_release"], [526, 546]],
         ["formal-companion-standard-tool-full-matrix-reference-applicable-integration", 528, "标准自检、dasops/Cadence 自身完整测试、精确支持矩阵、最小参考部署及 A01–A32 适用联验", 528, "要求", "MUST", ["activity.standard_release", "release.official_companion"], [526, 546]],
@@ -4762,7 +4762,11 @@ def render_views(catalog, baseline, root=ROOT):
             'Applicability: ' + scope_links(leaf['conditionRefs']), ''])
         reading.extend(['Activation: `' + json.dumps(leaf['activation'], sort_keys=True, separators=(',', ':')) + '`.', ''])
         reading.extend(['Context and exceptions: ' + scope_links(leaf['contextRefs']), ''])
-        reading.extend([source_fragment(root, leaf['strengthRef']).strip() + ' ' + ' '.join(source_fragment(root, ref).strip() for ref in leaf['bodyRefs']), '',
+        body = ' '.join(source_fragment(root, ref).strip() for ref in leaf['bodyRefs'])
+        # Both settlement rules quote the complete conditional sentence, including MUST.
+        if leaf['criterion'] not in ('hard-budget-terminal', 'hard-budget-safe-outcome'):
+            body = source_fragment(root, leaf['strengthRef']).strip() + ' ' + body
+        reading.extend([body, '',
                         '[Normative source](../' + units[leaf['legacyUnitId']]['source'] + '); legacy unit: `' + leaf['legacyUnitId'] + '`.', ''])
     reading.extend(['# Edition requirement leaves', '',
         f"The {len(leaves['editionRequirements'])} leaves below map existing Z01–Z12 results and all S01–S21 sections, without adding obligations. Full source contexts preserve scope, enforcement, evidence and exceptions. The original S13 connection constraint proof remains SHOULD; SQLite-specific mandatory behavior retains its actual SQLite condition. Legacy and edition leaf mapping is complete; full product acceptance is not complete. Mapping coverage alone does not establish consumer correctness or qualification.", '',

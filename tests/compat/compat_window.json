@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "task": "STD-001",
-  "currentVersion": "1.5.0-beta.2",
+  "currentVersion": "1.5.0-beta.3",
   "minReadableVersion": "1.1.0",
   "fixtures": [
     {
@@ -19,6 +19,10 @@
     {
       "version": "1.5.0-beta.2",
       "path": "tests/compat/v1.5.0-beta.2/standard_manifest.json"
+    },
+    {
+      "version": "1.5.0-beta.3",
+      "path": "tests/compat/v1.5.0-beta.3/standard_manifest.json"
     }
   ]
 }

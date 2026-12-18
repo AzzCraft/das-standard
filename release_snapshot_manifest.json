@@ -14,7 +14,7 @@
     "floating": false
   },
   "bundleDigestAlgorithm": "sha256",
-  "bundleDigest": "fe7a3d5042528b0b7a3e46e180255ca894c55de8c16b01b4634d28d9201abc22",
+  "bundleDigest": "b41361f32faa50728a12c207fc93050c700b018c1e4fbcd04c12b890badeec08",
   "artifacts": [
     {
       "path": ".github/workflows/release.yml",
@@ -102,7 +102,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "15735be5e5a83209d6d7fe30d60eade0e60ce43809b92e58de3183f642287f45",
+      "sha256": "e3ec1892e68d66ca54d3c28a0aff84711569b1edc5a2db4703ba826649b1dbf2",
       "artifactClass": "normative",
       "required": true
     },
@@ -480,7 +480,7 @@
     },
     {
       "path": "guides/domain-behavior-and-reuse.md",
-      "sha256": "9f9d7f751a9f103bfc691cb1342d5d90e3478658e6622a7d39617f9385578cd5",
+      "sha256": "5808834526cc3dc1514f79690006d9dd63da8d39513a49005263ffec85ce4ac1",
       "artifactClass": "supporting",
       "required": true
     },

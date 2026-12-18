@@ -1467,9 +1467,9 @@ BACKEND_LEAVES = (
     ("budget-classified", "0020", 267, "classified as **hard** or **soft**", "MUST", ("activity.backend_long_running_job",)),
     ("hard-budget-stop", "0020", 268, "block new work", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
     ("hard-budget-no-effects", "0020", 268, "new business side effects under that budget", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
-    ("hard-budget-terminal", "0020", 268, "be supported by confirmed execution state", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
+    ("hard-budget-terminal", "0020", 268, "A terminal job outcome MUST be supported by confirmed execution state", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
     ("hard-budget-diagnostic", "0020", 268, "emit a stable diagnostic code", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
-    ("hard-budget-safe-outcome", "0020", 268, "be `degraded`; otherwise a confirmed failure MUST be `failed`.", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
+    ("hard-budget-safe-outcome", "0020", 268, "Where confirmed terminal execution and the declared result contract support a settled result, a safely returnable partial/best-effort result MUST be `degraded`; otherwise a confirmed failure MUST be `failed`.", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
     ("soft-budget-diagnostic", "0020", 269, "emit a stable diagnostic code or metric", "MUST", ("activity.backend_long_running_job", "job.soft_budget_exceeded")),
     ("soft-budget-documented-lifecycle", "0020", 269, "explicitly documented per job type/stage/profile", "MUST", ("activity.backend_long_running_job", "job.soft_budget_used")),
     ("soft-budget-justification", "0020", 269, "SHOULD be used only when a hard cutoff would cause worse outcomes or when spend can only be estimated until completion.", "SHOULD", ("activity.backend_long_running_job", "job.soft_budget_used")),
@@ -1591,9 +1591,9 @@ BACKEND_FORCE = {
     "budget-classified": (267, "MUST"),
     "hard-budget-stop": (268, "MUST"),
     "hard-budget-no-effects": (268, "MUST block"),
-    "hard-budget-terminal": (268, "A terminal job outcome MUST"),
+    "hard-budget-terminal": (268, "MUST"),
     "hard-budget-diagnostic": (268, "MUST"),
-    "hard-budget-safe-outcome": (268, "Where confirmed terminal execution and the declared result contract support a settled result, a safely returnable partial/best-effort result MUST"),
+    "hard-budget-safe-outcome": (268, "MUST"),
     "soft-budget-diagnostic": (269, "MUST"),
     "soft-budget-documented-lifecycle": (269, "MUST"),
     "soft-budget-justification": (269, "SHOULD"),
@@ -4762,7 +4762,11 @@ def render_views(catalog, baseline, root=ROOT):
             'Applicability: ' + scope_links(leaf['conditionRefs']), ''])
         reading.extend(['Activation: `' + json.dumps(leaf['activation'], sort_keys=True, separators=(',', ':')) + '`.', ''])
         reading.extend(['Context and exceptions: ' + scope_links(leaf['contextRefs']), ''])
-        reading.extend([source_fragment(root, leaf['strengthRef']).strip() + ' ' + ' '.join(source_fragment(root, ref).strip() for ref in leaf['bodyRefs']), '',
+        body = ' '.join(source_fragment(root, ref).strip() for ref in leaf['bodyRefs'])
+        # Both settlement rules quote the complete conditional sentence, including MUST.
+        if leaf['criterion'] not in ('hard-budget-terminal', 'hard-budget-safe-outcome'):
+            body = source_fragment(root, leaf['strengthRef']).strip() + ' ' + body
+        reading.extend([body, '',
                         '[Normative source](../' + units[leaf['legacyUnitId']]['source'] + '); legacy unit: `' + leaf['legacyUnitId'] + '`.', ''])
     reading.extend(['# Edition requirement leaves', '',
         f"The {len(leaves['editionRequirements'])} leaves below map existing Z01–Z12 results and all S01–S21 sections, without adding obligations. Full source contexts preserve scope, enforcement, evidence and exceptions. The original S13 connection constraint proof remains SHOULD; SQLite-specific mandatory behavior retains its actual SQLite condition. Legacy and edition leaf mapping is complete; full product acceptance is not complete. Mapping coverage alone does not establish consumer correctness or qualification.", '',

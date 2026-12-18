@@ -14,7 +14,7 @@
     "floating": false
   },
   "bundleDigestAlgorithm": "sha256",
-  "bundleDigest": "6e432654ea6d04335a36afb8b16a320721a4935212255bbade309e008532a40f",
+  "bundleDigest": "c40a367903275145b783136aa4a00b160ffbc9e6210d4bc0222da2ba5ec80574",
   "artifacts": [
     {
       "path": ".github/workflows/release.yml",
@@ -714,7 +714,7 @@
     },
     {
       "path": "standard_requirements.json",
-      "sha256": "273f6d9199caa32311a8f5663e292637681871f4ed3c99b906d7e6842da7abfa",
+      "sha256": "dad04d96afb2080d761324552fa6d74c6e45d14c2de7b596afa4480790fe353e",
       "artifactClass": "supporting",
       "required": true
     },
@@ -870,7 +870,7 @@
     },
     {
       "path": "tools/validate_modules.py",
-      "sha256": "7504bd76cfe076c6b1df050fcda25fa249d7efcb4e38c45645c370850a770dcf",
+      "sha256": "fbdaddab542d28da798321ae8cbf1460e35d9f13dae8a247a3fcd15a9ef490a1",
       "artifactClass": "supporting",
       "required": true
     },

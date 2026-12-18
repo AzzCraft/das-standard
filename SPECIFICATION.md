@@ -2,12 +2,12 @@
 > **The Unified Engineering Methodology for AI-Enabled Products**
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Version: v1.5.0-beta.2](https://img.shields.io/badge/Version-v1.5.0-beta.2-blue.svg)](CHANGELOG.md)
+[![Version: v1.5.0-beta.3](https://img.shields.io/badge/Version-v1.5.0-beta.3-blue.svg)](CHANGELOG.md)
 
 **Name:** Docs as Software (DAS) Standard (中文：**文码合一标准**)
 **Maintained by:** AzzCraft Inc. (重庆艾之舟科技有限公司)
 **Copyright:** © 2026 AzzCraft Inc. (重庆艾之舟科技有限公司)
-**Last updated:** 2026-12-11
+**Last updated:** 2026-12-18
 
 ---
 
@@ -2254,7 +2254,7 @@ Index:
 
 Generated view. Edit modules/edition-1.5.md and modules/acceptance-1.5.md; never edit this tail independently.
 
-Effect: **normative**. Edition: `1.5.0-beta.2`. Lifecycle: **draft / unpublished content candidate**.
+Effect: **normative**. Edition: `1.5.0-beta.3`. Lifecycle: **draft / unpublished content candidate**.
 
 This file is the single author for the new edition's requirements. Chapter 13 of
 [SPECIFICATION.md](SPECIFICATION.md#edition-1-5) is its generated reading view.
@@ -2785,7 +2785,7 @@ DAS 标准目标、dasops/Cadence 软件包版本、交换协议版本、发布�
 
 正式采用结论须绑定采用主体、标准/工具精确制品、部署配置、受保护目标、事实/政策、适用范围和证据有效区间。它只证明所记录范围与时点的条件，不能形成永久可信标记。身份、隔离、目标保护、信任根或相关运行材料发生影响控制的漂移时，停止受影响动作；经可信影响分析与必要重验后才恢复。新的受保护动作仍逐次检查当前权威，参考部署通过或一次采用批准不能替代该检查。
 
-**验证器自身的可执行门禁。** 安全与发布判定必须使用在支持运行模式下仍然生效的显式检查和失败传播。`assert`、调试日志或被优化器移除的契约检查不能作为唯一授权/摘要/闭包门禁。固定公开基线的 `scripts/verify` 在版本、路径和摘要检查中使用了 Python `assert`；Python 优化模式可移除断言。[VERIFY](#ref-verify)、[PY-ASSERT](#ref-py-assert)。应改成明确条件与异常/非零退出，限制受治理启动环境，并覆盖优化模式、环境注入及未支持运行参数的反例。测试框架内的开发断言与面向不可信输入的生产拒绝分开管理。
+**验证器自身的可执行门禁。** 安全与发布判定必须使用在支持运行模式下仍然生效的显式检查和失败传播。`assert`、调试日志或被优化器移除的契约检查不能作为唯一授权/摘要/闭包门禁。DAS Standard 1.4.0 的 `scripts/verify` 曾使用 Python `assert` 检查版本、路径和摘要。Python 优化模式可移除这些断言。[VERIFY](#ref-verify)、[PY-ASSERT](#ref-py-assert)。应改成明确条件与异常/非零退出，限制受治理启动环境，并覆盖优化模式、环境注入及未支持运行参数的反例。测试框架内的开发断言与面向不可信输入的生产拒绝分开管理。
 
 整个验证入口只有在全部所需子步骤结束、完整报告和必须工件写入成功后才产生最终成功。阶段日志必须标明阶段，不能提前输出易被消费为全链完成的 PASS；包装器正确传播子进程、管道和报告写入失败。消费端按 S12 核验实际报告与执行链，不能搜索控制台中的 PASS 字样决定发布。
 
@@ -3003,7 +3003,7 @@ These links identify mechanisms; they are not dynamically loaded normative rules
 <a id="ref-ui-async"></a>
 - **UI-ASYNC**: [React：useEffect 的数据获取示例](https://react.dev/reference/react/useEffect#fetching-data-with-effects); [Synchronizing with Effects](https://react.dev/learn/synchronizing-with-effects)
 <a id="ref-verify"></a>
-- **VERIFY**: [Standard verify entrypoint](scripts/verify)
+- **VERIFY**: [DAS Standard 1.4.0 scripts/verify](https://github.com/AzzCraft/das-standard/blob/v1.4.0/scripts/verify#L154-L234)
 <a id="ref-wcag"></a>
 - **WCAG**: [WCAG 2.2：Conformance](https://www.w3.org/TR/WCAG22/#conformance); [Understanding Conformance](https://www.w3.org/WAI/WCAG22/Understanding/conformance)
 <a id="ref-yaml-profile"></a>

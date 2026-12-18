@@ -14,7 +14,7 @@ text-delta exchanges. Native signed evidence/action-Decision consumption is
 implemented for the explicit all-attempts-pass/no-reuse reference profile.
 The installed current-facts resolver now creates a scope/candidate/policy-bound
 Bundle and a read-only Context Pack with the full requirement trace. The current
-3.0.0 catalog has complete leaf mapping, separately from qualification. Complete
+4.0.0 catalog has complete leaf mapping, separately from qualification. Complete
 determined inputs can prepare adoption and bind the actual Standard snapshot,
 approved facts and Bundle into the existing verification/CAS/Completion chain.
 Finite TEST protected replacement and original-byte collection are implemented;
@@ -133,7 +133,7 @@ original protected resource boundary. Production activation is still disabled.
 Complete mapping uses new closed identities: `das-bundle-preview-input/v3`,
 `das-bundle-preview/v3`, `das-approved-facts-check/v2`,
 `das-bundle-resolution/v2` and `das-context-pack/v2`. The earlier preview/v2
-keeps its partial-mapping contract; it cannot consume the full 3.0.0 catalog.
+keeps its partial-mapping contract; it cannot consume the full 4.0.0 catalog.
 Unsupported catalog/output combinations reject. The new Bundle requires the
 physical StandardRef; resolving every leaf grants neither an action nor a PASS.
 

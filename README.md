@@ -8,14 +8,15 @@ This repository is self-contained: it can be read, adopted, validated, cited, an
 - Machine-readable schemas, the [standard manifest](standard_manifest.json), stable IDs, templates, and governed appendices.
 - Governance, adoption, registry, verification, and reproducible release-snapshot materials.
 
-[DAS Standard 1.5.0-beta.2](https://github.com/AzzCraft/das-standard/releases/tag/v1.5.0-beta.2)
-is available as a public prerelease. Candidate labels in the content snapshot
+[DAS Standard 1.5.0-beta.3](https://github.com/AzzCraft/das-standard/releases/tag/v1.5.0-beta.3)
+is the correction to [Beta2](https://github.com/AzzCraft/das-standard/releases/tag/v1.5.0-beta.2).
+Use the 4.0.0 requirement schema from this edition. Keep earlier catalogs with their original validators and pinned digests. Candidate labels in the content snapshot
 describe the source at the time it was frozen.
 The [normative additions](modules/edition-1.5.md) author the new semantics;
 Chapter 13 of the specification is their generated view. The
 [acceptance obligations](modules/acceptance-1.5.md) preserve all 136 product cases.
 Content checks do not qualify beta, activate protected actions or prove that
-these cases ran. The complete 3.0.0 leaf catalog maps 1,745 legacy and 978 edition
+these cases ran. The complete 4.0.0 leaf catalog maps 1,745 legacy and 978 edition
 obligations; mapping completion does not certify tool implementation or deployment.
 Versioned reference contracts and consumers are available. Complete tool scenarios,
 installed reference deployment and final compatibility approval

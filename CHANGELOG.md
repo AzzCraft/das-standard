@@ -91,6 +91,12 @@ Notes:
 
 <!-- DAS-EDITION-1.5-CHANGELOG -->
 
+## 1.5.0-beta.3 — 2026-12-18
+
+- Restore the blocking verb and remove repeated words from the budget and retry summaries.
+- Give the revised requirements schema its own 4.0.0 identity. Preserve all Beta2 requirement IDs, strengths and activation conditions.
+- Point the verification example at the 1.4.0 script that used assertions.
+
 ## 1.5.0-beta.2 — 2026-12-14 review update (unpublished content candidate)
 
 - Correct existing replay, full-verification, VIS header and report-field conflicts; retain proportionate small-repository verification.

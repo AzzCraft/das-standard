@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://das-standard.dev/schemas/standard-requirements/3.0.0",
+  "$id": "https://das-standard.dev/schemas/standard-requirements/4.0.0",
   "title": "DAS complete legacy and edition requirement leaf mapping (unqualified)",
   "type": "object",
   "additionalProperties": false,
@@ -21,7 +21,7 @@
       "const": "./standard_requirements.schema.json"
     },
     "schemaVersion": {
-      "const": "3.0.0"
+      "const": "4.0.0"
     },
     "kind": {
       "const": "das-standard-requirement-catalog"

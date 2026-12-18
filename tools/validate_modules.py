@@ -1451,7 +1451,7 @@ BACKEND_LEAVES = (
     ("versioned-job-hub-artifacts", "0013", 218, "stored and versioned in the contract hub", "SHOULD", ("activity.backend_long_running_job",)),
     ("full-pipeline-result-every-attempt", "0014", 224, "full algorithm **PipelineResult** for **each attempt**", "MUST", ("activity.backend_algorithm_job",)),
     ("no-last-run-only-terminality", "0015", 235, "MUST NOT infer terminality from `runs[-1]`, a cancellation request, or a cancellation acknowledgment alone", "MUST", ("activity.backend_algorithm_job",)),
-    ("retry-cancel-terminal-state", "0015", 235, "consider retry policy", "MUST", ("activity.backend_algorithm_job",)),
+    ("retry-cancel-terminal-state", "0015", 235, "retry policy (`attempt.count` vs `attempt.max`) and confirmed execution state", "MUST", ("activity.backend_algorithm_job",)),
     ("retry-state-when-attempts-remain", "0016", 242, "remain `queued`", "SHOULD", ("activity.backend_algorithm_job", "job.last_run_failed_retries_remain")),
     ("normalized-run-error", "0017", 246, "shared `NormalizedError` shape", "MUST", ("activity.backend_algorithm_job_failure",)),
     ("structured-nonfatal-diagnostics", "0017", 247, "shared `Diagnostics` shape", "SHOULD", ("activity.backend_algorithm_job_diagnostics",)),
@@ -1467,9 +1467,9 @@ BACKEND_LEAVES = (
     ("budget-classified", "0020", 267, "classified as **hard** or **soft**", "MUST", ("activity.backend_long_running_job",)),
     ("hard-budget-stop", "0020", 268, "block new work", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
     ("hard-budget-no-effects", "0020", 268, "new business side effects under that budget", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
-    ("hard-budget-terminal", "0020", 268, "A terminal job outcome MUST be supported by confirmed execution state", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
+    ("hard-budget-terminal", "0020", 268, "be supported by confirmed execution state", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
     ("hard-budget-diagnostic", "0020", 268, "emit a stable diagnostic code", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
-    ("hard-budget-safe-outcome", "0020", 268, "Where confirmed terminal execution and the declared result contract support a settled result, a safely returnable partial/best-effort result MUST be `degraded`; otherwise a confirmed failure MUST be `failed`.", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
+    ("hard-budget-safe-outcome", "0020", 268, "be `degraded`; otherwise a confirmed failure MUST be `failed`.", "MUST", ("activity.backend_long_running_job", "job.hard_budget_exhausted")),
     ("soft-budget-diagnostic", "0020", 269, "emit a stable diagnostic code or metric", "MUST", ("activity.backend_long_running_job", "job.soft_budget_exceeded")),
     ("soft-budget-documented-lifecycle", "0020", 269, "explicitly documented per job type/stage/profile", "MUST", ("activity.backend_long_running_job", "job.soft_budget_used")),
     ("soft-budget-justification", "0020", 269, "SHOULD be used only when a hard cutoff would cause worse outcomes or when spend can only be estimated until completion.", "SHOULD", ("activity.backend_long_running_job", "job.soft_budget_used")),
@@ -1590,10 +1590,10 @@ BACKEND_FORCE = {
     "job-type-budgets": (266, "MUST"),
     "budget-classified": (267, "MUST"),
     "hard-budget-stop": (268, "MUST"),
-    "hard-budget-no-effects": (268, "MUST"),
-    "hard-budget-terminal": (268, "MUST"),
+    "hard-budget-no-effects": (268, "MUST block"),
+    "hard-budget-terminal": (268, "A terminal job outcome MUST"),
     "hard-budget-diagnostic": (268, "MUST"),
-    "hard-budget-safe-outcome": (268, "MUST"),
+    "hard-budget-safe-outcome": (268, "Where confirmed terminal execution and the declared result contract support a settled result, a safely returnable partial/best-effort result MUST"),
     "soft-budget-diagnostic": (269, "MUST"),
     "soft-budget-documented-lifecycle": (269, "MUST"),
     "soft-budget-justification": (269, "SHOULD"),
@@ -4090,7 +4090,7 @@ EDITION_COMPLETION_GROUPS += (
 # its complete exceptions. The independent 1.4 baseline remains unchanged.
 EDITION_COMPLETION_GROUPS += (
     dict(owner=EDITION_OWNERS[19], section=19, scope=[526, 546],
-         sha256="38badb8570fbb9cbc26379d97e5fb08789f25b650a041e683b45f2a676e34624", rows=(
+         sha256="bcf461649a98909559a9887da2599a7a20c31119e782fa5d450abcdc9e78771b", rows=(
         ["offline-full-body-modules-schemas-fixtures-migration-coverage-view-package", 526, "标准包包含离线完整正文、模块目录、schema、fixtures、迁移映射、条款/规则/工具覆盖及可重复生成的完整视图", 526, "标准包包含离线完整正文、模块目录、schema、fixtures、迁移映射、条款/规则/工具覆盖及可重复生成的完整视图", "MUST", ["activity.standard_release"], [526, 546]],
         ["actual-executed-set-no-artificial-default-full-distinction", 526, "输出必须真实列出执行集合", 526, "必须", "MUST", ["activity.standard_release"], [526, 546]],
         ["formal-companion-standard-tool-full-matrix-reference-applicable-integration", 528, "标准自检、dasops/Cadence 自身完整测试、精确支持矩阵、最小参考部署及 A01–A32 适用联验", 528, "要求", "MUST", ["activity.standard_release", "release.official_companion"], [526, 546]],

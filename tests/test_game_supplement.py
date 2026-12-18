@@ -36,7 +36,7 @@ def test_real_content_archive_contains_bound_game_bytes(tmp_path):
     generator.archive(destination, rendered)
     artifacts = {row['path']: row for row in snapshot['artifacts']}
     with zipfile.ZipFile(destination) as archive:
-        assert archive.read('VERSION') == b'1.5.0-beta.2\n'
+        assert archive.read('VERSION') == b'1.5.0-beta.3\n'
         for name in FILES:
             path = 'supplements/game/' + name
             assert artifacts[path]['artifactClass'] == 'normative'

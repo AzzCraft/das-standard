@@ -14,7 +14,7 @@
     "floating": false
   },
   "bundleDigestAlgorithm": "sha256",
-  "bundleDigest": "6885c336ae93a76da8ed8b0252cfb93fde12eef7272a3f8c5150b0309b9132e7",
+  "bundleDigest": "72fb92a4f81bd20ce48836d9044ac65ce5196dd0b92d7dd13dbef6062d0c68ad",
   "artifacts": [
     {
       "path": ".github/workflows/release.yml",
@@ -102,7 +102,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "e692485dd4c8cbd9c37eff161bcc818849d1e8874930f2332e9e6faaa91fcab4",
+      "sha256": "27635102e1feba4ce474a648e2244b0bad890413a8d97f180a5880b272b4767d",
       "artifactClass": "normative",
       "required": true
     },

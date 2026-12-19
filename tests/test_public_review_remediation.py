@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError
 from tests._root_contract import repository_root_for_test_file
 
@@ -456,9 +457,44 @@ def test_historical_full_manifest_uses_formal_schema(monkeypatch):
             validator.check_compat(current)
 
 
+@pytest.mark.parametrize("outcome", ["skipped", "not_run"])
+def test_report_pass_needs_a_real_expected_result(outcome):
+    report = validator.load("verify_report.example.json")
+    check = Draft202012Validator(validator.load("verify_report.schema.json")).validate
+    gate = report["gates"][0]
+    observation = dict(gate, gateId="observe", enforcementClass="report_only", outcome=outcome)
+    report.update(overallOutcome="pass", gates=[observation])
+    with pytest.raises(ValidationError):
+        check(report)
+    report["gates"].append(dict(gate, expected=False))
+    with pytest.raises(ValidationError):
+        check(report)
+    report["gates"][1] = gate
+    check(report)
+
+
+@pytest.mark.parametrize("enforcement", ["blocking", "source_of_truth"])
+def test_report_missing_required_artifacts_needs_explicit_failure(enforcement):
+    report = validator.load("verify_report.example.json")
+    check = Draft202012Validator(validator.load("verify_report.schema.json")).validate
+    gate = report["gates"][0]
+    report.update(overallOutcome="fail", gates=[gate])
+    gate.update(enforcementClass=enforcement, failureOnNoResults=True, artifactCount=0)
+    for outcome in ("pass", "skipped", "not_run"):
+        gate["outcome"] = outcome
+        with pytest.raises(ValidationError):
+            check(report)
+    for outcome in ("fail", "error"):
+        gate["outcome"] = outcome
+        check(report)
+    gate.update(executed=False, outcome="not_run")
+    check(report)
+    gate.update(executed=True, outcome="pass", artifactCount=1)
+    check(report)
+
+
 def test_four_repo_contract_boundaries():
     from copy import deepcopy
-    from jsonschema import Draft202012Validator
     report=validator.load('verify_report.example.json')
     check=Draft202012Validator(validator.load('verify_report.schema.json')).validate
     check(report)

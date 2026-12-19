@@ -228,7 +228,7 @@ Canonical structure (matches §4.4.6):
 - `status` (job lifecycle): `queued → running → {succeeded | degraded | failed | cancelled}`
 - `runs[]` (attempts): each run includes:
   - `manifestRef` (pointer to RunManifest)
-  - `result` (algorithm outcome): `PipelineResult<T>` with `status ∈ {ok | degraded | error}`
+  - `result` (algorithm outcome): `PipelineResult<T>` with `status ∈ {ok | degraded | error | cancelled}`. Preserve `error` for `error` or `cancelled` (§4.4.5). A cancellation request alone does not confirm cancellation.
 
 **Terminal status mapping (recommended)**
 

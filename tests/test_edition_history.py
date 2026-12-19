@@ -185,7 +185,53 @@ VALIDATE_OUTPUT = '**MUST:** Model outputs are validated against schemas before:
 ])
 def test_excerpt_preserves_instruction_once(requirement_excerpts, identity, expected):
     section = requirement_excerpts.split(f'## {identity}\n', 1)[1].split('\n## ', 1)[0]
-    assert expected in section.splitlines()
+    assert section.count(expected) == 1
+
+
+@pytest.mark.parametrize('identity, expected', [
+    ('das.architecture-modularity.ddd.event-fixture-time',
+     ('Domain event emission SHOULD be tested with fixtures (what event, when, with which payload).',)),
+    ('das.governance.verification-release.verify.no-collection-as-enforcement',
+     ('unless it is explicitly classified as `blocking` or `source_of_truth`',)),
+    ('das.governance.verification-release.verify.no-seeded-copy-canonical-claim',
+     ('unless they are explicitly governed mirrors with snapshot provenance',)),
+    ('das.interaction.standard-ui.ui.feature-no-deep-imports',
+     ('`features/*` MUST NOT deep-import from other `features/*`.',)),
+    ('das.architecture-modularity.domain.unjustified-boundary-merge-or-formalize',
+     ('merged into an appropriate existing boundary', 'justified by its actual responsibility')),
+    ('das.architecture-modularity.repo.user-model-quality-at-least-one-lawful-gate',
+     ('schema compliance rate checks', 'offline eval set', 'latency budget checks', 'regression detection')),
+    ('das.governance.documentation.doc.drift-one-outcome',
+     ('Doc is wrong / outdated', 'Code is wrong', 'Intent changed')),
+    ('das.governance.verification-release.platform.safe-rollout-strategy',
+     ('rolling deploys', 'blue/green or canary')),
+    ('das.governance.verification-release.verify.two-standard-modes',
+     ('Fast mode (review-loop gate)', 'Full mode (coverage gate)')),
+    ('das.governance.verification-release.integration.slow-check-small-pr-larger-merge',
+     ('while keeping at least one deterministic gate on merges.',)),
+    ('das.governance.documentation.template.boundary-contract-schema',
+     ('1) schema, 2) semantics, 3) fixtures, 4) executable checks.',)),
+    ('das.architecture-modularity.domain.proportional-ddd',
+     ('Ubiquitous language glossary', 'Context mapping for integrations')),
+    ('das.architecture-modularity.repo.undeployed-producer-merge-tolerant-disabled-consumer',
+     ('default‑off), and there is a defined rollout plan.',)),
+    ('das.architecture-modularity.repo.undeployed-producer-merge-defined-rollout-plan',
+     ('default‑off), and there is a defined rollout plan.',)),
+    ('das.governance.documentation.s14.state-current-action-boundary',
+     ('父 Change 状态', '必须拒绝或另行处理')),
+    ('das.security-agent.s20.completion-ordered-current-control-to-projection',
+     ('当前控制面 → 批准 Task', '记录实际 Integration Receipt', '→ 生成非权威状态投影')),
+    ('das.security-agent.s13.control.no-automatic-replay', ('不得倒填成功、自动重放或假定',)),
+    ('das.security-agent.s13.control.capability-no-log-artifact', ('不得当作普通 artifactRef 公开、转交或写入日志',)),
+    ('das.security-agent.s13.storage.recovery-no-erase-failure', ('不得通过重建不同字节、删除失败或清空动作',)),
+    ('das.core.s2.successful-false-no-other-rule-inference',
+     ('成功求值得到 `false`', '禁止的折叠', '自动推断其他规则也不适用')),
+    ('das.security-agent.z01.expired-denial', ('强制结果', '授权过期的主体没有受保护操作权限')),
+])
+def test_excerpt_preserves_source_conditions_and_choices(requirement_excerpts, identity, expected):
+    section = requirement_excerpts.split(f'## {identity}\n', 1)[1].split('\n## ', 1)[0]
+    for phrase in expected:
+        assert section.count(phrase) == 1
 
 
 @pytest.mark.parametrize('criterion, force', [
@@ -197,6 +243,21 @@ def test_excerpt_force_belongs_to_the_referenced_clause(criterion, force):
     leaves = validator.load(ROOT / 'standard_requirements.json')['requirements']
     leaf, = [row for row in leaves if row['criterion'] == criterion]
     assert validator.source_fragment(ROOT, leaf['strengthRef']) == force
+
+
+def test_excerpts_retain_every_referenced_body(requirement_excerpts):
+    catalog = validator.load(ROOT / 'standard_requirements.json')
+    sections = dict(part.split('\n', 1) for part in requirement_excerpts.split('\n## ')[1:])
+    for leaf in catalog['requirements'] + catalog['editionRequirements']:
+        section = sections[leaf['id']]
+        if 'controlId' in leaf:
+            excerpt = section.split('Criterion: ', 1)[1].split('\n\n', 1)[0]
+        else:
+            excerpt = section.split('Context and exceptions: ', 1)[1].split('\n\n', 1)[1].split('\n\n[Normative source]', 1)[0]
+        for ref in leaf['bodyRefs']:
+            body = validator.source_fragment(ROOT, ref).strip().removeprefix('- ')
+            assert body in excerpt, leaf['id']
+        assert not excerpt.endswith((' unless', ' other', ' when', ' from', ' and', ' or')), leaf['id']
 
 
 def test_excerpts_have_no_repeated_modal(requirement_excerpts):
@@ -219,14 +280,14 @@ def test_current_clarification_and_historical_candidate_keep_distinct_meanings()
     assert schema['$id'] == 'https://das-standard.dev/schemas/standard-requirements/4.0.0'
     assert schema['properties']['schemaVersion']['const'] == '4.0.0'
     for criterion, expected in (
-        ('hard-budget-no-effects', 'MUST block new business side effects under that budget'),
+        ('hard-budget-no-effects', 'MUST block new work and new business side effects under that budget'),
         ('hard-budget-terminal', 'A terminal job outcome MUST be supported by confirmed execution state'),
         ('hard-budget-safe-outcome', 'Where confirmed terminal execution'),
         ('retry-cancel-terminal-state', 'MUST consider retry policy'),
     ):
         heading = f'## das.architecture-modularity.backend.{criterion}\n'
         section = rendered['modules/requirements.md'].split(heading, 1)[1].split('\n## ', 1)[0]
-        assert '\n' + expected in section
+        assert section.count(expected) == 1
     assert 'DAS Standard 1.4.0 的 `scripts/verify`' in rendered['SPECIFICATION.md']
     assert 'github.com/AzzCraft/das-standard/blob/v1.4.0/scripts/verify' in rendered['SPECIFICATION.md']
     for source in baseline['sources']:

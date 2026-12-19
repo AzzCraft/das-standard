@@ -4376,6 +4376,10 @@ def requirement_structure_check(schema_bytes):
 
 def source_fragment(root, reference):
     lines = local_file(root, reference['path']).read_text(encoding='utf-8').splitlines()
+    return checked_fragment(lines, reference)
+
+
+def checked_fragment(lines, reference):
     first, last, start, end = (reference[name] for name in ('startLine', 'endLine', 'startColumn', 'endColumn'))
     if any(type(value) is not int for value in (first, last, start, end)) or not 1 <= first <= last <= len(lines):
         raise ValueError('invalid requirement source line range')
@@ -4734,24 +4738,102 @@ def validate(catalog, baseline, root=ROOT):
         raise ValueError('unfinished content migration cannot confer beta qualification')
 
 
-def legacy_excerpt(root, leaf):
+def table_excerpt(lines, leaf, ref, body):
+    index = ref['startLine'] - 1
+    header = index
+    while header and lines[header - 1].startswith('|'):
+        header -= 1
+    if header == index:
+        return lines[index].strip('| ') if 'controlId' in leaf else body
+    line = lines[index]
+    column = line[:ref['startColumn']].count('|')
+    cells = line.split('|')
+    label = lines[header].split('|')[column].strip()
+    return f'{cells[1].strip()} · {label} — {cells[column].strip()}'
+
+
+def following_list(lines, index):
+    """Read a list after a lead-in, including nested items and wrapped explanations."""
+    result = []
+    indent = None
+    for line in lines[index + 1:]:
+        if not line.strip():
+            if result:
+                result.append('')
+            continue
+        depth = len(line) - len(line.lstrip())
+        item = re.match(r'(?:[-*+]|\d+[.)])\s+', line.lstrip())
+        if indent is None:
+            if not item:
+                break
+            indent = depth
+        if depth < indent or (depth == indent and not item and (not indent or not result[-1])):
+            break
+        result.append(line[indent:].rstrip())
+    return '\n'.join(result).rstrip()
+
+
+def list_excerpt(lines, index, first, text):
+    # Include enclosing instructions, skipping siblings of a nested item.
+    parts = []
+    indent = len(lines[index]) - len(lines[index].lstrip())
+    for parent in range(index - 1, first, -1):
+        if not indent:
+            break
+        line = lines[parent]
+        depth = len(line) - len(line.lstrip())
+        if line.strip() and depth < indent:
+            parts.append(line)
+            indent = depth
+    if first < index:
+        parts.append(lines[first])
+    parts.reverse()
+    # Two neighboring conditions may be joined across list markers.
+    if text.endswith((', and', ', or')) and index + 1 < len(lines):
+        text += ' ' + lines[index + 1].strip().removeprefix('- ')
+    elif index and lines[index - 1].endswith((', and', ', or')):
+        text = lines[index - 1].strip() + ' ' + text.removeprefix('- ')
+    parts.append(text.removeprefix('- and '))
+    excerpt = ' '.join(re.sub(r'^(?:[>+*-]|\d+[.)]|#{1,6})\s+', '', part.strip()) for part in parts)
+    if text.endswith(':'):
+        choices = following_list(lines, index)
+        if choices:
+            excerpt += '\n\n' + choices
+    return excerpt.removesuffix(',')
+
+
+def requirement_excerpt(root, leaf):
+    """Quote the surrounding text. A catalog span can be just one word in a clause."""
     force = leaf['strengthRef']
-    ref, = leaf['bodyRefs']
-    strength = source_fragment(root, force).strip()
-    body = source_fragment(root, ref).strip()
-    # The three nested checklist items also depend on the §11 parent bullet.
-    if strength == DOC_READINESS[1] and ref['startLine'] > 116:
-        scope = leaf['contextRefs'][0]
-        parent = source_fragment(root, scope).splitlines()[116 - scope['startLine']]
-        body = parent.removeprefix('- ') + ' ' + body
-    # A complete quotation can already contain its modal, even after a condition.
-    if re.search(r'(?<!\w)' + re.escape(strength) + r'(?!\w)', body):
-        return body
-    # Adjacent references can share the same verb in the original sentence.
-    if (force['path'] == ref['path'] and force['startLine'] == ref['startLine']
-            and force['startColumn'] < ref['startColumn'] < force['endColumn'] < ref['endColumn']):
-        return strength + body[force['endColumn'] - ref['startColumn']:]
-    return strength + ' ' + body
+    refs = leaf['bodyRefs']
+    ref = refs[0]
+    path = ref['path']
+    lines = local_file(root, path).read_text(encoding='utf-8').splitlines()
+    fragments = [force, *refs]
+    if any(item['path'] != path for item in fragments):
+        raise ValueError('requirement excerpt spans multiple sources')
+    strength, *bodies = [checked_fragment(lines, item) for item in fragments]
+    if path.endswith('.json'):
+        return strength.strip() + ' ' + bodies[0].strip()
+    index = ref['startLine'] - 1
+    line = lines[index]
+    text = line.strip()
+    if line.startswith('|'):
+        text = table_excerpt(lines, leaf, ref, bodies[0])
+    elif 'controlId' in leaf:
+        # Keep coordinated prohibitions and their conditions in the same sentence.
+        start = line.rfind('。', 0, ref['startColumn']) + 1
+        end = line.find('。', refs[-1]['endColumn'] - 1)
+        text = line[start:end + 1 if end >= 0 else None].strip()
+        if start and line.startswith('**', start):
+            text = text[2:].lstrip()
+        for continuation in lines[index + 1:]:
+            if not continuation.lstrip().startswith('→'):
+                break
+            text += ' ' + continuation.strip()
+    if 'controlId' not in leaf:
+        text = list_excerpt(lines, index, force['startLine'] - 1, text)
+    return text.replace('](#', '](../' + path + '#')
 
 
 def render_views(catalog, baseline, root=ROOT):
@@ -4769,6 +4851,7 @@ def render_views(catalog, baseline, root=ROOT):
     reading = ['# Legacy requirement leaf migration', '',
                'Generated by tools/validate_modules.py from standard_requirements.json and its original normative source fragments.', '',
                f"This is a complete mapping of {len(leaves['mappedLegacyUnitIds'])} legacy carriers into {len(leaves['requirements'])} separately scoped requirements. Generation does not alter its checked current author. Explicit Beta2 corrections are recorded in migration/author-history.md; this mapping does not certify a runtime implementation or confer qualification.", '',
+               'Excerpts include the surrounding sentence, list or table labels where needed. A passage can cover several requirements. Use each entry’s criterion and linked context to identify its scope.', '',
                'Fragment columns are zero-based Unicode scalar offsets in the joined source lines; end offsets are exclusive. Source remains the single normative body author.', '']
     contexts = {}
 
@@ -4788,7 +4871,7 @@ def render_views(catalog, baseline, root=ROOT):
             'Applicability: ' + scope_links(leaf['conditionRefs']), ''])
         reading.extend(['Activation: `' + json.dumps(leaf['activation'], sort_keys=True, separators=(',', ':')) + '`.', ''])
         reading.extend(['Context and exceptions: ' + scope_links(leaf['contextRefs']), ''])
-        reading.extend([legacy_excerpt(root, leaf), '',
+        reading.extend([requirement_excerpt(root, leaf), '',
                         '[Normative source](../' + units[leaf['legacyUnitId']]['source'] + '); legacy unit: `' + leaf['legacyUnitId'] + '`.', ''])
     reading.extend(['# Edition requirement leaves', '',
         f"The {len(leaves['editionRequirements'])} leaves below map existing Z01–Z12 results and all S01–S21 sections, without adding obligations. Full source contexts preserve scope, enforcement, evidence and exceptions. The original S13 connection constraint proof remains SHOULD; SQLite-specific mandatory behavior retains its actual SQLite condition. Legacy and edition leaf mapping is complete; full product acceptance is not complete. Mapping coverage alone does not establish consumer correctness or qualification.", '',
@@ -4799,7 +4882,7 @@ def render_views(catalog, baseline, root=ROOT):
         reading.extend([f"## {leaf['id']}", '',
             f"Owner: `{leaf['ownerModule']}`; parent: `{leaf['parentClause']}`; control: `{leaf['controlId']}`; strength: **{leaf['strength']}**.", '',
             'Activation: `' + json.dumps(leaf['activation'], sort_keys=True, separators=(',', ':')) + '`.', '',
-            'Criterion: ' + ' / '.join(source_fragment(root, ref) for ref in leaf['bodyRefs']), '',
+            'Criterion: ' + requirement_excerpt(root, leaf), '',
             'Context and exceptions: ' + scope_links(leaf['contextRefs']), '',
             '[Normative author](edition-1.5.md#' + ({'S20': 'shared-contracts', 'S21': 'release-lifecycle'}.get(leaf['controlId'], 's' + leaf['controlId'][1:].zfill(2)) if leaf['controlId'].startswith('S') else 's13') + ').', ''])
     reading.extend(['# Shared normative source scopes', '',

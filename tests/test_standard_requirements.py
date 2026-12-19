@@ -1299,8 +1299,9 @@ def test_requirement_reading_view_keeps_every_scope_without_repeating_shared_blo
         assert validator.source_fragment(ROOT, ref) in restored
     # The original RunManifest minimum and L0 prototype exception are retained
     # once as exact shared source scopes, rather than pasted into every leaf.
-    assert reading.count('Minimum required fields (normative):') == 2  # the minimum scope and the hash-note scope
-    assert reading.count('**MAY (L0 prototypes):**') == 1
+    scopes = reading.split('# Shared normative source scopes', 1)[1]
+    assert scopes.count('Minimum required fields (normative):') == 2  # the minimum scope and the hash-note scope
+    assert scopes.count('**MAY (L0 prototypes):**') == 1
     assert reading.count('Normative scope:') == len(contexts)
     assert set(re.findall(r'\]\(#([^)]+)\)', reading)) <= set(re.findall(r'<a id="([^"]+)"', reading))
     assert '[SQLITE-DURABILITY](../modules/edition-1.5.md#ref-sqlite-durability)' in reading

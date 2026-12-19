@@ -124,10 +124,10 @@ def test_repeated_requirement_source_cannot_be_removed_from_owner(owner, source)
 
 @pytest.mark.parametrize('prefix,positive,negative,activity,body', [
     ('das.ai-runtime-evaluation.data.', 'manifest-metadata-only',
-     'no-raw-content-in-manifest', 'activity.dataset_manifest', 'metadata only'),
+     'no-raw-content-in-manifest', 'activity.dataset_manifest', 'contain metadata only'),
     ('das.governance.verification-release.platform.', 'generated-handwritten-separated',
      'no-hand-edited-generated-artifact', 'activity.repository_codegen',
-     'clearly separated from hand-written code'),
+     'be clearly separated from hand-written code'),
 ])
 def test_same_line_positive_and_negative_rules_keep_separate_force(prefix, positive, negative, activity, body):
     leaves = validator.load(ROOT / 'standard_requirements.json')
@@ -138,8 +138,8 @@ def test_same_line_positive_and_negative_rules_keep_separate_force(prefix, posit
         assert leaf['activation'] == {'op': 'fact', 'key': activity}
     reading = validator.render_views(*inputs())['modules/requirements.md']
     section = reading.split('## ' + prefix + positive + '\n', 1)[1].split('\n## ', 1)[0]
-    assert '\nMUST ' + body + '\n' in section
-    assert '\nMUST NOT ' + body + '\n' not in section
+    assert section.count('MUST ' + body) == 1
+    assert 'MUST NOT ' + body not in section
 
 
 @pytest.mark.parametrize('prefix,criterion,other', [

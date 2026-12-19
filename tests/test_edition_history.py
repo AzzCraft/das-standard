@@ -351,6 +351,32 @@ def test_snapshot_summary_keeps_publication_and_mirror_scopes_separate():
     assert "Canonical standard releases and governed mirrors SHOULD" not in summary
 
 
+@pytest.mark.parametrize("letter, label", [
+    ("c", "| `Pipeline Result` |"),
+    ("g", "`result` (algorithm outcome)"),
+])
+def test_pipeline_attempt_states_match_the_specification(letter, label):
+    spec = (ROOT / "SPECIFICATION.md").read_text().split("#### 4.4.5 ", 1)[1]
+    states = re.search(r'"status": "([^"]+)"', spec).group(1).split("|")
+    assert states == ["ok", "degraded", "error", "cancelled"]
+    appendix = next((ROOT / "appendices").glob(f"appendix-{letter}-*.md")).read_text()
+    row = next(line for line in appendix.splitlines() if label in line)
+    values = re.search(r"status ∈ \{([^}]+)\}", row).group(1)
+    assert re.split(r"\s*[,|]\s*", values) == states
+
+
+def test_queue_migration_preserves_unknown_field_policy(requirement_excerpts):
+    guide = (ROOT / "DAS_DEPLOYMENT_ADDENDUM.md").read_text()
+    section = guide.split("### 7.3 Queue/event migrations", 1)[1].split("---", 1)[0]
+    identity = "das.governance.verification-release.deployment.message-consumer-unknown-fields"
+    excerpt = requirement_excerpts.split(f"## {identity}\n", 1)[1].split("\n## ", 1)[0]
+    for text in (section, excerpt):
+        assert "legacy contracts" in text and "§4.2.1" in text
+        assert "open events" in text and "unknown non-critical fields" in text
+        assert "reject unknown fields on closed objects" in text and "§13.6" in text
+        assert "validate known fields" in text
+
+
 def test_contract_rollout_preserves_reader_direction_and_field_policy():
     guide = (ROOT / "guides/domain-behavior-and-reuse.md").read_text()
     assert "先部署并验证服务端" in guide and "先让所有相关客户端" in guide

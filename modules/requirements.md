@@ -16876,7 +16876,7 @@ Activation: `{"args":[{"key":"activity.deployment_governance","op":"fact"},{"key
 
 Context and exceptions: [DAS_DEPLOYMENT_ADDENDUM.md:201–219](#requirement-context-314), [DAS_DEPLOYMENT_ADDENDUM.md:23–37](#requirement-context-308)
 
-**MUST:** Consumers MUST tolerate unknown fields.
+**MUST:** Consumers MUST follow the unknown-field policy for each message type (§4.2.1, §13.6). Honor tolerance guarantees in legacy contracts. Consumers MAY ignore unknown non-critical fields on open events. They MUST reject unknown fields on closed objects. Always validate known fields.
 
 [Normative source](../DAS_DEPLOYMENT_ADDENDUM.md); legacy unit: `legacy-text-16280e97-0022`.
 
@@ -37170,7 +37170,7 @@ Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addend
 <a id="requirement-context-038"></a>
 ## appendices/appendix-g-ai-product-engineering-principles-addendum.md:222–255
 
-Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addendum.md](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); Unicode offsets 0–2847.
+Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addendum.md](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); Unicode offsets 0–2974.
 
 **B8.1 — Embed the algorithm Pipeline Result without lossy mapping (required)**
 
@@ -37181,7 +37181,7 @@ Canonical structure (matches §4.4.6):
 - `status` (job lifecycle): `queued → running → {succeeded | degraded | failed | cancelled}`
 - `runs[]` (attempts): each run includes:
   - `manifestRef` (pointer to RunManifest)
-  - `result` (algorithm outcome): `PipelineResult<T>` with `status ∈ {ok | degraded | error}`
+  - `result` (algorithm outcome): `PipelineResult<T>` with `status ∈ {ok | degraded | error | cancelled}`. Preserve `error` for `error` or `cancelled` (§4.4.5). A cancellation request alone does not confirm cancellation.
 
 **Terminal status mapping (recommended)**
 
@@ -39416,7 +39416,7 @@ Rules:
 <a id="requirement-context-159"></a>
 ## appendices/appendix-c-project-master-doc-template.md:228–240
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1496.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1559.
 
 ##### 0.10 Glossary and canonical terminology (required)
 
@@ -39428,7 +39428,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 | `ConfigId` | Immutable identifier for a specific configuration snapshot used by a run/job. | `Config snapshot id` | Required for reproducibility and rollback. Prefer registry/URI or content-addressed id. |
 | `Run Manifest` | Immutable, replayable record of a single pipeline run (inputs, config, budgets, determinism, side-effects mode, artifact refs). | `Run log` | Stored and referenced by `runId`. |
 | `Job Envelope` | Backend wrapper that tracks job orchestration status and contains the algorithm `Pipeline Result`. | `Job record` | Carries `jobId` and (once started) `runId`. |
-| `Pipeline Result` | Algorithm execution envelope (`status`, `output`, stage summaries, errors, diagnostics). | `Run result` | `status ∈ {ok,degraded,error}`. |
+| `Pipeline Result` | Algorithm execution envelope (`status`, `output`, stage summaries, errors, diagnostics). | `Run result` | `status ∈ {ok,degraded,error,cancelled}`. Include `error` for `error` or `cancelled` (§4.4.5). |
 | `NormalizedError` | A normalized error object with stable `code`, `kind`, and `retryable`. | `Error code` | Used across services and persisted in envelopes. |
 | `{{TERM_1}}` | `{{DEFINITION}}` | `[[SYNONYMS]]` | `[[NOTES]]` |
 
@@ -42300,7 +42300,7 @@ Normative scope: [DAS_DEPLOYMENT_ADDENDUM.md](../DAS_DEPLOYMENT_ADDENDUM.md); Un
 <a id="requirement-context-314"></a>
 ## DAS_DEPLOYMENT_ADDENDUM.md:201–219
 
-Normative scope: [DAS_DEPLOYMENT_ADDENDUM.md](../DAS_DEPLOYMENT_ADDENDUM.md); Unicode offsets 0–769.
+Normative scope: [DAS_DEPLOYMENT_ADDENDUM.md](../DAS_DEPLOYMENT_ADDENDUM.md); Unicode offsets 0–1009.
 
 ## 7. Migrations across deploy boundaries
 
@@ -42320,7 +42320,7 @@ This section applies to any persisted/external surface where mixed versions exis
 ### 7.3 Queue/event migrations
 
 - **MUST:** Message schemas are contracts and MUST be fixture-backed.
-- **MUST:** Consumers MUST tolerate unknown fields.
+- **MUST:** Consumers MUST follow the unknown-field policy for each message type (§4.2.1, §13.6). Honor tolerance guarantees in legacy contracts. Consumers MAY ignore unknown non-critical fields on open events. They MUST reject unknown fields on closed objects. Always validate known fields.
 
 <a id="requirement-context-315"></a>
 ## DAS_DEPLOYMENT_ADDENDUM.md:101–107

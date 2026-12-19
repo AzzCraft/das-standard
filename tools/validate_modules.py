@@ -46,18 +46,20 @@ REVIEWED_CURRENT_BODIES = {
     'appendices/appendix-i-ddd-playbook.md':
         '249011de85d41f1d45345dbb77063187132bd976689a4f46ac2c0abacaab546d',
     # Explicit Beta2 revisions reviewed in migration/author-history.md; frozen history is unchanged.
+    'DAS_DEPLOYMENT_ADDENDUM.md':
+        '431d5879d11d5a08d2e4e2ca9a786b3574ef0af8fbb5da763d52df97257a0887',
     'DAS_GOVERNANCE_COLLABORATION.md':
         '2b80175929e71586f3a0c46a139a383e7b3bdb93c1f27f1e3a1f3e977b09431b',
     'SPECIFICATION.md':
         '4a3d96581062cbd5e9f277f932ec31e4e0a6dca260d9d1871441a91391a05ebf',
     'appendices/appendix-c-project-master-doc-template.md':
-        '6c7439eb8ea197d469b71eeb07464b5ddd6528fc15b88bbdd78ea3212a362893',
+        '353cf9b14cc11a38c845a80780d5d47eab0cfbd15a43fb38e560f54f17784368',
     'appendices/appendix-d-ui-spec-appendix-template.md':
         '24d7899dd658b1932f5639a33a2e21ff8b85759a889920f073ab114759e5c56c',
     'appendices/appendix-e-multi-repo-contract-driven-standard.md':
         '569cf301b69273ef75255185e64c97fc28e3d00e3675262b62fea35e72924673',
     'appendices/appendix-g-ai-product-engineering-principles-addendum.md':
-        'a841c08a983ca5b8aaa121a76745306462b7eff9e424c573da6b1a5d6723e64d',
+        '65014d678cd3583a5324add75128440b178cca0ddbacd8e4a57b214931dc09b1',
     'appendices/appendix-h-ui-design-review-checklist.md':
         '6fc10845763fb406bfca2b6496d471febcb8673f673fbd3a43d20b18862544db',
     'appendices/appendix-j-bdd-scenarios-verification-playbook.md':
@@ -2172,7 +2174,7 @@ PLAYBOOKS += (
         ('changed-cache-format-versioned-key', '0021', 213, 'Cache keys MUST be versioned', 'MUST', ('activity.deployment_governance', 'activity.cache_payload_migration'), (201, 219), (213, 'MUST')),
         ('dual-cache-key-window', '0021', 214, 'new keys alongside old keys', 'SHOULD', ('activity.deployment_governance', 'activity.cache_migration_window'), (201, 219), (214, 'SHOULD')),
         ('message-schema-contract-fixtures', '0022', 218, 'fixture-backed', 'MUST', ('activity.deployment_governance', 'activity.message_contract'), (201, 219), (218, 'MUST')),
-        ('message-consumer-unknown-fields', '0022', 219, 'Consumers MUST tolerate unknown fields', 'MUST', ('activity.deployment_governance', 'activity.message_contract_consumer'), (201, 219), (219, 'MUST')),
+        ('message-consumer-unknown-fields', '0022', 219, 'Consumers MUST follow the unknown-field policy for each message type (§4.2.1, §13.6)', 'MUST', ('activity.deployment_governance', 'activity.message_contract_consumer'), (201, 219), (219, 'MUST')),
         ('dependency-registry-dependency', '0023', 229, 'Dependency', 'MUST', {'op': 'all', 'args': [{'op': 'fact', 'key': 'activity.deployment_governance'}, {'op': 'any', 'args': [{'op': 'fact', 'key': 'profile.l1'}, {'op': 'fact', 'key': 'profile.l2'}]}]}, (225, 236), (227, 'MUST')),
         ('dependency-registry-type', '0023', 229, 'Type', 'MUST', {'op': 'all', 'args': [{'op': 'fact', 'key': 'activity.deployment_governance'}, {'op': 'any', 'args': [{'op': 'fact', 'key': 'profile.l1'}, {'op': 'fact', 'key': 'profile.l2'}]}]}, (225, 241), (227, 'MUST')),
         ('dependency-registry-purpose', '0023', 229, 'Purpose', 'MUST', {'op': 'all', 'args': [{'op': 'fact', 'key': 'activity.deployment_governance'}, {'op': 'any', 'args': [{'op': 'fact', 'key': 'profile.l1'}, {'op': 'fact', 'key': 'profile.l2'}]}]}, (225, 241), (227, 'MUST')),

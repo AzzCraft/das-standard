@@ -235,7 +235,7 @@ The keywords **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT**, **MAY** indicat
 | `ConfigId` | Immutable identifier for a specific configuration snapshot used by a run/job. | `Config snapshot id` | Required for reproducibility and rollback. Prefer registry/URI or content-addressed id. |
 | `Run Manifest` | Immutable, replayable record of a single pipeline run (inputs, config, budgets, determinism, side-effects mode, artifact refs). | `Run log` | Stored and referenced by `runId`. |
 | `Job Envelope` | Backend wrapper that tracks job orchestration status and contains the algorithm `Pipeline Result`. | `Job record` | Carries `jobId` and (once started) `runId`. |
-| `Pipeline Result` | Algorithm execution envelope (`status`, `output`, stage summaries, errors, diagnostics). | `Run result` | `status ∈ {ok,degraded,error}`. |
+| `Pipeline Result` | Algorithm execution envelope (`status`, `output`, stage summaries, errors, diagnostics). | `Run result` | `status ∈ {ok,degraded,error,cancelled}`. Include `error` for `error` or `cancelled` (§4.4.5). |
 | `NormalizedError` | A normalized error object with stable `code`, `kind`, and `retryable`. | `Error code` | Used across services and persisted in envelopes. |
 | `{{TERM_1}}` | `{{DEFINITION}}` | `[[SYNONYMS]]` | `[[NOTES]]` |
 

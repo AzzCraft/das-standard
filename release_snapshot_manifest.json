@@ -14,7 +14,7 @@
     "floating": false
   },
   "bundleDigestAlgorithm": "sha256",
-  "bundleDigest": "72fb92a4f81bd20ce48836d9044ac65ce5196dd0b92d7dd13dbef6062d0c68ad",
+  "bundleDigest": "65b20d09f5a6772ff8616364ca804a4adeb0895dba617667d935d358e5028365",
   "artifacts": [
     {
       "path": ".github/workflows/release.yml",
@@ -48,7 +48,7 @@
     },
     {
       "path": "DAS_DEPLOYMENT_ADDENDUM.md",
-      "sha256": "ff5c84743135cf7757b214adfbf39dddf14dbde0f254c92ab4ededdad180bfe3",
+      "sha256": "6842a691dc10b3ac76bfe6b60d85f846016dccea0b2e96f95b69c77103973e81",
       "artifactClass": "normative",
       "required": true
     },
@@ -126,7 +126,7 @@
     },
     {
       "path": "appendices/appendix-c-project-master-doc-template.md",
-      "sha256": "6c7439eb8ea197d469b71eeb07464b5ddd6528fc15b88bbdd78ea3212a362893",
+      "sha256": "353cf9b14cc11a38c845a80780d5d47eab0cfbd15a43fb38e560f54f17784368",
       "artifactClass": "normative",
       "required": true
     },
@@ -150,7 +150,7 @@
     },
     {
       "path": "appendices/appendix-g-ai-product-engineering-principles-addendum.md",
-      "sha256": "a841c08a983ca5b8aaa121a76745306462b7eff9e424c573da6b1a5d6723e64d",
+      "sha256": "65014d678cd3583a5324add75128440b178cca0ddbacd8e4a57b214931dc09b1",
       "artifactClass": "normative",
       "required": true
     },
@@ -504,7 +504,7 @@
     },
     {
       "path": "migration/author-history.md",
-      "sha256": "bb8ce24d97ad67557f5b708d3a21f111503e41c909dc5bd27fb715f2cbebb197",
+      "sha256": "d07bb0ac23f977215f92ecb778d6b324b2981304c2c9b1424905173495cfd205",
       "artifactClass": "supporting",
       "required": true
     },
@@ -642,7 +642,7 @@
     },
     {
       "path": "modules/requirements.md",
-      "sha256": "6e6009a43b32df98907d96177f4eb9f670ae88b082c1af05cdfd054af82438b5",
+      "sha256": "29a87da288bc2d3cda770340455a63d06720b528c0bb909d7e6966964cb73917",
       "artifactClass": "normative",
       "required": true
     },
@@ -714,7 +714,7 @@
     },
     {
       "path": "standard_requirements.json",
-      "sha256": "c9ff5078b594fa1b16586409dcf833b9696f487bae97fa070e46516298cbc79d",
+      "sha256": "e92630cc11be7f132d32572c509786479ef0e69d380fd4865957f7f7c4aab904",
       "artifactClass": "supporting",
       "required": true
     },
@@ -864,7 +864,7 @@
     },
     {
       "path": "tools/validate_modules.py",
-      "sha256": "d8e7b65c2528bc36fc64d86ef3b6a9a27ffa3153706ff0ea963e02fa7691a061",
+      "sha256": "35b09e48294f45e23c70c6b3ff603bd45635c39ac79435ce93689df8df8a7bb5",
       "artifactClass": "supporting",
       "required": true
     },
@@ -900,7 +900,7 @@
     },
     {
       "path": "verify_report.schema.json",
-      "sha256": "7b9b64de8d2f7c48511e8f21daacea58c648df72ea5de31207410d03c50eea44",
+      "sha256": "16a1e87c1b6cd308252f494e055ae9a7ae66a76e3f81fc7eab2f249cbc9cf850",
       "artifactClass": "schema",
       "required": true
     }

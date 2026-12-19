@@ -380,6 +380,20 @@
             ]
           },
           "then": {
+            "if": {
+              "properties": {
+                "enforcementClass": {
+                  "enum": ["blocking", "source_of_truth"]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "outcome": {
+                  "enum": ["fail", "error"]
+                }
+              }
+            },
             "properties": {
               "outcome": {
                 "not": {
@@ -429,11 +443,15 @@
                       },
                       "executed": {
                         "const": true
+                      },
+                      "outcome": {
+                        "enum": ["pass", "fail", "error"]
                       }
                     },
                     "required": [
                       "expected",
-                      "executed"
+                      "executed",
+                      "outcome"
                     ]
                   }
                 }

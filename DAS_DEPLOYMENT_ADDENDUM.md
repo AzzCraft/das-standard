@@ -216,7 +216,7 @@ This section applies to any persisted/external surface where mixed versions exis
 ### 7.3 Queue/event migrations
 
 - **MUST:** Message schemas are contracts and MUST be fixture-backed.
-- **MUST:** Consumers MUST tolerate unknown fields.
+- **MUST:** Consumers MUST follow the unknown-field policy for each message type (§4.2.1, §13.6). Honor tolerance guarantees in legacy contracts. Consumers MAY ignore unknown non-critical fields on open events. They MUST reject unknown fields on closed objects. Always validate known fields.
 
 ---
 

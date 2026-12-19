@@ -173,6 +173,17 @@ Reviewed normalized template bodies (prior → current)
 - `appendices/appendix-c-project-master-doc-template.md` — `74856bdc2e5ce44e9eaf95edfc87b939b3103cb84a96ab18d9aec5c04dde9f66` → `6c7439eb8ea197d469b71eeb07464b5ddd6528fc15b88bbdd78ea3212a362893`
 - `appendices/appendix-m-doc-family-governance-and-module-doc-templates.md` — `738185c1ccf22bbb96b51eff9352bf65e9401a4ef5c1b4e50b7d016375185f53` → `d8c430b94ed12d77fa384152c7e790f8b5dc5f34d3409e00c600f0884214356e`
 
+## 2026-12-20 · Beta2 report and message clarifications
+
+The report schema enforces §10.3.2 for skipped checks and missing required
+results. Appendices C and G preserve cancelled attempts as defined in §4.4.5.
+Deployment §7.3 follows the message type under §§4.2.1 and 13.6. The normalized
+source digests below apply only to the current text.
+
+- `DAS_DEPLOYMENT_ADDENDUM.md` — `431d5879d11d5a08d2e4e2ca9a786b3574ef0af8fbb5da763d52df97257a0887`
+- `appendices/appendix-c-project-master-doc-template.md` — `353cf9b14cc11a38c845a80780d5d47eab0cfbd15a43fb38e560f54f17784368`
+- `appendices/appendix-g-ai-product-engineering-principles-addendum.md` — `65014d678cd3583a5324add75128440b178cca0ddbacd8e4a57b214931dc09b1`
+
 ## Identity and generation
 
 Historical navigation unit hashes identify original 1.4 carriers. Current requirement fragments, current generated reading views and the content snapshot identify current author bytes. They serve different purposes and must not be substituted for one another. Only declared governing version/date metadata and generated tails are normalized. Current SPECIFICATION and Context Pack prefixes are rendered from the checked current authors; historical bytes do not overwrite them.

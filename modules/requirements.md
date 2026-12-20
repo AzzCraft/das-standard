@@ -8510,7 +8510,7 @@ Activation: `{"key":"activity.serialized_external_or_persisted_surface","op":"fa
 
 Context and exceptions: [SPECIFICATION.md:459–474](#requirement-context-165), [SPECIFICATION.md:463–468](#requirement-context-166), [appendices/appendix-c-project-master-doc-template.md:596–609](#requirement-context-151), [appendices/appendix-c-project-master-doc-template.md:601–609](#requirement-context-152), [appendices/appendix-c-project-master-doc-template.md:814–821](#requirement-context-167)
 
-**MUST:** All serialized contracts that cross a repo boundary, service boundary, or are persisted MUST use `camelCase`.
+**MUST:** DAS-owned canonical fields in persisted contracts or contracts exchanged across repositories or services MUST use `camelCase`. Preserve native field names where an external, legacy or regulatory format specifies them. Document the lossless mapping under §13.7. Leave user content, dynamic data keys and HTTP header names unchanged.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0031`.
 
@@ -11311,11 +11311,11 @@ Owner: `das.core`; parent: `cl-2.4`; strength: **MUST**; criterion: `headless-cl
 
 Applicability: [SPECIFICATION.md:141–150](#requirement-context-209)
 
-Activation: `{"key":"profile.headless","op":"fact"}`.
+Activation: `{"args":[{"key":"profile.headless","op":"fact"},{"key":"surface.headless","op":"fact"}],"op":"any"}`.
 
 Context and exceptions: [SPECIFICATION.md:141–150](#requirement-context-209)
 
-**MUST:** The governing screenless-surface doc MUST identify the operator surface, CLI/API surfaces, job/runtime surfaces, packet/export surfaces, and why no screen inventory exists.
+**MUST:** The governing screenless-surface doc MUST identify the operator surface, CLI/API surfaces, job/runtime surfaces, packet/export surfaces, and why no screen inventory exists. For mixed projects (§13.2), document the headless surfaces actually provided in the existing specifications. Projects with screens need not explain their absence.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0009`.
 
@@ -11325,11 +11325,11 @@ Owner: `das.core`; parent: `cl-2.4`; strength: **MUST**; criterion: `headless-jo
 
 Applicability: [SPECIFICATION.md:141–150](#requirement-context-209)
 
-Activation: `{"key":"profile.headless","op":"fact"}`.
+Activation: `{"args":[{"key":"profile.headless","op":"fact"},{"key":"surface.headless","op":"fact"}],"op":"any"}`.
 
 Context and exceptions: [SPECIFICATION.md:141–150](#requirement-context-209)
 
-**MUST:** The governing screenless-surface doc MUST identify the operator surface, CLI/API surfaces, job/runtime surfaces, packet/export surfaces, and why no screen inventory exists.
+**MUST:** The governing screenless-surface doc MUST identify the operator surface, CLI/API surfaces, job/runtime surfaces, packet/export surfaces, and why no screen inventory exists. For mixed projects (§13.2), document the headless surfaces actually provided in the existing specifications. Projects with screens need not explain their absence.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0009`.
 
@@ -11343,7 +11343,7 @@ Activation: `{"key":"profile.headless","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:141–150](#requirement-context-209)
 
-**MUST:** The governing screenless-surface doc MUST identify the operator surface, CLI/API surfaces, job/runtime surfaces, packet/export surfaces, and why no screen inventory exists.
+**MUST:** The governing screenless-surface doc MUST identify the operator surface, CLI/API surfaces, job/runtime surfaces, packet/export surfaces, and why no screen inventory exists. For mixed projects (§13.2), document the headless surfaces actually provided in the existing specifications. Projects with screens need not explain their absence.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0009`.
 
@@ -11367,11 +11367,11 @@ Owner: `das.core`; parent: `cl-2.4`; strength: **MUST**; criterion: `headless-op
 
 Applicability: [SPECIFICATION.md:141–150](#requirement-context-209)
 
-Activation: `{"key":"profile.headless","op":"fact"}`.
+Activation: `{"args":[{"key":"profile.headless","op":"fact"},{"key":"surface.headless","op":"fact"}],"op":"any"}`.
 
 Context and exceptions: [SPECIFICATION.md:141–150](#requirement-context-209)
 
-**MUST:** The governing screenless-surface doc MUST identify the operator surface, CLI/API surfaces, job/runtime surfaces, packet/export surfaces, and why no screen inventory exists.
+**MUST:** The governing screenless-surface doc MUST identify the operator surface, CLI/API surfaces, job/runtime surfaces, packet/export surfaces, and why no screen inventory exists. For mixed projects (§13.2), document the headless surfaces actually provided in the existing specifications. Projects with screens need not explain their absence.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0009`.
 
@@ -11381,11 +11381,11 @@ Owner: `das.core`; parent: `cl-2.4`; strength: **MUST**; criterion: `headless-pa
 
 Applicability: [SPECIFICATION.md:141–150](#requirement-context-209)
 
-Activation: `{"key":"profile.headless","op":"fact"}`.
+Activation: `{"args":[{"key":"profile.headless","op":"fact"},{"key":"surface.headless","op":"fact"}],"op":"any"}`.
 
 Context and exceptions: [SPECIFICATION.md:141–150](#requirement-context-209)
 
-**MUST:** The governing screenless-surface doc MUST identify the operator surface, CLI/API surfaces, job/runtime surfaces, packet/export surfaces, and why no screen inventory exists.
+**MUST:** The governing screenless-surface doc MUST identify the operator surface, CLI/API surfaces, job/runtime surfaces, packet/export surfaces, and why no screen inventory exists. For mixed projects (§13.2), document the headless surfaces actually provided in the existing specifications. Projects with screens need not explain their absence.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0009`.
 
@@ -13842,7 +13842,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:601–609](#requirement-context-152), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-Internal code MAY use language‑idiomatic casing (e.g., Python `snake_case`), but MUST adapt at the boundary.
+Internal code MAY use language‑idiomatic casing (e.g., Python `snake_case`), but MUST adapt at the boundary for DAS-owned canonical fields.
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0025`.
 
@@ -30300,7 +30300,7 @@ Owner: `das.governance.verification-release`; parent: `cl-13.21`; control: `S21`
 
 Activation: `{"key":"activity.standard_release","op":"fact"}`.
 
-Criterion: 同一精确坐标不得换字节；相同字节的重传/镜像可以按幂等规则核对。
+Criterion: 同一精确坐标不得换字节。
 
 Context and exceptions: [modules/edition-1.5.md:597–649](#requirement-context-505), [modules/edition-1.5.md:334–334](#requirement-context-480)
 
@@ -30408,7 +30408,7 @@ Owner: `das.governance.verification-release`; parent: `cl-13.21`; control: `S21`
 
 Activation: `{"args":[{"key":"activity.standard_release","op":"fact"},{"key":"activity.release_retransmission","op":"fact"}],"op":"all"}`.
 
-Criterion: 同一精确坐标不得换字节；相同字节的重传/镜像可以按幂等规则核对。
+Criterion: 若重传或制作镜像，必须确保与同一坐标的原包逐字节一致。
 
 Context and exceptions: [modules/edition-1.5.md:597–649](#requirement-context-505), [modules/edition-1.5.md:334–334](#requirement-context-480)
 
@@ -30960,7 +30960,7 @@ Owner: `das.interaction.standard-ui`; parent: `cl-13.16`; control: `S16`; streng
 
 Activation: `{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"}`.
 
-Criterion: 在 Appendix D 的既有 Per-screen specification 中补足以下信息，已有 workflow/state/design/test 条目可直接引用；项目可以用等价结构表达，不必增建页面合同文件或 UI manifest。
+Criterion: 若采用等价结构，必须保留下表所列的最低信息。
 
 Context and exceptions: [modules/edition-1.5.md:448–479](#requirement-context-506), [modules/edition-1.5.md:334–334](#requirement-context-480)
 
@@ -31476,7 +31476,7 @@ Owner: `das.security-agent`; parent: `cl-13.10`; control: `S10`; strength: **MUS
 
 Activation: `{"key":"activity.protected_action","op":"fact"}`.
 
-Criterion: 能够证明尚未执行的动作可以经新的有效授权继续，接手记录关联同一业务动作、原始指纹与当前执行主体；已执行或结果未知时，更新授权不能使之重新执行。
+Criterion: 接手记录关联同一业务动作、原始指纹与当前执行主体；已执行或结果未知时，更新授权不能使之重新执行。
 
 Context and exceptions: [modules/edition-1.5.md:196–226](#requirement-context-507), [modules/edition-1.5.md:334–334](#requirement-context-480)
 
@@ -31836,7 +31836,7 @@ Owner: `das.security-agent`; parent: `cl-13.10`; control: `S10`; strength: **MUS
 
 Activation: `{"key":"activity.protected_action","op":"fact"}`.
 
-Criterion: 能够证明尚未执行的动作可以经新的有效授权继续，接手记录关联同一业务动作、原始指纹与当前执行主体；已执行或结果未知时，更新授权不能使之重新执行。
+Criterion: 若继续同一业务动作，必须先证明该动作尚未执行并取得新的有效授权。
 
 Context and exceptions: [modules/edition-1.5.md:196–226](#requirement-context-507), [modules/edition-1.5.md:334–334](#requirement-context-480)
 
@@ -37170,7 +37170,7 @@ Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addend
 <a id="requirement-context-038"></a>
 ## appendices/appendix-g-ai-product-engineering-principles-addendum.md:222–255
 
-Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addendum.md](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); Unicode offsets 0–2974.
+Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addendum.md](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); Unicode offsets 0–3133.
 
 **B8.1 — Embed the algorithm Pipeline Result without lossy mapping (required)**
 
@@ -37190,7 +37190,7 @@ Cancellation requested, confirmed execution stop, and external business outcome 
 - If terminal and `runs[-1].result.status = ok` → `job.status = succeeded`
 - If terminal and `runs[-1].result.status = degraded` → `job.status = degraded`
 - If terminal and `runs[-1].result.status = error` → `job.status = failed`
-- If cancellation has actually stopped the job execution within the declared cancellation contract → `job.status = cancelled` (even if the last run result is absent); this lifecycle status does not settle an unknown external business outcome.
+- If cancellation has actually stopped the job within the declared cancellation contract, set `job.status = cancelled`. If it stopped before any attempt started, leave `runs` empty. If an attempt started but its result is missing, report incomplete evidence and reconcile the missing result. Never fabricate an attempt or its result. A stopped job does not settle an unknown external business outcome.
 
 If `runs[-1].result.status = error` but retries remain, `job.status` SHOULD remain `queued` (waiting to retry) or `running` (retry in progress), depending on the orchestrator state machine.
 
@@ -39159,7 +39159,7 @@ Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–35
 <a id="requirement-context-151"></a>
 ## appendices/appendix-c-project-master-doc-template.md:596–609
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1022.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1214.
 
 #### 5. Contracts (Schematized, testable, versioned)
 
@@ -39171,24 +39171,24 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 This project MUST follow the governing engineering standard’s contract rules (Docs as Software (DAS) Standard — Unified {{ENGINEERING_STANDARD_VERSION}}, §4). Reference (fill in for repo-local copies): `{{ENGINEERING_STANDARD_PATH_OR_URL}}`.
 
 - **Naming:** each contract MUST have a stable `CONTRACT_ID` (e.g., `run.manifest.v1`) and a schema version (e.g., `1.0.0`).
-- **Casing (serialized contracts):** all JSON/YAML surfaces that cross a module/repo boundary **or are persisted** MUST use `camelCase`.
-  - Internal code MAY use language‑idiomatic casing (e.g., Python `snake_case`), but MUST adapt at the boundary.
-- **Evolution:** contracts MUST follow Compatibility Mode (expand/contract; tolerant readers).
+- **Casing (serialized contracts):** DAS-owned canonical fields in persisted or exchanged contracts MUST use `camelCase`. Preserve native names in external formats and document the mapping (§13.7). Leave user content, dynamic data keys and HTTP header names unchanged.
+  - Internal code MAY use language‑idiomatic casing (e.g., Python `snake_case`), but MUST adapt at the boundary for DAS-owned canonical fields.
+- **Evolution:** contracts MUST follow Compatibility Mode. Apply the reader policy for the message type (§4.2.1 and §13.6).
 - **Documentation:** every contract used by this project MUST be listed in §5.2.
 
 <a id="requirement-context-152"></a>
 ## appendices/appendix-c-project-master-doc-template.md:601–609
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–851.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1043.
 
 ##### 5.1 Contract naming, casing, and versioning policy
 
 This project MUST follow the governing engineering standard’s contract rules (Docs as Software (DAS) Standard — Unified {{ENGINEERING_STANDARD_VERSION}}, §4). Reference (fill in for repo-local copies): `{{ENGINEERING_STANDARD_PATH_OR_URL}}`.
 
 - **Naming:** each contract MUST have a stable `CONTRACT_ID` (e.g., `run.manifest.v1`) and a schema version (e.g., `1.0.0`).
-- **Casing (serialized contracts):** all JSON/YAML surfaces that cross a module/repo boundary **or are persisted** MUST use `camelCase`.
-  - Internal code MAY use language‑idiomatic casing (e.g., Python `snake_case`), but MUST adapt at the boundary.
-- **Evolution:** contracts MUST follow Compatibility Mode (expand/contract; tolerant readers).
+- **Casing (serialized contracts):** DAS-owned canonical fields in persisted or exchanged contracts MUST use `camelCase`. Preserve native names in external formats and document the mapping (§13.7). Leave user content, dynamic data keys and HTTP header names unchanged.
+  - Internal code MAY use language‑idiomatic casing (e.g., Python `snake_case`), but MUST adapt at the boundary for DAS-owned canonical fields.
+- **Evolution:** contracts MUST follow Compatibility Mode. Apply the reader policy for the message type (§4.2.1 and §13.6).
 - **Documentation:** every contract used by this project MUST be listed in §5.2.
 
 <a id="requirement-context-153"></a>
@@ -39535,17 +39535,17 @@ Minimum required fields (normative):
 <a id="requirement-context-165"></a>
 ## SPECIFICATION.md:459–474
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–904.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–1115.
 
-#### C1 - Serialized contracts use `camelCase`
+#### C1 - DAS-owned fields in serialized contracts
 
-**MUST:** All serialized contracts that cross a repo boundary, service boundary, or are persisted MUST use `camelCase`.
+**MUST:** DAS-owned canonical fields in persisted contracts or contracts exchanged across repositories or services MUST use `camelCase`. Preserve native field names where an external, legacy or regulatory format specifies them. Document the lossless mapping under §13.7. Leave user content, dynamic data keys and HTTP header names unchanged.
 
 Examples: `runId`, `jobId`, `stageId`, `sideEffectsMode`, `inputHash`, `manifestHash`.
 
 #### C2 - Internal code conventions are separate
 
-Internal implementation MAY use language idioms (e.g., `snake_case` in Python), but **serialization at boundaries** MUST conform to this canonical standard.
+Internal implementation MAY use language idioms (e.g., `snake_case` in Python). At serialization boundaries, DAS-owned fields MUST follow C1.
 
 #### C3 - Protobuf / gRPC note (allowed)
 
@@ -39557,13 +39557,13 @@ Internal implementation MAY use language idioms (e.g., `snake_case` in Python), 
 <a id="requirement-context-166"></a>
 ## SPECIFICATION.md:463–468
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–295.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–280.
 
 Examples: `runId`, `jobId`, `stageId`, `sideEffectsMode`, `inputHash`, `manifestHash`.
 
 #### C2 - Internal code conventions are separate
 
-Internal implementation MAY use language idioms (e.g., `snake_case` in Python), but **serialization at boundaries** MUST conform to this canonical standard.
+Internal implementation MAY use language idioms (e.g., `snake_case` in Python). At serialization boundaries, DAS-owned fields MUST follow C1.
 
 
 <a id="requirement-context-167"></a>
@@ -40352,14 +40352,14 @@ Profiles are cost controls, not loopholes.
 <a id="requirement-context-209"></a>
 ## SPECIFICATION.md:141–150
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–1842.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–2005.
 
 - **MUST:** Declare exactly one interaction profile (`standard_ui|headless|hfvi_canvas_webgl_game`) in the canonical Master Doc.
 - **MUST:** Documents newly created or adopted under v1.4.0 MUST state the declaration explicitly in merged documentation.
 - **SHOULD:** Legacy documents that conformed to v1.3.x SHOULD materialize an explicit interaction profile before adopting v2.0.0. During the v1 compatibility period, tooling MAY report a missing legacy declaration as a migration warning and use the historical `standard_ui` value; v2.0.0 MAY make omission a verify failure.
 - **MUST:** If `headless` is declared, the project MUST provide a **Headless Surface Note** (see Appendix M) or a local-extension-declared equivalent that maps back to core doc type `headless_surface_note` for machine checks.
 - **MAY:** A repo MAY keep a thin `UI_SPEC = N/A` pointer doc for navigation or legacy compatibility, but that pointer doc MUST link to the governing Headless Surface Note (or extension-mapped equivalent) and is **not sufficient by itself**.
-- **MUST:** The governing screenless-surface doc MUST identify the operator surface, CLI/API surfaces, job/runtime surfaces, packet/export surfaces, and why no screen inventory exists.
+- **MUST:** The governing screenless-surface doc MUST identify the operator surface, CLI/API surfaces, job/runtime surfaces, packet/export surfaces, and why no screen inventory exists. For mixed projects (§13.2), document the headless surfaces actually provided in the existing specifications. Projects with screens need not explain their absence.
 - **MUST:** If `standard_ui` or `hfvi_canvas_webgl_game` is declared, the project MUST maintain a UI Spec Appendix or a local-extension-declared equivalent that maps back to core doc type `ui_spec` for machine checks.
 - **MUST:** If `hfvi_canvas_webgl_game` is declared, the project MUST adopt the HFVI requirements in §6.8 and Appendix K.
 - **SHOULD:** Tooling SHOULD source the allowed enum from `standard_manifest.json` rather than hard-coding local copies.
@@ -40368,7 +40368,7 @@ Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–18
 <a id="requirement-context-210"></a>
 ## SPECIFICATION.md:131–150
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–2662.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–2825.
 
 Conformance profiles (L0/L1/L2) control engineering cost and gate strictness. Some products also have materially different interaction risk: classic workflow UIs, **headless** services/workers, and high-fidelity visual interaction surfaces (canvas/WebGL/game-like UI). To keep these products implementable and testable, each project MUST additionally declare an interaction profile in its canonical Master Doc.
 
@@ -40385,7 +40385,7 @@ Rules:
 - **SHOULD:** Legacy documents that conformed to v1.3.x SHOULD materialize an explicit interaction profile before adopting v2.0.0. During the v1 compatibility period, tooling MAY report a missing legacy declaration as a migration warning and use the historical `standard_ui` value; v2.0.0 MAY make omission a verify failure.
 - **MUST:** If `headless` is declared, the project MUST provide a **Headless Surface Note** (see Appendix M) or a local-extension-declared equivalent that maps back to core doc type `headless_surface_note` for machine checks.
 - **MAY:** A repo MAY keep a thin `UI_SPEC = N/A` pointer doc for navigation or legacy compatibility, but that pointer doc MUST link to the governing Headless Surface Note (or extension-mapped equivalent) and is **not sufficient by itself**.
-- **MUST:** The governing screenless-surface doc MUST identify the operator surface, CLI/API surfaces, job/runtime surfaces, packet/export surfaces, and why no screen inventory exists.
+- **MUST:** The governing screenless-surface doc MUST identify the operator surface, CLI/API surfaces, job/runtime surfaces, packet/export surfaces, and why no screen inventory exists. For mixed projects (§13.2), document the headless surfaces actually provided in the existing specifications. Projects with screens need not explain their absence.
 - **MUST:** If `standard_ui` or `hfvi_canvas_webgl_game` is declared, the project MUST maintain a UI Spec Appendix or a local-extension-declared equivalent that maps back to core doc type `ui_spec` for machine checks.
 - **MUST:** If `hfvi_canvas_webgl_game` is declared, the project MUST adopt the HFVI requirements in §6.8 and Appendix K.
 - **SHOULD:** Tooling SHOULD source the allowed enum from `standard_manifest.json` rather than hard-coding local copies.
@@ -44839,13 +44839,13 @@ DAS 标准目标、dasops/Cadence 软件包版本、交换协议版本、发布�
 <a id="requirement-context-489"></a>
 ## modules/edition-1.5.md:52–72
 
-Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–1544.
+Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–1637.
 
  保留 `L0/L1/L2` 和三个 interaction profile 的既有含义。另行记录 `componentRoles`、实际交互 surface、产品能力、Agent 可达动作、数据和运行风险。`repoRoles` 继续描述标准/工厂/验证/产品仓等工具生态角色，不与产品组件角色合并。
 
 事实记录必须绑定 scope、来源、确认责任、候选/部署基线和生效政策。Agent 可提交事实提案；独立控制面批准后才进入当前求值。`resolvedModules` 为派生值，不能通过编辑结果文件减少义务。
 
-解析顺序固定为：确认事实来源 → 执行受限声明式规则 → 求依赖闭包 → 计算条款级适用性 → 依据既有 profile 决定相应工程 gate 强度 → 检查不可减免的零信任底线。HFVI 包含适用的 Standard UI 基础要求；混合项目还须按实际 surface 纳入 headless/UI 要求，不能只看主 profile。
+解析顺序固定为：确认事实来源 → 执行受限声明式规则 → 求依赖闭包 → 计算条款级适用性 → 依据既有 profile 决定相应工程 gate 强度 → 检查不可减免的零信任底线。HFVI 包含适用的 Standard UI 基础要求；混合项目还须按实际 surface 纳入 headless/UI 要求，不能只看主 profile。混合项目须说明如何使用实际提供的无界面入口。例如，可在现有文档中说明如何从命令行调用程序、调用 API、运行后台任务或导出数据。只需覆盖已有的功能。有界面时无需填写“为何没有屏幕清单”。
 
 采用 `true / false / unknown` 三值事实语义。`not unknown = unknown`；`exists` 只能说明字段存在，不能把存在的 unknown 变成安全否定事实。安全相关 unknown、来源缺失或事实冲突阻断对应资格。风险控制规则采用可证明单调的添加式规则；普通展示筛选可以使用 `not`，不得借此降低安全最低控制。
 
@@ -45078,7 +45078,7 @@ Beta包分发、受控试用和正式发布遵守 13.21 节生命周期。标准
 <a id="requirement-context-505"></a>
 ## modules/edition-1.5.md:597–649
 
-Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–3836.
+Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–3856.
 
 本节规定 F10/F11 的交付生命周期：`1.5.0-beta.1 → 必要的后续 1.5.0-beta.N → 1.5.0`。N 为本项目从 1 开始递增的正整数，采用不带前导零的十进制标识。后续 beta 只在需要向试用者交付新的发行工件时发布，不为每次讨论、文档编辑或源码提交发版；无需经过 alpha 或 RC。方案、开发提交和实际发行分别识别，本文件不证明任何版本已经发布或通过部署验收。
 
@@ -45095,7 +45095,7 @@ Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode of
 
 **精确选择与版本比较。** 预发布渠道由有权主体显式选择，继续锁定1.4的项目不自动迁入。DAS版本采用 SemVer 解析，`beta.2 < beta.10 < 1.5.0`；不得按普通字符串排序或删除后缀。`+beta.1` 是构建元数据，不能表达相同的预发布优先级。[SEMVER](../modules/edition-1.5.md#ref-semver)。版本优先级、包管理器匹配范围和资源授权分别判断。受保护入口核对获批目标、源码、实际包摘要、支持矩阵、协议及当前信任；未来 beta 未在验证过的支持关系中时拒绝新用途，不能仅凭共同 `1.5.0` 前缀接受。
 
-**发行不可变性与必要修复。** 每个已经发布的 `1.5.0-beta.N` 及正式版均固定其包、清单和 tag 绑定。同一精确坐标不得换字节；相同字节的重传/镜像可以按幂等规则核对。公开交付修复后的包时分配下一个尚未使用的 beta 编号，重新验证及发布，保留原包与原始事件。失败或撤销的已发布编号不重复使用。无需公开发行的受控开发修订按精确提交/摘要/批准试用，明确标为未发布，不能借相同版本字符串覆盖任何已发布对象。
+**发行不可变性与必要修复。** 每个已经发布的 `1.5.0-beta.N` 及正式版均固定其包、清单和 tag 绑定。同一精确坐标不得换字节。若重传或制作镜像，必须确保与同一坐标的原包逐字节一致。相同内容可按幂等规则核对。公开交付修复后的包时分配下一个尚未使用的 beta 编号，重新验证及发布，保留原包与原始事件。失败或撤销的已发布编号不重复使用。无需公开发行的受控开发修订按精确提交/摘要/批准试用，明确标为未发布，不能借相同版本字符串覆盖任何已发布对象。
 
 **Beta 间兼容与状态迁移。** 逐次明确 reader、writer、schema/协议、部署及存储支持关系。beta 名称不免除已作出的兼容承诺；确有不兼容试验变更时，版本化交换合同并提供明确迁移或拒绝，禁止同 schema identity 改义。升级先核验新制品及迁移计划，再在受保护边界切换；状态库采用 S13 的事务、备份及恢复要求。代码回退不能回滚授权撤销、预算、业务动作去重、Completion 或审计历史；旧工具无法读取新状态时，使用获批恢复/前向修复路径，不强开旧 writer。
 
@@ -45137,11 +45137,11 @@ Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode of
 <a id="requirement-context-506"></a>
 ## modules/edition-1.5.md:448–479
 
-Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–2906.
+Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–2905.
 
  复用 UI Spec、W#/UI 标识、interaction profile 和既有页面/工作流条目。冻结受影响任务、用户/角色、支持面、设计来源或批准替代基线、状态与验收分母。scope、实现、验证、excluded、waived 分开记录；设计引用缺失时明确使用批准 UI Spec，不填写虚构设计 ID。
 
-**页面约定的最低信息。** 在 Appendix D 的既有 Per-screen specification 中补足以下信息，已有 workflow/state/design/test 条目可直接引用；项目可以用等价结构表达，不必增建页面合同文件或 UI manifest。
+**页面约定的最低信息。** 在 Appendix D 的既有 Per-screen specification 中补足以下信息。项目可直接引用已有的工作流、状态、设计和测试条目。若采用等价结构，必须保留下表所列的最低信息。项目不必增建页面合同文件或 UI manifest。
 
 | 信息 | 约定内容 | 交付与检查边界 |
 |---|---|---|
@@ -45175,7 +45175,7 @@ Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode of
 <a id="requirement-context-507"></a>
 ## modules/edition-1.5.md:196–226
 
-Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–4096.
+Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–4105.
 
  有效动作权限为组织/项目政策、任务边界、委派范围、工具政策、资源政策、所需批准及当前运行能力的交集。绑定主体、目标、具体动作和参数、期限、授权代次、预算与幂等键。未授权默认拒绝；委派只能衰减；实际副作用入口逐次校验。
 
@@ -45191,7 +45191,7 @@ Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode of
 
 业务动作身份、请求指纹与授权实例分别保存。受保护业务唯一键为 `(authorityDomain, resourceId, actionClass, businessActionId)`；`businessActionId` 由批准计划或受保护状态分配、与业务义务绑定，客户端幂等键只能作为其别名。参数摘要、任务身份和经认证的原始发起主体属于不可变请求指纹，不能放进唯一键来容许“同键改参数”创建新动作。当前执行/恢复主体独立记录并逐次认证；接手者不得伪装原主体，也不得把自身身份覆盖进已登记指纹。policy、authority epoch、授权代次、lease generation、attempt 与令牌轮换均不得重置该业务唯一键。
 
-同一业务动作、相同请求返回原结果或执行中/未知状态；不同请求指纹拒绝。返回历史结果仍须具有当前读取权限。能够证明尚未执行的动作可以经新的有效授权继续，接手记录关联同一业务动作、原始指纹与当前执行主体；已执行或结果未知时，更新授权不能使之重新执行。交接只传递状态引用，既有令牌、批准和租约不会随引用自动转移；接手者须取得自身所需授权及协调资格。真正的新业务动作须独立满足任务义务、批准及共享预算约束。限额执行前原子预留，超时不自动退还可能已使用的额度。去重保留期必须覆盖仍可能到达的请求、回调和重试；期满请求明确失效，不得自动当成从未执行。
+同一业务动作、相同请求返回原结果或执行中/未知状态；不同请求指纹拒绝。返回历史结果仍须具有当前读取权限。若继续同一业务动作，必须先证明该动作尚未执行并取得新的有效授权。接手记录关联同一业务动作、原始指纹与当前执行主体；已执行或结果未知时，更新授权不能使之重新执行。交接只传递状态引用，既有令牌、批准和租约不会随引用自动转移；接手者须取得自身所需授权及协调资格。真正的新业务动作须独立满足任务义务、批准及共享预算约束。限额执行前原子预留，超时不自动退还可能已使用的额度。去重保留期必须覆盖仍可能到达的请求、回调和重试；期满请求明确失效，不得自动当成从未执行。
 
 资源合同必须区分网关准入、不可撤回发送和远端实际提交。仅写入意图或排入 outbox 尚未产生外部副作用，撤销后不得继续发送；实际发送前再次核对当前授权。已在撤销前获准并不可撤回发出的请求可能晚于撤销产生远端结果，按在途动作核对，不能保证远端瞬时停止。需要“远端提交前撤销必拒”的动作必须有目标侧条件提交/fencing 或经实测的等效协议；单写网关本身不自动提供这个保证。无法满足目标所需语义时标为 unsupported。晚到的可信回执可用于归档真实历史及恢复核对，不能自动授权新的副作用、集成或完成。
 

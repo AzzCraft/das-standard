@@ -42,7 +42,7 @@ BETA1_CONTENT_SHA256 = '7cd12a2d23ba3003fc6ac2692ccbd5363e174861077d13b0bf7ecad9
 ORIGINAL_GAME_SHA256 = '76f8033130bf0d8ec4a8782640aca97438f30a461ffe5a72e048fe25f294b362'
 REVIEWED_CURRENT_BODIES = {
     'appendices/appendix-m-doc-family-governance-and-module-doc-templates.md':
-        'd8c430b94ed12d77fa384152c7e790f8b5dc5f34d3409e00c600f0884214356e',
+        '3c63c9b126f6661d6637f198dcf47f89ce7c6bfe0320a20addb70cbed03134ae',
     'appendices/appendix-i-ddd-playbook.md':
         '249011de85d41f1d45345dbb77063187132bd976689a4f46ac2c0abacaab546d',
     # Explicit Beta2 revisions reviewed in migration/author-history.md; frozen history is unchanged.
@@ -51,15 +51,15 @@ REVIEWED_CURRENT_BODIES = {
     'DAS_GOVERNANCE_COLLABORATION.md':
         '2b80175929e71586f3a0c46a139a383e7b3bdb93c1f27f1e3a1f3e977b09431b',
     'SPECIFICATION.md':
-        '4a3d96581062cbd5e9f277f932ec31e4e0a6dca260d9d1871441a91391a05ebf',
+        '7226b6f76a207b26a19641d23a9b8d5c453eff2b614b8e294ae727a2805bd357',
     'appendices/appendix-c-project-master-doc-template.md':
-        '353cf9b14cc11a38c845a80780d5d47eab0cfbd15a43fb38e560f54f17784368',
+        '179a66a900fb62cec10c79bc9fd9f4c3fd8263542fa45c44bf8e4bf4d3393185',
     'appendices/appendix-d-ui-spec-appendix-template.md':
-        '24d7899dd658b1932f5639a33a2e21ff8b85759a889920f073ab114759e5c56c',
+        'e959ee7699787d3d288cdeb7f98c5dd83f97913007b64c041a2ae12fa5e9dd5e',
     'appendices/appendix-e-multi-repo-contract-driven-standard.md':
         '569cf301b69273ef75255185e64c97fc28e3d00e3675262b62fea35e72924673',
     'appendices/appendix-g-ai-product-engineering-principles-addendum.md':
-        '65014d678cd3583a5324add75128440b178cca0ddbacd8e4a57b214931dc09b1',
+        '9f899035fe57afb6917cebfe56172ae1e6cf67e3f40170d9316d31977fbde426',
     'appendices/appendix-h-ui-design-review-checklist.md':
         '6fc10845763fb406bfca2b6496d471febcb8673f673fbd3a43d20b18862544db',
     'appendices/appendix-j-bdd-scenarios-verification-playbook.md':
@@ -212,6 +212,8 @@ LEGACY_LEAVES = (
 # is not a leaf: the L0 paragraph contains three obligations, and the headless
 # inventory lists five distinct fields. Actual activity/profile facts determine
 # applicability; successful checks, permissions and exemptions are not facts.
+HEADLESS_SURFACE = {'op': 'any', 'args': [
+    {'op': 'fact', 'key': 'profile.headless'}, {'op': 'fact', 'key': 'surface.headless'}]}
 PROFILE_LEAVES = (
     ('conformance-one', '0005', 106, 'exactly one profile', 'MUST', ()),
     ('conformance-explicit-new-document', '0005', 107, 'state the declaration explicitly', 'MUST', ('activity.new_or_adopted_document',)),
@@ -228,10 +230,10 @@ PROFILE_LEAVES = (
     ('interaction-legacy-declaration', '0009', 143, 'materialize an explicit interaction profile', 'SHOULD', ('document.legacy_v1_3_conformant',)),
     ('headless-note', '0009', 144, 'Headless Surface Note', 'MUST', ('profile.headless',)),
     ('headless-pointer-link', '0009', 145, 'link to the governing Headless Surface Note', 'MUST', ('profile.headless', 'activity.headless_pointer_doc')),
-    ('headless-operator-surface', '0009', 146, 'operator surface', 'MUST', ('profile.headless',)),
-    ('headless-cli-api-surfaces', '0009', 146, 'CLI/API surfaces', 'MUST', ('profile.headless',)),
-    ('headless-job-runtime-surfaces', '0009', 146, 'job/runtime surfaces', 'MUST', ('profile.headless',)),
-    ('headless-packet-export-surfaces', '0009', 146, 'packet/export surfaces', 'MUST', ('profile.headless',)),
+    ('headless-operator-surface', '0009', 146, 'operator surface', 'MUST', HEADLESS_SURFACE),
+    ('headless-cli-api-surfaces', '0009', 146, 'CLI/API surfaces', 'MUST', HEADLESS_SURFACE),
+    ('headless-job-runtime-surfaces', '0009', 146, 'job/runtime surfaces', 'MUST', HEADLESS_SURFACE),
+    ('headless-packet-export-surfaces', '0009', 146, 'packet/export surfaces', 'MUST', HEADLESS_SURFACE),
     ('headless-no-screen-reason', '0009', 146, 'why no screen inventory exists', 'MUST', ('profile.headless',)),
     ('ui-spec', '0009', 147, 'UI Spec Appendix', 'MUST', ('profile.standard_ui', 'profile.hfvi')),
     ('hfvi-section', '0009', 148, '§6.8', 'MUST', ('profile.hfvi',)),
@@ -3468,7 +3470,7 @@ EDITION_COMPLETION_GROUPS += (
         ["missing-conflict-effect-gap-blocks-release", 47, "发现缺失条款、冲突归属或规范效力空档时阻断发布", 47, "发现缺失条款、冲突归属或规范效力空档时阻断发布", "MUST", None, [41, 47]],
     )),
     dict(owner=EDITION_OWNERS[2], section=2, scope=[52, 72],
-         sha256="7425663c4452487a6f589dd6d17050ff3caa7446252cbc32cd5385fcfbf76e3b", rows=(
+         sha256="13aadf6bda0bfc6a7df6f432f11ecf379182624cddaee4c416b9011fb3e56fd7", rows=(
         ["preserve-cost-and-interaction-profiles", 52, "保留 `L0/L1/L2` 和三个 interaction profile 的既有含义", 52, "保留 `L0/L1/L2` 和三个 interaction profile 的既有含义", "MUST", None, [52, 72]],
         ["record-actual-capabilities-and-risks", 52, "实际交互 surface、产品能力、Agent 可达动作、数据和运行风险", 52, "实际交互 surface、产品能力、Agent 可达动作、数据和运行风险", "MUST", None, [52, 72]],
         ["separate-repo-and-component-roles", 52, "不与产品组件角色合并", 52, "不与产品组件角色合并", "MUST", None, [52, 72]],
@@ -3704,7 +3706,7 @@ EDITION_COMPLETION_GROUPS += (
         ["required-minimum-control-runtime-tests", 191, "A02–A08、A17、A32 必须实测", 191, "必须", "MUST", ["activity.agent_execution"], [183, 191]],
     )),
     dict(owner=EDITION_OWNERS[10], section=10, scope=[196, 226],
-         sha256="a29f411506b5b31031263c972bb25f56454b12df8cc0da2097a61363ca0773d1", rows=(
+         sha256="1d7112e651458423903a07f3cb7e41557e3fe11f25ee38582820b7233b2b325e", rows=(
         ["layered-authority-intersection", 196, "组织/项目政策、任务边界、委派范围、工具政策、资源政策、所需批准及当前运行能力的交集", 196, "组织/项目政策、任务边界、委派范围、工具政策、资源政策、所需批准及当前运行能力的交集", "MUST", ["activity.protected_action"], [196, 226]],
         ["subject-resource-action-parameters-expiry-generation-budget-key-bound", 196, "绑定主体、目标、具体动作和参数、期限、授权代次、预算与幂等键", 196, "绑定主体、目标、具体动作和参数、期限、授权代次、预算与幂等键", "MUST", ["activity.protected_action"], [196, 226]],
         ["default-deny-delegation-only-attenuates-resource-every-time", 196, "未授权默认拒绝；委派只能衰减；实际副作用入口逐次校验", 196, "未授权默认拒绝；委派只能衰减；实际副作用入口逐次校验", "MUST", ["activity.protected_action"], [196, 226]],
@@ -3743,7 +3745,7 @@ EDITION_COMPLETION_GROUPS += (
         ["same-business-request-original-result-inflight-unknown", 210, "同一业务动作、相同请求返回原结果或执行中/未知状态", 210, "同一业务动作、相同请求返回原结果或执行中/未知状态", "MUST", ["activity.protected_action"], [196, 226]],
         ["different-request-fingerprint-reject", 210, "不同请求指纹拒绝", 210, "不同请求指纹拒绝", "MUST", ["activity.protected_action"], [196, 226]],
         ["historical-result-current-read-authority", 210, "返回历史结果仍须具有当前读取权限", 210, "须", "MUST", ["activity.protected_action"], [196, 226]],
-        ["proven-not-executed-retry-current-authority-original-key-budget", 210, "能够证明尚未执行的动作可以经新的有效授权继续", 210, "能够证明尚未执行的动作可以经新的有效授权继续", "MUST", ["activity.protected_action"], [196, 226]],
+        ["proven-not-executed-retry-current-authority-original-key-budget", 210, "若继续同一业务动作，必须先证明该动作尚未执行并取得新的有效授权", 210, "必须", "MUST", ["activity.protected_action"], [196, 226]],
         ["executed-or-unknown-no-new-authorization-resend", 210, "已执行或结果未知时，更新授权不能使之重新执行", 210, "不能", "MUST", ["activity.protected_action"], [196, 226]],
         ["handoff-reference-no-token-approval-lease-transfer", 210, "既有令牌、批准和租约不会随引用自动转移", 210, "既有令牌、批准和租约不会随引用自动转移", "MUST", ["activity.protected_action"], [196, 226]],
         ["new-business-obligation-approval-shared-budget", 210, "真正的新业务动作须独立满足任务义务、批准及共享预算约束", 210, "须", "MUST", ["activity.protected_action"], [196, 226]],
@@ -3968,7 +3970,7 @@ EDITION_COMPLETION_GROUPS += (
         ["unproved-replay-boundary-disables-optimization-or-action", 443, "未能证明所需重放边界时关闭对应优化或受影响动作", 443, "关闭", "MUST", ["surface.http", "http.tls_early_data"], [423, 443]],
     )),
     dict(owner=EDITION_OWNERS[16], section=16, scope=[448, 479],
-         sha256="8a3dfd7c20a25a4bc39a2b0267b7971754887478a3cb0156409b88d7b8063c97", rows=(
+         sha256="5cd21f10ba653c876eca8688fb30a450e41b0601848707bf226dfcaf077aaeca", rows=(
         ["existing-uispec-workflow-screen-profile-references", 448, "复用 UI Spec、W#/UI 标识、interaction profile 和既有页面/工作流条目", 448, "复用 UI Spec、W#/UI 标识、interaction profile 和既有页面/工作流条目", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
         ["affected-tasks-users-surfaces-design-states-denominator-frozen", 448, "冻结受影响任务、用户/角色、支持面、设计来源或批准替代基线、状态与验收分母", 448, "冻结受影响任务、用户/角色、支持面、设计来源或批准替代基线、状态与验收分母", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
         ["scope-implementation-verification-exclusion-waiver-distinct", 448, "scope、实现、验证、excluded、waived 分开记录", 448, "scope、实现、验证、excluded、waived 分开记录", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
@@ -3978,7 +3980,7 @@ EDITION_COMPLETION_GROUPS += (
         ["page-complete-reading-location-scroll-links-return", 456, "任务所需完整内容的获取、载体、定位、滚动、深链接及适用返回行为", 450, "补足", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
         ["page-async-object-switch-cancel-return-refresh-save-input", 457, "操作/对象归属，切换、取消、返回、刷新、保存及未保存输入的处理", 450, "补足", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
         ["page-visual-behavior-token-version-a11y-regression-evidence", 458, "视觉/行为基线、token 来源版本、适用无障碍断言及回归链接", 450, "补足", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
-        ["page-equivalent-existing-structure-no-extra-contract-manifest", 450, "项目可以用等价结构表达，不必增建页面合同文件或 UI manifest", 450, "项目可以用等价结构表达，不必增建页面合同文件或 UI manifest", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
+        ["page-equivalent-existing-structure-no-extra-contract-manifest", 450, "若采用等价结构，必须保留下表所列的最低信息", 450, "必须", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
         ["behavior-single-author-hfvi-only-applicable-base", 460, "对应稳定 requirement 的唯一语义来源", 460, "对应稳定 requirement 的唯一语义来源", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
         ["approved-user-task-and-required-information", 464, "界面 MUST 支持获批任务及必要信息", 464, "MUST", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
         ["no-internal-orchestration-debug-instruction-user-body-projection", 464, "内部调试的指令 MUST NOT 被误投影为普通用户业务正文", 464, "MUST NOT", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
@@ -4139,7 +4141,7 @@ EDITION_COMPLETION_GROUPS += (
         ["no-package-own-final-compressed-digest-signature-selfcycle", 546, "发布签名不得要求包内嵌入其自身最终压缩包摘要", 546, "不得", "MUST", ["activity.standard_release"], [526, 546]],
     )),
     dict(owner=EDITION_OWNERS[21], section=21, scope=[597, 649],
-         sha256="581854e0e131a10a2f144d6ecf5f643d40b8520740a695194e2cefb127938792", rows=(
+         sha256="cf7dfa914cec7990b8f30e81b066dc9687cc3426ee5cdffc322222d20744d21e", rows=(
         ["beta-positive-unpadded-increment-direct-ga-no-alpha-rc-required", 597, "N 为本项目从 1 开始递增的正整数", 597, "N 为本项目从 1 开始递增的正整数", "MUST", ["activity.standard_release"], [597, 649]],
         ["new-beta-only-needed-public-new-artifact", 597, "不为每次讨论、文档编辑或源码提交发版", 597, "不为每次讨论、文档编辑或源码提交发版", "MUST", ["activity.standard_release"], [597, 649]],
         ["planning-development-actual-release-identities-separated", 597, "方案、开发提交和实际发行分别识别", 597, "方案、开发提交和实际发行分别识别", "MUST", ["activity.standard_release"], [597, 649]],
@@ -4161,7 +4163,7 @@ EDITION_COMPLETION_GROUPS += (
         ["protected-exact-target-source-package-matrix-protocol-current-trust", 610, "受保护入口核对获批目标、源码、实际包摘要、支持矩阵、协议及当前信任", 610, "受保护入口核对获批目标、源码、实际包摘要、支持矩阵、协议及当前信任", "MUST", ["activity.standard_release"], [597, 649]],
         ["future-beta-not-supported-by-same-core-prefix", 610, "不能仅凭共同 `1.5.0` 前缀接受", 610, "不能", "MUST", ["activity.standard_release"], [597, 649]],
         ["published-coordinate-package-manifest-tag-immutable", 612, "同一精确坐标不得换字节", 612, "不得", "MUST", ["activity.standard_release"], [597, 649]],
-        ["same-byte-mirror-retransmit-idempotent", 612, "相同字节的重传/镜像可以按幂等规则核对", 612, "相同字节的重传/镜像可以按幂等规则核对", "MUST", ["activity.standard_release", "activity.release_retransmission"], [597, 649]],
+        ["same-byte-mirror-retransmit-idempotent", 612, "若重传或制作镜像，必须确保与同一坐标的原包逐字节一致", 612, "必须", "MUST", ["activity.standard_release", "activity.release_retransmission"], [597, 649]],
         ["public-fix-next-unused-beta-number-original-package-event-retained", 612, "保留原包与原始事件", 612, "保留原包与原始事件", "MUST", ["activity.standard_release"], [597, 649]],
         ["failed-revoked-published-beta-number-not-reused", 612, "失败或撤销的已发布编号不重复使用", 612, "失败或撤销的已发布编号不重复使用", "MUST", ["activity.standard_release"], [597, 649]],
         ["unpublished-development-revision-not-published-object-overwrite", 612, "不能借相同版本字符串覆盖任何已发布对象", 612, "不能", "MUST", ["activity.standard_release"], [597, 649]],

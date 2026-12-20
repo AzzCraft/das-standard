@@ -32,6 +32,9 @@
       ],
       "scope": "changed contract surfaces",
       "failureOnNoResults": true,
+      "producesArtifacts": [
+        "reports/contracts-compat.json"
+      ],
       "expectedArtifactCount": 1
     },
     {

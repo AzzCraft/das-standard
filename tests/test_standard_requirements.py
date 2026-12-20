@@ -20,6 +20,21 @@ def inputs(root=ROOT):
     return validator.load(root / 'standard_modules.json'), validator.load(root / 'migration/legacy_normative_baseline.json')
 
 
+def test_optional_actions_only_require_the_conditions_for_using_them():
+    leaves = validator.load(ROOT / 'standard_requirements.json')
+    by_name = {leaf['criterion']: leaf for leaf in leaves['editionRequirements']}
+    for name, condition, obligation in (
+        ('proven-not-executed-retry-current-authority-original-key-budget', '若继续', '新的有效授权'),
+        ('page-equivalent-existing-structure-no-extra-contract-manifest', '若采用等价结构', '最低信息'),
+        ('same-byte-mirror-retransmit-idempotent', '若重传或制作镜像', '字节一致'),
+    ):
+        leaf = by_name[name]
+        body = validator.source_fragment(ROOT, leaf['bodyRefs'][0])
+        assert leaf['strength'] == 'MUST'
+        assert validator.source_fragment(ROOT, leaf['strengthRef']) == '必须'
+        assert body.startswith(condition) and obligation in body
+
+
 def test_download_install_activation_is_a_product_event():
     leaves = validator.validate_requirements(*inputs(), ROOT)
     leaf = next(x for x in leaves['editionRequirements'] if x['criterion'] == 'download-install-activation-separate-history-not-new-adoption')
@@ -1357,6 +1372,13 @@ def test_existing_profile_duties_are_not_limited_to_security_agent():
     assert profiles['headless-pointer-link']['activation'] == {
         'op': 'all', 'args': [{'op': 'fact', 'key': 'profile.headless'},
                               {'op': 'fact', 'key': 'activity.headless_pointer_doc'}]}
+    for name in ('headless-operator-surface', 'headless-cli-api-surfaces',
+                 'headless-job-runtime-surfaces', 'headless-packet-export-surfaces'):
+        assert profiles[name]['activation'] == {
+            'op': 'any', 'args': [{'op': 'fact', 'key': 'profile.headless'},
+                                  {'op': 'fact', 'key': 'surface.headless'}]}
+    for name in ('headless-note', 'headless-no-screen-reason'):
+        assert profiles[name]['activation'] == {'op': 'fact', 'key': 'profile.headless'}
     assert profiles['ui-spec']['activation'] == {
         'op': 'any', 'args': [{'op': 'fact', 'key': 'profile.standard_ui'},
                               {'op': 'fact', 'key': 'profile.hfvi'}]}

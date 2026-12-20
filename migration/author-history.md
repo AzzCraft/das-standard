@@ -184,6 +184,29 @@ source digests below apply only to the current text.
 - `appendices/appendix-c-project-master-doc-template.md` — `353cf9b14cc11a38c845a80780d5d47eab0cfbd15a43fb38e560f54f17784368`
 - `appendices/appendix-g-ai-product-engineering-principles-addendum.md` — `65014d678cd3583a5324add75128440b178cca0ddbacd8e4a57b214931dc09b1`
 
+## 2026-12-20 · Mixed projects and verification consistency
+
+Four existing applicability conditions now include actual headless surfaces
+in mixed projects (§13.2). Under `das.core.profile.headless-`, the requirements
+for `operator-surface`, `cli-api-surfaces`, `job-runtime-surfaces` and
+`packet-export-surfaces` apply when either `profile.headless` or
+`surface.headless` is true. Only describe surfaces the project provides.
+The standalone note and the explanation for having no screens still depend
+on the headless profile. Compared with Beta1, 25 inherited semantic fields
+differ in total (12 strengths and 13 activation conditions).
+
+S10, S16 and S21 distinguish optional choices from the conditions for using
+them. Existing IDs and strengths are unchanged. The current templates clarify
+conditional references and field naming. Appendix G distinguishes confirmed
+cancellation from complete attempt evidence. The report rules also cover
+checks executed outside the plan. Normalized source digests follow.
+
+- `SPECIFICATION.md` — `7226b6f76a207b26a19641d23a9b8d5c453eff2b614b8e294ae727a2805bd357`
+- `appendices/appendix-c-project-master-doc-template.md` — `179a66a900fb62cec10c79bc9fd9f4c3fd8263542fa45c44bf8e4bf4d3393185`
+- `appendices/appendix-d-ui-spec-appendix-template.md` — `e959ee7699787d3d288cdeb7f98c5dd83f97913007b64c041a2ae12fa5e9dd5e`
+- `appendices/appendix-g-ai-product-engineering-principles-addendum.md` — `9f899035fe57afb6917cebfe56172ae1e6cf67e3f40170d9316d31977fbde426`
+- `appendices/appendix-m-doc-family-governance-and-module-doc-templates.md` — `3c63c9b126f6661d6637f198dcf47f89ce7c6bfe0320a20addb70cbed03134ae`
+
 ## Identity and generation
 
 Historical navigation unit hashes identify original 1.4 carriers. Current requirement fragments, current generated reading views and the content snapshot identify current author bytes. They serve different purposes and must not be substituted for one another. Only declared governing version/date metadata and generated tails are normalized. Current SPECIFICATION and Context Pack prefixes are rendered from the checked current authors; historical bytes do not overwrite them.

@@ -306,7 +306,32 @@ def check_ids_and_context(manifest: dict) -> None:
         if not (set(pack['clauses']) <= clauses):
             raise ValueError("standard contract check failed: set(pack['clauses']) <= clauses")
 
+def registry_by_id(registry):
+    entries = {gate["gateId"]: gate for gate in registry["gates"]}
+    if len(entries) != len(registry["gates"]):
+        raise ValueError("duplicate gateId in verify registry")
+    return entries
+
+def check_report_registry(report, registry):
+    """Check a report against its supplied registry without rewriting the original."""
+    entries = registry_by_id(registry)
+    if any(report[key] != registry[key] for key in ("repoId", "standardManifestVersion")):
+        raise ValueError("verify report and registry describe different repositories or editions")
+    gates = []
+    for gate in report["gates"]:
+        entry = entries.get(gate["gateId"])
+        if entry is None:
+            raise ValueError("unregistered gateId: " + gate["gateId"])
+        for key in ("cadence", "enforcementClass", "failureOnNoResults"):
+            if key in gate and gate[key] != entry[key]:
+                raise ValueError(f"{gate['gateId']}: {key} differs from the verify registry")
+        gates.append(dict(gate, failureOnNoResults=entry["failureOnNoResults"]))
+    Draft202012Validator(load("verify_report.schema.json"), format_checker=FormatChecker()).validate(
+        dict(report, gates=gates)
+    )
+
 def check_registry_commands(registry):
+    registry_by_id(registry)
     default = registry["defaultVerifyCommand"]
     prefix = shlex.split(default)
     if prefix not in (["./scripts/verify"], ["./scripts/verify", "--full"]):
@@ -455,6 +480,8 @@ def main() -> int:
         check_ids_and_context(manifest)
     if args.gate in {"all", "schemas"}:
         check_reference_contracts(manifest)
+        check_registry_commands(load("verify_registry.json"))
+        check_report_registry(load("verify_report.example.json"), load("verify_registry.example.json"))
         for data, schema in (
             ("standard_manifest.example.json", "standard_manifest.schema.json"),
             ("suite_version_closure.example.json", "suite_version_closure.schema.json"),

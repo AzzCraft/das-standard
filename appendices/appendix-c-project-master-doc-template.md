@@ -117,7 +117,7 @@ A branch copy of this Master Doc **MUST NOT** be marked `active` unless:
   - exact `verify` commands,
   - initial WBS (`T-###` tasks) with explicit scopes,
   - acceptance checklist.
-
+- For `headless`, link your Headless Surface Note or its declared equivalent at `[[HEADLESS_SURFACE_NOTE_PATH]]` (recommended: `docs/headless_surface_note.md`). See Appendix M.
 ##### 0.3 Normative language
 
 The keywords **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT**, **MAY** indicate requirement level (RFC 2119 / RFC 8174 style normative language).
@@ -603,9 +603,9 @@ Required notes:
 This project MUST follow the governing engineering standard’s contract rules (Docs as Software (DAS) Standard — Unified {{ENGINEERING_STANDARD_VERSION}}, §4). Reference (fill in for repo-local copies): `{{ENGINEERING_STANDARD_PATH_OR_URL}}`.
 
 - **Naming:** each contract MUST have a stable `CONTRACT_ID` (e.g., `run.manifest.v1`) and a schema version (e.g., `1.0.0`).
-- **Casing (serialized contracts):** all JSON/YAML surfaces that cross a module/repo boundary **or are persisted** MUST use `camelCase`.
-  - Internal code MAY use language‑idiomatic casing (e.g., Python `snake_case`), but MUST adapt at the boundary.
-- **Evolution:** contracts MUST follow Compatibility Mode (expand/contract; tolerant readers).
+- **Casing (serialized contracts):** DAS-owned canonical fields in persisted or exchanged contracts MUST use `camelCase`. Preserve native names in external formats and document the mapping (§13.7). Leave user content, dynamic data keys and HTTP header names unchanged.
+  - Internal code MAY use language‑idiomatic casing (e.g., Python `snake_case`), but MUST adapt at the boundary for DAS-owned canonical fields.
+- **Evolution:** contracts MUST follow Compatibility Mode. Apply the reader policy for the message type (§4.2.1 and §13.6).
 - **Documentation:** every contract used by this project MUST be listed in §5.2.
 
 Casing examples (serialized):

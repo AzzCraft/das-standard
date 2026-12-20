@@ -237,7 +237,7 @@ Cancellation requested, confirmed execution stop, and external business outcome 
 - If terminal and `runs[-1].result.status = ok` → `job.status = succeeded`
 - If terminal and `runs[-1].result.status = degraded` → `job.status = degraded`
 - If terminal and `runs[-1].result.status = error` → `job.status = failed`
-- If cancellation has actually stopped the job execution within the declared cancellation contract → `job.status = cancelled` (even if the last run result is absent); this lifecycle status does not settle an unknown external business outcome.
+- If cancellation has actually stopped the job within the declared cancellation contract, set `job.status = cancelled`. If it stopped before any attempt started, leave `runs` empty. If an attempt started but its result is missing, report incomplete evidence and reconcile the missing result. Never fabricate an attempt or its result. A stopped job does not settle an unknown external business outcome.
 
 If `runs[-1].result.status = error` but retries remain, `job.status` SHOULD remain `queued` (waiting to retry) or `running` (retry in progress), depending on the orchestrator state machine.
 

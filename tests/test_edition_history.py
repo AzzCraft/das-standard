@@ -15,10 +15,19 @@ spec = importlib.util.spec_from_file_location('history_validator', ROOT / 'tools
 validator = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(validator)
 
-# Reviewed Q03 corrections and the explicit DEC05 candidate revision. These literal before/after pairs are independent
+# Reviewed Q03, DEC05 and mixed-project corrections. These literal before/after pairs are independent
 # of both current catalogs and generated diffs; every other semantic field stays
 # frozen to the immutable Beta1 candidate, including IDs, ownership and scope.
 BETA2_REVIEWED_SEMANTIC_REVISIONS = {
+    **{
+        ('das.core.profile.headless-' + surface, 'activation'): (
+            {'op': 'fact', 'key': 'profile.headless'},
+            {'op': 'any', 'args': [
+                {'op': 'fact', 'key': 'profile.headless'},
+                {'op': 'fact', 'key': 'surface.headless'}]},
+        )
+        for surface in ('operator-surface', 'cli-api-surfaces', 'job-runtime-surfaces', 'packet-export-surfaces')
+    },
     ('das.architecture-modularity.domain.unjustified-boundary-merge-or-formalize', 'activation'): (
         {'op': 'all', 'args': [
             {'op': 'fact', 'key': 'activity.repo_or_sdmm_boundary'},
@@ -300,9 +309,9 @@ def test_current_clarification_and_historical_candidate_keep_distinct_meanings()
     semantic_fields = ('id', 'ownerModule', 'parentClause', 'legacyUnitId', 'strength',
                        'applicability', 'criterion', 'activation')
     assert [leaf['id'] for leaf in old['requirements']] == [leaf['id'] for leaf in new['requirements']]
-    assert len(BETA2_REVIEWED_SEMANTIC_REVISIONS) == 21
+    assert len(BETA2_REVIEWED_SEMANTIC_REVISIONS) == 25
     assert sum(field == 'strength' for _, field in BETA2_REVIEWED_SEMANTIC_REVISIONS) == 12
-    assert sum(field == 'activation' for _, field in BETA2_REVIEWED_SEMANTIC_REVISIONS) == 9
+    assert sum(field == 'activation' for _, field in BETA2_REVIEWED_SEMANTIC_REVISIONS) == 13
     checked_revisions = set()
     for historical_leaf, current_leaf in zip(old['requirements'], new['requirements'], strict=True):
         for field in semantic_fields:
@@ -398,3 +407,33 @@ def test_beta2_optional_claims_reference_their_guidance():
         assert decision in heading
     assert 'guide §17' in module
     assert all(ref in master for ref in ('guide §18', 'guide §19', 'guide §20', 'guide §§21–22'))
+
+
+def test_casing_guidance_preserves_native_fields():
+    spec = (ROOT / 'SPECIFICATION.md').read_text()
+    master = next((ROOT / 'appendices').glob('appendix-c-*.md')).read_text()
+    for section in (spec.split('#### C1 -')[1].split('#### C2 -')[0],
+                    master.split('##### 5.1 ')[1].split('Casing examples')[0]):
+        assert 'DAS-owned' in section and 'camelCase' in section
+        assert '§13.7' in section and 'native' in section and 'user' in section
+
+
+def test_templates_prompt_for_conditional_requirements():
+    def appendix(letter):
+        return next((ROOT / 'appendices').glob(f'appendix-{letter}-*.md')).read_text()
+
+    readiness = appendix('c').split('##### 0.2 ')[1].split('##### 0.3 ')[0]
+    assert 'headless' in readiness and 'Headless Surface Note' in readiness
+    assert 'docs/headless_surface_note.md' in readiness and 'equivalent' in readiness
+    module = appendix('m').split('## Appendix M Module Doc Template')[1].split('### Public entrypoints')[0]
+    assert 'Interaction profile' in module and 'worker' in module and 'service' in module
+    assert 'headless' in module and 'not applicable' in module
+    screen = appendix('d').split('#### 4. Per-screen specification')[1].split('**Entry points**')[0]
+    assert 'HFVI' in screen and 'VIS Scene IDs' in screen and 'Appendix K' in screen
+
+
+def test_cancellation_does_not_create_or_complete_a_missing_result():
+    appendix = next((ROOT / 'appendices').glob('appendix-g-*.md')).read_text()
+    mapping = appendix.split('**Terminal status mapping (recommended)**')[1].split('**Error and diagnostics')[0]
+    assert 'before any attempt started' in mapping and 'incomplete evidence' in mapping
+    assert 'even if the last run result is absent' not in mapping

@@ -265,6 +265,22 @@
         }
       ]
     },
+    "missingRequiredArtifacts": {
+      "properties": {
+        "failureOnNoResults": { "const": true },
+        "artifactCount": { "const": 0 }
+      },
+      "required": ["failureOnNoResults", "artifactCount"],
+      "anyOf": [
+        { "properties": { "expected": { "const": true } } },
+        {
+          "properties": {
+            "executed": { "const": true },
+            "enforcementClass": { "enum": ["blocking", "source_of_truth"] }
+          }
+        }
+      ]
+    },
     "gateResult": {
       "type": "object",
       "additionalProperties": false,
@@ -279,7 +295,8 @@
       ],
       "properties": {
         "gateId": {
-          "type": "string"
+          "type": "string",
+          "pattern": "\\S"
         },
         "cadence": {
           "enum": [
@@ -358,26 +375,8 @@
         },
         {
           "if": {
-            "properties": {
-              "expected": {
-                "const": true
-              },
-              "executed": {
-                "const": true
-              },
-              "failureOnNoResults": {
-                "const": true
-              },
-              "artifactCount": {
-                "const": 0
-              }
-            },
-            "required": [
-              "expected",
-              "executed",
-              "failureOnNoResults",
-              "artifactCount"
-            ]
+            "$ref": "#/$defs/missingRequiredArtifacts",
+            "properties": { "executed": { "const": true } }
           },
           "then": {
             "if": {
@@ -489,24 +488,7 @@
                       }
                     },
                     {
-                      "not": {
-                        "properties": {
-                          "expected": {
-                            "const": true
-                          },
-                          "failureOnNoResults": {
-                            "const": true
-                          },
-                          "artifactCount": {
-                            "const": 0
-                          }
-                        },
-                        "required": [
-                          "expected",
-                          "failureOnNoResults",
-                          "artifactCount"
-                        ]
-                      }
+                      "not": { "$ref": "#/$defs/missingRequiredArtifacts" }
                     }
                   ]
                 }

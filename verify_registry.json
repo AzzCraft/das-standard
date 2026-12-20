@@ -35,6 +35,9 @@
       ],
       "scope": "schemas + examples + manifest",
       "failureOnNoResults": true,
+      "producesArtifacts": [
+        "standard_manifest.json"
+      ],
       "expectedArtifactCount": 1
     },
     {
@@ -66,6 +69,9 @@
       ],
       "scope": "compatibility release evidence",
       "failureOnNoResults": true,
+      "producesArtifacts": [
+        "release/release_report.json"
+      ],
       "expectedArtifactCount": 1
     }
   ]

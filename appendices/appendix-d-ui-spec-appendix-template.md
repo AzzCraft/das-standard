@@ -113,9 +113,9 @@ flowchart TD
 
 ##### UI-001 — `{{SCREEN_NAME}}`
 
-**Purpose / user value**  
-`{{WHAT_USER_IS_DOING_HERE}}`
+**Purpose / user value** `{{WHAT_USER_IS_DOING_HERE}}`
 
+For a screen with an HFVI surface, reference the relevant VIS Scene IDs from Appendix K (§6.8.2).
 **AI interaction mode**  
 `{{static|streaming|async_job|optimistic}}`
 - Streaming contract (if applicable): `STREAM-###`

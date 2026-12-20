@@ -73,7 +73,7 @@ This appendix defines minimal, machine-checkable templates for the governed docu
 - **Parent Master Doc:** <repo-relative canonical Master Doc path>
 - **Doc family role:** module_doc
 - **Module kind:** <package|library|worker|service|infra_module|tooling_module|generator|policy_pack|other>
-
+- **Interaction profile:** For a worker or service, specify `headless` if it has no primary user interface. Otherwise specify the applicable project profile. For a pure library or package, state “not applicable” outside the profile enum when appropriate (§9.4).
 ### Public entrypoints
 
 <public commands, APIs, events, or imported interfaces> (for reuse or replacement, see guide §17: artifact, environment, consumer, build/startup/runtime scope, compatibility, in-flight work, failure, cleanup and evidence)

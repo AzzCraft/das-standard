@@ -474,12 +474,13 @@ def test_report_pass_needs_a_real_expected_result(outcome):
 
 
 @pytest.mark.parametrize("enforcement", ["blocking", "source_of_truth"])
-def test_report_missing_required_artifacts_needs_explicit_failure(enforcement):
+@pytest.mark.parametrize("expected", [True, False])
+def test_report_missing_required_artifacts_needs_explicit_failure(enforcement, expected):
     report = validator.load("verify_report.example.json")
     check = Draft202012Validator(validator.load("verify_report.schema.json")).validate
     gate = report["gates"][0]
     report.update(overallOutcome="fail", gates=[gate])
-    gate.update(enforcementClass=enforcement, failureOnNoResults=True, artifactCount=0)
+    gate.update(expected=expected, enforcementClass=enforcement, failureOnNoResults=True, artifactCount=0)
     for outcome in ("pass", "skipped", "not_run"):
         gate["outcome"] = outcome
         with pytest.raises(ValidationError):
@@ -487,10 +488,56 @@ def test_report_missing_required_artifacts_needs_explicit_failure(enforcement):
     for outcome in ("fail", "error"):
         gate["outcome"] = outcome
         check(report)
+        with pytest.raises(ValidationError):
+            check(dict(report, overallOutcome="pass"))
     gate.update(executed=False, outcome="not_run")
     check(report)
     gate.update(executed=True, outcome="pass", artifactCount=1)
     check(report)
+    check(dict(report, overallOutcome="pass"))
+
+
+def test_report_uses_registered_artifact_policy_when_omitted():
+    registry = validator.load("verify_registry.example.json")
+    report = validator.load("verify_report.example.json")
+    report["overallOutcome"] = "pass"
+    docs, contracts = report["gates"]
+    del docs["failureOnNoResults"]
+    del contracts["failureOnNoResults"]
+    contracts.update(executed=True, expected=False, outcome="pass")
+    with pytest.raises(ValidationError):
+        validator.check_report_registry(report, registry)
+    contracts["failureOnNoResults"] = False
+    with pytest.raises(ValueError, match="failureOnNoResults"):
+        validator.check_report_registry(report, registry)
+    del contracts["failureOnNoResults"]
+    contracts["artifactCount"] = 1
+    validator.check_report_registry(report, registry)
+    assert "failureOnNoResults" not in docs and "failureOnNoResults" not in contracts
+
+
+def test_registry_requires_usable_identifiers_commands_and_artifact_declarations():
+    registry = validator.load("verify_registry.json")
+    check = Draft202012Validator(validator.load("verify_registry.schema.json")).validate
+    check(registry)
+    for field in ("gateId", "command"):
+        for value in ("", " \t "):
+            with pytest.raises(ValidationError):
+                check(dict(registry, gates=[dict(registry["gates"][0], **{field: value})]))
+    for gate in registry["gates"]:
+        for path in gate["producesArtifacts"]:
+            assert (ROOT / path).is_file()
+        for artifacts in (None, [], [" "]):
+            sample = dict(gate)
+            if artifacts is None:
+                del sample["producesArtifacts"]
+            else:
+                sample["producesArtifacts"] = artifacts
+            with pytest.raises(ValidationError):
+                check(dict(registry, gates=[sample]))
+    registry["gates"][1]["gateId"] = registry["gates"][0]["gateId"]
+    with pytest.raises(ValueError, match="duplicate gateId"):
+        validator.check_registry_commands(registry)
 
 
 def test_four_repo_contract_boundaries():

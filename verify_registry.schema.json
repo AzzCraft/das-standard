@@ -40,7 +40,8 @@
       ]
     },
     "defaultVerifyCommand": {
-      "type": "string"
+      "type": "string",
+      "pattern": "\\S"
     },
     "gates": {
       "type": "array",
@@ -64,9 +65,23 @@
         "owners",
         "scope"
       ],
+      "if": {
+        "anyOf": [
+          { "properties": { "failureOnNoResults": { "const": true } } },
+          {
+            "required": ["expectedArtifactCount"],
+            "properties": { "expectedArtifactCount": { "minimum": 1 } }
+          }
+        ]
+      },
+      "then": {
+        "required": ["producesArtifacts"],
+        "properties": { "producesArtifacts": { "minItems": 1 } }
+      },
       "properties": {
         "gateId": {
-          "type": "string"
+          "type": "string",
+          "pattern": "\\S"
         },
         "kind": {
           "enum": [
@@ -104,7 +119,8 @@
           "type": "string"
         },
         "command": {
-          "type": "string"
+          "type": "string",
+          "pattern": "\\S"
         },
         "owners": {
           "type": "array",
@@ -124,7 +140,8 @@
         "producesArtifacts": {
           "type": "array",
           "items": {
-            "type": "string"
+            "type": "string",
+            "pattern": "\\S"
           }
         },
         "expectedArtifactCount": {

@@ -41,27 +41,29 @@ LEGACY_BASELINE_SHA256 = 'd0c337fd2dc69b9343b6ddc500b0c4209947dca5288f3b6a017662
 BETA1_CONTENT_SHA256 = '7cd12a2d23ba3003fc6ac2692ccbd5363e174861077d13b0bf7ecad98181c2b3'
 ORIGINAL_GAME_SHA256 = '76f8033130bf0d8ec4a8782640aca97438f30a461ffe5a72e048fe25f294b362'
 REVIEWED_CURRENT_BODIES = {
+    'DAS_STANDARD_CONTEXT_PACK.md':
+        '4c7cfcf05bb5c682640fe844b3cc9899e8f6c14ff704fc8d65be0f4ebf5191c6',
     'appendices/appendix-m-doc-family-governance-and-module-doc-templates.md':
-        '99adda2559a80c8985af762570a373a8b0ed1f5a16a9c35981df7228bea4d414',
+        '075d18351f28c537c9f8267ef0d2a6bcf73c1b5d67b21cc3d2e2a6b243a5a0eb',
     'appendices/appendix-i-ddd-playbook.md':
         '249011de85d41f1d45345dbb77063187132bd976689a4f46ac2c0abacaab546d',
     # Explicit Beta2 revisions reviewed in migration/author-history.md; frozen history is unchanged.
     'DAS_DEPLOYMENT_ADDENDUM.md':
-        '431d5879d11d5a08d2e4e2ca9a786b3574ef0af8fbb5da763d52df97257a0887',
+        'b36fd1111a25eccbe85a59826bb6431c47c49578f7f190c87e3eecd1bd1fa09c',
     'DAS_GOVERNANCE_COLLABORATION.md':
         '2b80175929e71586f3a0c46a139a383e7b3bdb93c1f27f1e3a1f3e977b09431b',
     'SPECIFICATION.md':
-        '1abdc619a71c19992c7fbf700d1ad904937458b2576510ba4b781138aa631ec3',
+        'c009bc4d6f94c71abe0fda2079d810a2c0dc0945c3e25f257149628cd198d5ea',
     'appendices/appendix-c-project-master-doc-template.md':
-        '586d0e23cad8d9ef104dc3505836d8083aa80478eeeb0d2cede81097f583a06e',
+        '69cc22bc30b3eed9543df427379e19c56101a8bc5e7c738952dd86ceb0fc0356',
     'appendices/appendix-d-ui-spec-appendix-template.md':
-        'af3afed9c0d1391f81ab0f2c5046d2f2c504e78ac66b284771ee52e8b4382c26',
+        'f0506820b8ad7d4f8322f6a74ca05a4cddb3d1389fdca9b679e6c78dca5af1c9',
     'appendices/appendix-e-multi-repo-contract-driven-standard.md':
-        '69eb7f9c746d22690d1c955babdd0c54b8628d4c9d8370fd03d7235ae4d1666c',
+        'be9d58dc23386074dc42d7fff6c55cdf7c0fb545cc65dd97961ec559ebea0a33',
     'appendices/appendix-g-ai-product-engineering-principles-addendum.md':
-        '9f899035fe57afb6917cebfe56172ae1e6cf67e3f40170d9316d31977fbde426',
+        '93f1571329f6b55e471e8924df2cd57c06549854606d645b863c60421436af35',
     'appendices/appendix-h-ui-design-review-checklist.md':
-        '6fc10845763fb406bfca2b6496d471febcb8673f673fbd3a43d20b18862544db',
+        '9395bfd084083d94a3d2e3cc6d9d61741d6bd6711a80a2ffea3eb47b291dea8a',
     'appendices/appendix-j-bdd-scenarios-verification-playbook.md':
         '83b6cedd5bbe10e87c353da2b33311a079cc009c79111cdc9b7e19b03494cb75',
     'appendices/appendix-k-hfvi-vis-template.md':
@@ -675,7 +677,7 @@ DOCUMENTATION_LEAVES += (
     *[('ui-spec-' + name, '0108', line, phrase, 'MUST', ('activity.user_facing_ui',) + extra)
       for name, line, phrase, extra in (
           ('appendix', 1521, 'UI Spec Appendix', ()),
-          ('screen-route-ids', 1523, 'stable Screen IDs and Route IDs', ()),
+          ('screen-route-ids', 1523, 'stable Screen IDs and Route IDs where routing exists (every screen needs a Screen ID)', ()),
           ('standard-states', 1524, 'Loading/Empty/Ready/Error/Permission', ()),
           ('ai-states', 1524, 'Thinking/Streaming/Repair', ('ui.ai_states_applicable',)),
           ('traceability', 1525, 'workflow-to-screen-to-contract traceability', ()),
@@ -2021,11 +2023,11 @@ PLAYBOOKS = (
             ('critical-error', 24, 'Error', 'MUST', ('activity.critical_ui_screen',)),
             ('critical-permission', 24, 'Permission', 'MUST', ('activity.critical_ui_screen',)),
             ('critical-state-components', 24, 'consistent components', 'MUST', ('activity.critical_ui_screen',)),
-            ('ai-loading-thinking', 25, 'distinguish Loading vs Thinking', 'MUST', ('activity.ai_ui_flow',)),
-            ('ai-streaming-state', 25, 'Streaming', 'MUST', ('activity.ai_ui_flow',)),
-            ('ai-repairing-state', 25, 'Repairing', 'MUST', ('activity.ai_ui_flow',)),
-            ('ai-confirmation-state', 25, 'Needs-confirmation', 'MUST', ('activity.ai_ui_flow',)),
-            ('ai-cancel-retry', 25, 'provide cancel/retry', 'MUST', ('activity.ai_ui_flow',)),
+            ('ai-loading-thinking', 25, 'distinguish Loading vs Thinking', 'MUST', ('activity.ai_ui_flow', 'pipeline.compute_bound')),
+            ('ai-streaming-state', 25, 'Streaming', 'MUST', ('activity.ai_ui_flow', 'activity.ui_stream_screen')),
+            ('ai-repairing-state', 25, 'Repairing', 'MUST', ('activity.ai_ui_flow', 'ui.minimal_fix_available')),
+            ('ai-confirmation-state', 25, 'Needs-confirmation', 'MUST', ('activity.ai_ui_flow', 'ui.confirmation_required')),
+            ('ai-cancel-retry', 25, 'provide appropriate recovery controls', 'MUST', ('activity.ai_ui_flow', 'ui.meaningful_failure_recovery')),
             ('form-required-markers', 27, 'Required fields are marked', 'SHOULD', ('activity.ui_form',)),
             ('form-inline-errors', 27, 'inline errors near fields', 'SHOULD', ('activity.ui_form',)),
             ('form-clear-copy', 27, 'clear validation copy', 'SHOULD', ('activity.ui_form',)),
@@ -2044,7 +2046,7 @@ PLAYBOOKS = (
             ('dashboard-totals', 33, 'totals are correct and non-misleading', 'MUST', ('activity.ui_dashboard',)),
             ('synthetic-review-data', 34, 'synthetic data', 'SHOULD', ('activity.ui_review_artifacts',)),
             ('review-edge-cases', 34, 'cover edge cases', 'SHOULD', ('activity.ui_review_artifacts',)),
-            ('critical-stable-selectors', 35, 'stable `data-testid` selectors', 'MUST', ('activity.critical_ui_interaction',)),
+            ('critical-stable-selectors', 35, 'stable test selectors', 'MUST', ('activity.critical_ui_interaction',)),
             ('screen-design-frames', 36, 'map to named frames or stable locations in an approved, version-pinned alternative design baseline', 'SHOULD', ()),
             ('critical-visual-baselines', 38, 'Critical screens have baseline screenshots', 'SHOULD', ('activity.critical_ui_screen',)),
             ('critical-visual-drift', 38, 'protected from accidental drift', 'SHOULD', ('activity.critical_ui_screen',)),
@@ -2806,7 +2808,7 @@ PLAYBOOKS += (
         ('breaking-migration-record-consumer-upgrade', 'legacy-guide-c-breaking-migration-record', 862, 'Consumer upgrade plan', 'MUST', {'op': 'all', 'args': [{'op': 'fact', 'key': 'activity.project_master_doc_template'}, {'op': 'any', 'args': [{'op': 'fact', 'key': 'activity.document_activation'}, {'op': 'fact', 'key': 'activity.active_master_doc_update'}]}, {'op': 'fact', 'key': 'change.breaking_contract'}]}, [852, 862], [858, 'required when breaking changes exist']),
     )),
     ('das.interaction.standard-ui', 'ui', '', (
-        ('required-screen-controls-record', 'legacy-guide-d-controls-record', 153, 'Element | Selector (test id) | Interaction | Validation | System effect | Contracts | Notes', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.ui_control'}]}, [151, 169], [151, 'required']),
+        ('required-screen-controls-record', 'legacy-guide-d-controls-record', 153, 'Element | Stable test selector | Interaction | Validation | System effect | Contracts | Notes', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.ui_control'}]}, [151, 169], [151, 'required']),
         ('citation-screen-record-contract', 'legacy-guide-d-citation-record', 174, 'Citation contract', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.citation_interaction_ui'}]}, [172, 180], [172, 'required if the screen renders citations']),
         ('citation-screen-record-rendering', 'legacy-guide-d-citation-record', 175, 'Rendering', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.citation_interaction_ui'}]}, [172, 180], [172, 'required if the screen renders citations']),
         ('citation-screen-record-marker-or-offset-rules', 'legacy-guide-d-citation-record', 176, 'if marker-based', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.citation_interaction_ui'}]}, [172, 180], [172, 'required if the screen renders citations']),

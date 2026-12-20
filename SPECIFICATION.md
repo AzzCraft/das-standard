@@ -698,7 +698,7 @@ A JobEnvelope is the canonical state/reporting object for long-running AI jobs o
 - **MUST:** A JobEnvelope MUST represent **multiple runs** when retries/fallbacks occur (`runs[]`), even if the common case is 1:1.
 - **SHOULD:** A JobEnvelope SHOULD expose overall `startedAt`/`finishedAt` as job-level timestamps (first attempt start; final attempt finish).
 
-Illustrative shape:
+This example uses abbreviated values. In [Cadence protocol v1](https://github.com/AzzCraft/cadence-oss/blob/main/cadence-protocol/examples/job_envelope.example.json), `runs[].attempt` is the attempt number. Record retry limits and backoff in the configuration identified by `profileId` and `configId` or `configHash`.
 
 ```
 {
@@ -714,9 +714,9 @@ Illustrative shape:
   "profileId": "prod@4",
   "configId": "cfg_01HZ…",
   "configHash": "sha256:…",
-  "attempt": { "count": 1, "max": 5 },
 
-  "correlation": { "requestId": "req_abc", "traceId": "trace_xyz" },
+  "correlation": {
+    "requestId": "req_abc", "traceId": "trace_xyz" },
 
   "sideEffectsMode": "dryRun",
 
@@ -1145,7 +1145,7 @@ Each feature module MUST provide:
 Each feature module SHOULD:
 
 - include a feature “contract map” that lists backend routes/job types it depends on,
-- define stable test selectors for critical UI interactions.
+- list the stable test selectors required for critical UI interactions (§9.3).
 
 ### 6.5 UI kit rules
 
@@ -1520,7 +1520,7 @@ Recommended minimum by doc type:
 
 If the project has a user-facing UI (web/mobile/admin), it MUST maintain a UI Spec Appendix (Appendix D) that defines:
 
-- stable Screen IDs and Route IDs,
+- stable Screen IDs and Route IDs where routing exists (every screen needs a Screen ID),
 - explicit `Loading/Empty/Ready/Error/Permission` states, plus AI-specific `Thinking/Streaming/Repair` states when applicable (see §6.7),
 - workflow-to-screen-to-contract traceability,
 - stable test selectors for critical interactions,

@@ -292,7 +292,8 @@
           "then": {
             "properties": {
               "pinValue": {
-                "pattern": "^[0-9a-f]{40}$"
+                "pattern": "^[0-9a-f]{40}$",
+                "maxLength": 40
               }
             }
           }

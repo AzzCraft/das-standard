@@ -82,8 +82,8 @@ D. [Annex D — UI Spec Appendix (reference)](#annex-d--ui-spec-appendix-referen
 - **Context Pack path** (recommended): `[[CONTEXT_PACK_PATH]]` (recommended: `docs/context-pack.md`)
 - **Doc set / sub-doc registry path** (optional): `[[DOC_SET_REGISTRY_PATH]]` (recommended: `docs/docs_index.md`)
 - **Doc ID**: `{{DOC_ID}}` (stable identifier; recommended: `MASTER-{{PROJECT_SLUG}}`)
-- **Supersedes** (optional): `[[DOC_ID@VERSION]]` (previous master doc if this doc replaces another)
-- **Superseded by** (optional): `[[DOC_ID@VERSION]]` (fill when deprecating this doc)
+- **Supersedes** (optional): `[[PREVIOUS_DOC]]` (previous master doc if this doc replaces another)
+- **Superseded by** (optional): `[[SUCCESSOR_DOC]]` (fill when deprecating this doc)
 - **Migration mapping** (optional): `[[PATH_OR_URL]]` (ID remap table / migration notes)
 - **Owner**: `{{OWNER}}` (canonical machine-check field)
 - **Governing standard**: `{{ENGINEERING_STANDARD_PATH_OR_URL}}`
@@ -215,11 +215,11 @@ The keywords **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT**, **MAY** indicat
 **Plan execution status (this branch)**
 
 - Completed:
-  - [ ] `[[ITEM]]`
+  - [ ] `[[COMPLETED_ITEM]]`
 - In progress:
-  - [ ] `[[ITEM]]`
+  - [ ] `[[IN_PROGRESS_ITEM]]`
 - Not started:
-  - [ ] `[[ITEM]]`
+  - [ ] `[[NOT_STARTED_ITEM]]`
 
 **Known drift vs baseline (MUST list all)**
 
@@ -357,11 +357,11 @@ _Add FRs below:_
 
 ##### 1.8 UX/UI requirements and design assets
 
-- **Design source of truth**: `{{DESIGN_LINK}}` (approved, version-pinned design file or alternative baseline; identify the page, frame, section or other stable location)
-- **Prototype link (recommended)**: `{{PROTOTYPE_LINK}}` (for click-through flows / interactions)
+- **Design source of truth**: `[[DESIGN_LINK]]` (approved, version-pinned design file or alternative baseline; identify the page, frame, section or other stable location)
+- **Prototype link (recommended)**: `[[PROTOTYPE_LINK]]` (for click-through flows / interactions)
 - **Design system / tokens**: `[[DESIGN_SYSTEM_LINK_OR_PATH]]`
 - **Key screens / frames** (pin to a stable location in the approved design baseline):
-  - `{{SCREEN_NAME}}`: `[[LINK]]`
+  - `[[SCREEN_NAME]]`: `[[LINK]]`
 
 - **UI Spec Appendix** (required for every applicable UI surface; a simple UI may use a short form): `[[UI_SPEC_APPENDIX_PATH_OR_URL]]` (use Appendix D template)
 
@@ -395,9 +395,9 @@ When behavior is better expressed visually (gestures, motion, transitions, compl
   - Mermaid `sequenceDiagram` for UI → API → job orchestration flows
 - Define **UI event contracts** (analytics events, client-side events, and API calls) in §5 Contracts.
 
-**Testability hooks (recommended)**
+**Testability hooks**
 
-- Provide stable UI selectors (data-testid) and a Playwright/Cypress happy-path plan.
+- Critical interactions MUST have stable test selectors (for example, `data-testid`). A Playwright or Cypress happy-path plan is recommended.
 - Add “golden” UI snapshots for key screens (baseline screenshots committed under `docs/assets/`).
 
 ---
@@ -434,15 +434,15 @@ _Add entity list:_
 
 ##### 2.3 Bounded contexts & ubiquitous language (DDD)
 
-> Define domain ownership boundaries and the shared vocabulary. A technical-only module can instead record `{{TECHNICAL_MODULE_PURPOSE_PUBLIC_INTERFACES_DEPENDENCIES}}` here without filling a fictitious context. This reduces semantic drift between UI, backend, and contracts.
+> Define domain ownership boundaries and the shared vocabulary. A technical-only module can instead record `[[TECHNICAL_MODULE_PURPOSE_PUBLIC_INTERFACES_DEPENDENCIES]]` here without filling a fictitious context. This reduces semantic drift between UI, backend, and contracts.
 
 - **Ubiquitous Language glossary** (recommended; required for non-trivial domains):
-  - Term: `{{TERM}}` — Definition: `{{DEFINITION}}` — Synonyms to avoid: `{{SYNONYMS}}` — Owner: `{{OWNER}}`
+  - Term: `[[TERM]]` — Definition: `[[DEFINITION]]` — Synonyms to avoid: `[[SYNONYMS]]` — Owner: `{{OWNER}}`
 - **Bounded contexts** (one context may span modules; one repo may contain isolated contexts):
-  - Context: `{{CONTEXT_NAME}}` — Owner: `{{CONTEXT_OWNER}}` — Implementing repos/modules: `{{IMPLEMENTATION_MAPPING}}`
-    - Owns (data + rules): `{{WHAT_IT_OWNS}}` — System of record / authorized write entry: `{{SYSTEM_OF_RECORD_AND_WRITE_ENTRY}}`
-    - Public contracts (APIs/events/schemas): `{{CONTRACT_IDS_OR_LINKS}}`; retain SDMM isolation, acyclic dependencies and no backdoor data writes.
-    - Upstream/downstream: `{{CONTEXT_MAP_RELATIONSHIP}}`; agreed Shared Kernel, if any: `{{SHARED_SCOPE_JOINT_OWNERS_CHANGE_AND_COMPATIBILITY}}`
+  - Context: `[[CONTEXT_NAME]]` — Owner: `[[CONTEXT_OWNER]]` — Implementing repos/modules: `[[IMPLEMENTATION_MAPPING]]`
+    - Owns (data + rules): `[[WHAT_IT_OWNS]]` — System of record / authorized write entry: `[[SYSTEM_OF_RECORD_AND_WRITE_ENTRY]]`
+    - Public contracts (APIs/events/schemas): `[[CONTRACT_IDS_OR_LINKS]]`; retain SDMM isolation, acyclic dependencies and no backdoor data writes.
+    - Upstream/downstream: `[[CONTEXT_MAP_RELATIONSHIP]]`; agreed Shared Kernel, if any: `[[SHARED_SCOPE_JOINT_OWNERS_CHANGE_AND_COMPATIBILITY]]`
 - **Context map** (optional; diagram/link): `[[CONTEXT_MAP]]`
 - **Anti‑corruption layers** (if integrating external/legacy systems): `[[ACL_NOTES]]`
 
@@ -466,10 +466,10 @@ _Add entity list:_
 
 ##### 3.1 Product surfaces
 
-- Web: `{{Y_OR_N}}`
-- Mobile web (H5): `{{Y_OR_N}}`
-- Admin console: `{{Y_OR_N}}`
-- Public API: `{{Y_OR_N}}`
+- Web: `{{WEB}}`
+- Mobile web (H5): `{{MOBILE_WEB}}`
+- Admin console: `{{ADMIN_CONSOLE}}`
+- Public API: `{{PUBLIC_API}}`
 
 ##### 3.2 High-level architecture (context diagram)
 
@@ -479,7 +479,7 @@ _Add entity list:_
 
 Narrative:
 
-- Users interact with `{{FRONTEND}}`.
+- Users interact with `[[FRONTEND]]`.
 - `{{BACKEND}}` is the system of record and orchestrator.
 - `{{ALGO_SERVICE}}` performs `{{RETRIEVAL/LLM/...}}` and returns validated results.
 - `{{CONTRACT_HUB}}` stores shared contracts, fixtures, identifiers, and checks.
@@ -505,7 +505,7 @@ Narrative:
 | Repo/Module | Purpose | Owner | Primary language | Canonical `verify` command |
 |---|---|---|---|---|
 | `{{CONTRACTS_REPO_OR_PKG}}` | Schemas, fixtures, identifiers | `{{TEAM}}` | `{{LANG}}` | `{{CMD}}` |
-| `{{FRONTEND_REPO_OR_PKG}}` | UI/UX | `{{TEAM}}` | `{{LANG}}` | `{{CMD}}` |
+| `[[FRONTEND_REPO_OR_PKG]]` | UI/UX (if present) | `[[TEAM]]` | `[[LANG]]` | `[[CMD]]` |
 | `{{BACKEND_REPO_OR_PKG}}` | SoR + orchestrator | `{{TEAM}}` | `{{LANG}}` | `{{CMD}}` |
 | `[[ALGO_REPO_OR_PKG]]` | AI compute | `[[TEAM]]` | `[[LANG]]` | `[[CMD]]` |
 | `[[DATA_EVALS_REPO_OR_PKG]]` | Offline datasets + evals + benchmarks (optional; recommended for AI products) | `[[TEAM]]` | `[[LANG]]` | `[[CMD]]` |
@@ -762,10 +762,10 @@ Casing examples (serialized):
 
 - Determinism tier: `{{tier0|tier1|tier2}}` and why
 - Budgets (declare hard vs soft):
-  - `time_ms`: `{{VALUE}}` (`hard|soft`)
-  - `max_external_calls`: `{{VALUE}}` (`hard|soft`)
-  - `max_tokens`: `{{VALUE}}` (`hard|soft`)
-  - `max_cost_units`: `{{VALUE}}` (`hard|soft`)
+  - `time_ms`: `{{TIME_MS}}` (`hard|soft`)
+  - `max_external_calls`: `{{MAX_EXTERNAL_CALLS}}` (`hard|soft`)
+  - `max_tokens`: `{{MAX_TOKENS}}` (`hard|soft`)
+  - `max_cost_units`: `{{MAX_COST_UNITS}}` (`hard|soft`)
 - Stages:
   1) `{{stage_id}}`: input `SCHEMA-...`, output `SCHEMA-...`, diagnostics `{{CODES}}`, budget ledger `SCHEMA-BUDGET-...`
   2) `[[stage_id]]`: ...
@@ -900,7 +900,7 @@ Casing examples (serialized):
 
 - Required verification (MUST list exact commands):
   - contracts: `{{VERIFY_CMD_CONTRACTS}}`
-  - frontend: `{{VERIFY_CMD_FRONTEND}}`
+  - frontend (if present): `[[VERIFY_CMD_FRONTEND]]`
   - backend: `{{VERIFY_CMD_BACKEND}}`
   - algo: `[[VERIFY_CMD_ALGO]]`
   - integration: `{{VERIFY_CMD_INTEGRATION}}` (plus `smoke`/`compat` if separate)
@@ -1102,12 +1102,12 @@ This Master Doc template is designed to be copied into a repo as a standalone `M
 
 If the project has user-facing UI, you MUST maintain a UI Spec Appendix using the template in **Docs as Software (DAS) Standard — Unified {{ENGINEERING_STANDARD_VERSION}}, Appendix D**.
 
-- Repo-local UI Spec Appendix path (standalone file only): `{{UI_SPEC_APPENDIX_PATH}}` (recommended: `docs/ui_spec_appendix.md`)
+- For projects with a user-facing UI, repo-local UI Spec Appendix path (standalone file only): `[[UI_SPEC_APPENDIX_PATH]]` (recommended: `docs/ui_spec_appendix.md`)
 - Standard reference (fill in): `{{ENGINEERING_STANDARD_PATH_OR_URL}}#appendix-d-ui-spec-appendix-template-v1`
   - If your doc host does not support anchors, search within the standard for `appendix-d-ui-spec-appendix-template-v1` or for the heading `Appendix D — UI Spec Appendix Template (v1)`.
 
 For a standalone UI spec (required by DASOps `create`), follow these steps. For an inline spec supported by other tooling, see §1.8.
-1) Create `{{UI_SPEC_APPENDIX_PATH}}` in the repo.
+1) Create `[[UI_SPEC_APPENDIX_PATH]]` in the repo.
 2) Copy the template from the standard’s Appendix D into that file.
 3) Link the file from §1.8. For DASOps, pass the same file with `--ui-spec`.
 

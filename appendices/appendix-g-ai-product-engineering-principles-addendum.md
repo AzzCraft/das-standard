@@ -206,7 +206,7 @@ For any externally consumed endpoint/event:
   - `status` (stable enum)
   - `createdAt` / `updatedAt`
   - attempt counters and retry/backoff metadata
-  - `profileId` / `configId` (or equivalent) identifying the runtime configuration bundle used for this job (for reproducibility and rollback)
+  - `profileId` and at least one of `configId` or `configHash`, plus `sideEffectsMode` and a `runs[].manifestRef` for each attempt (§4.4.6)
   - declared budgets and a budget consumption summary (at least the limiting budget and whether it was hard/soft)
   - references to primary input/output artifacts (IDs/URIs) rather than embedding raw sensitive content in the envelope
   - typed error/diagnostics representation (stable codes + structured fields)
@@ -838,7 +838,7 @@ retention:
 notes:
   limitations: ["known bias: ...", "coverage gap: ..."]
 ```
-
+This example uses abbreviated values. In [Cadence protocol v1](https://github.com/AzzCraft/cadence-oss/blob/main/cadence-protocol/examples/job_envelope.example.json), `runs[].attempt` is the attempt number. Record retry limits and backoff in the configuration identified by `profileId` and `configId` or `configHash`.
 ##### E2. Job envelope (illustrative fields)
 ```json
 {
@@ -855,9 +855,9 @@ notes:
   "profileId": "prod@4",
   "configId": "cfg_01HZ…",
   "configHash": "sha256:…",
-  "attempt": { "count": 1, "max": 5 },
 
-  "correlation": { "requestId": "req_abc", "traceId": "trace_xyz" },
+  "correlation": {
+    "requestId": "req_abc", "traceId": "trace_xyz" },
 
   "inputRef": {
     "rawInputId": "raw_01HZ…",
@@ -930,6 +930,6 @@ Recommended options:
 Minimum required content:
 - approved, version-pinned design source of truth reference (prototype, or the approved UI Spec / alternative design baseline allowed by S16), with a stable locator and change record; do not invent prototype/frame IDs when that source is unavailable
 - screen inventory with stable Screen IDs (`UI-###`) and route IDs (if applicable)
-- workflow→screen maps for canonical workflows (`W#`)
+- workflow→screen maps for canonical workflows that use screens. For other workflows, document the entrypoint and contracts.
 - per-screen state coverage for critical screens (loading/empty/error/permission)
 - test mapping: which `smoke-ui` / E2E scenarios cover which workflows/screens, and where CI artifacts (screenshots/traces) are stored

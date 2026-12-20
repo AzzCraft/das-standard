@@ -374,6 +374,14 @@
           }
         },
         {
+          "if": { "properties": { "outcome": { "enum": ["pass", "fail"] } } },
+          "then": { "properties": { "executed": { "const": true } } }
+        },
+        {
+          "if": { "properties": { "outcome": { "const": "not_run" } } },
+          "then": { "properties": { "executed": { "const": false } } }
+        },
+        {
           "if": {
             "$ref": "#/$defs/missingRequiredArtifacts",
             "properties": { "executed": { "const": true } }

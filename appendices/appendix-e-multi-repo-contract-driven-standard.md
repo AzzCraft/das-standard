@@ -808,7 +808,7 @@ To use AI coding efficiently across repos, each repo MUST expose a small, stable
 
 ##### 15.2 Minimal gates by repo type
 
-Each repo type SHOULD implement these gates (or a documented equivalent):
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent:
 
 - **contracts**: schema/spec validation + fixture decoding tests + reproducible codegen
 - **frontend**: lint + typecheck + tests + production build (and SHOULD include at least one browser-level `smoke-ui` scenario for critical workflows when a user-facing UI exists)

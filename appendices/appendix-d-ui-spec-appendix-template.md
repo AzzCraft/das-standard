@@ -78,7 +78,7 @@ Recommended file naming:
 
 | Screen ID | Name | Surface | AI interaction mode | Route ID | Primary workflow(s) | Feature ID(s) | Design link | Notes |
 |---|---|---|---|---|---|---|---|---|
-| `UI-001` | `{{SCREEN_NAME}}` | `web\|h5\|admin\|mobile` | `static` | `{{ROUTE_ID}}` | `W1, W3` | `F-001` | `[[APPROVED_DESIGN_LOCATION]]` | `{{NOTES}}` |
+| `UI-001` | `{{SCREEN_NAME}}` | `web\|h5\|admin\|mobile` | `{{AI_INTERACTION_MODE}}` | `[[ROUTE_ID]]` | `W1, W3` | `F-001` | `[[APPROVED_DESIGN_LOCATION]]` | `{{SCREEN_NOTES}}` |
 
 Notes:
 - **MUST:** Every Screen ID (`UI-###`) MUST correspond to a named Frame or a stable location in an approved, version-pinned alternative design baseline. Record its version/digest and locator; for example an approved UI Spec revision plus `#screen-orders`, rather than a fabricated frame ID (S16).
@@ -117,7 +117,7 @@ flowchart TD
 
 For a screen with an HFVI surface, reference the relevant VIS Scene IDs from Appendix K (§6.8.2).
 **AI interaction mode**  
-`{{static|streaming|async_job}}`
+`{{AI_INTERACTION_MODE}}`
 - Streaming contract (if applicable): `STREAM-###`
 - Citation contract (if applicable): `CIT-###` / `AnnotatedContent`
 
@@ -129,9 +129,9 @@ For a screen with an HFVI surface, reference the relevant VIS Scene IDs from App
 
 | State ID | Name | When shown | Visual reference | Acceptance notes |
 |---|---|---|---|---|
-| `S0` | Loading | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__loading.png` (example asset path)` | `{{NOTES}}` |
-| `S1` | Empty | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__empty.png` (example asset path)` | `{{NOTES}}` |
-| `S2` | Ready | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__ready.png` (example asset path)` | `{{NOTES}}` |
+| `S0` | Loading | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__loading.png` (example asset path)` | `{{LOADING_NOTES}}` |
+| `S1` | Empty | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__empty.png` (example asset path)` | `{{EMPTY_NOTES}}` |
+| `S2` | Ready | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__ready.png` (example asset path)` | `{{READY_NOTES}}` |
 | `S3` | Error | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__error.png` (example asset path)` | `{{ERROR_CODE/MSG_RULES}}` |
 | `S4` | Permission denied | `{{...}}` | `[[OPTIONAL_IMAGE]]` | `{{POLICY}}` |
 
@@ -150,9 +150,9 @@ For a screen with an HFVI surface, reference the relevant VIS Scene IDs from App
 
 **Controls and interactions (required)** For an optimistic update, use the action’s Notes to describe how to roll back on failure and show a safe error (§6.7.4).
 
-| Element | Selector (test id) | Interaction | Validation | System effect | Contracts | Notes |
+| Element | Stable test selector | Interaction | Validation | System effect | Contracts | Notes |
 |---|---|---|---|---|---|---|
-| `{{BUTTON_NAME}}` | `{{data-testid}}` | click | `{{RULES}}` | `{{API/JOB/EVT}}` | `API-001` | `{{NOTES}}` |
+| `{{BUTTON_NAME}}` | `{{STABLE_SELECTOR}}` | click | `{{RULES}}` | `{{API/JOB/EVT}}` | `API-001` | `{{ACTION_NOTES}}` |
 
 **Client-side validation rules**
 - V1: `{{RULE}}` → user message: `{{COPY}}`
@@ -242,4 +242,4 @@ On failure, tests SHOULD capture:
 
 | ID | Question | Owner | Blocker? | Target date | Notes |
 |---|---|---|:---:|---|---|
-| `UIQ-001` | `{{QUESTION}}` | `{{OWNER}}` | Y/N | `{{DATE}}` | `{{NOTES}}` |
+| `UIQ-001` | `{{QUESTION}}` | `{{OWNER}}` | Y/N | `{{DATE}}` | `{{QUESTION_NOTES}}` |

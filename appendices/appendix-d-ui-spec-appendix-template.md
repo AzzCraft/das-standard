@@ -95,7 +95,7 @@ Notes:
 
 | Step | User intent | Screen ID | UI action | System effect | Contracts | Success UI | Failure UI |
 |---:|---|---|---|---|---|---|---|
-| 1 | `{{INTENT}}` | `UI-001` | `{{CLICK/TYPE/...}}` | `{{API call / job create}}` | `API-001, ID-003` | `{{UI_STATE}}` | `{{UI_STATE}}` |
+| 1 | `{{INTENT}}` | `UI-001` | `{{CLICK/TYPE/...}}` | `{{API call / job create}}` | `API-001, ID-003` | `{{SUCCESS_UI}}` | `{{FAILURE_UI}}` |
 
 Optional diagram (Mermaid flowchart):
 
@@ -129,11 +129,11 @@ For a screen with an HFVI surface, reference the relevant VIS Scene IDs from App
 
 | State ID | Name | When shown | Visual reference | Acceptance notes |
 |---|---|---|---|---|
-| `S0` | Loading | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__loading.png` (example asset path)` | `{{LOADING_NOTES}}` |
-| `S1` | Empty | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__empty.png` (example asset path)` | `{{EMPTY_NOTES}}` |
-| `S2` | Ready | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__ready.png` (example asset path)` | `{{READY_NOTES}}` |
-| `S3` | Error | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__error.png` (example asset path)` | `{{ERROR_CODE/MSG_RULES}}` |
-| `S4` | Permission denied | `{{...}}` | `[[OPTIONAL_IMAGE]]` | `{{POLICY}}` |
+| `S0` | Loading | `{{LOADING_WHEN}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__loading.png` (example asset path)` | `{{LOADING_NOTES}}` |
+| `S1` | Empty | `{{EMPTY_WHEN}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__empty.png` (example asset path)` | `{{EMPTY_NOTES}}` |
+| `S2` | Ready | `{{READY_WHEN}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__ready.png` (example asset path)` | `{{READY_NOTES}}` |
+| `S3` | Error | `{{ERROR_WHEN}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__error.png` (example asset path)` | `{{ERROR_CODE/MSG_RULES}}` |
+| `S4` | Permission denied | `{{PERMISSION_DENIED_WHEN}}` | `[[PERMISSION_IMAGE]]` | `{{POLICY}}` |
 
 
 **AI-native states (required if this screen includes AI interaction)**
@@ -144,28 +144,28 @@ For a screen with an HFVI surface, reference the relevant VIS Scene IDs from App
 |---|---|---|---|---|
 | `A0` | Thinking / Working | backend is compute-bound (RAG/tool calls/composition) | ``assets/ui/{{YYYYMMDD}}/UI-001__thinking.png` (example asset path)` | MUST be distinct from simple network loading |
 | `A1` | Streaming | partial output is arriving | ``assets/ui/{{YYYYMMDD}}/UI-001__streaming.png` (example asset path)` | Define append vs replace behavior + scroll anchoring |
-| `A2` | Repairing | system is attempting an automated fix after a recoverable failure | `[[OPTIONAL_IMAGE]]` | Must be cancellable; show what is being fixed |
-| `A3` | Needs confirmation | AI proposes an action that requires user confirmation | `[[OPTIONAL_IMAGE]]` | Must show object identity + impact; safe default is “Cancel” |
-| `A4` | Cancelled | user/system cancelled generation | `[[OPTIONAL_IMAGE]]` | Provide retry/regenerate affordance |
+| `A2` | Repairing | system is attempting an automated fix after a recoverable failure | `[[REPAIR_IMAGE]]` | Must be cancellable; show what is being fixed |
+| `A3` | Needs confirmation | AI proposes an action that requires user confirmation | `[[CONFIRMATION_IMAGE]]` | Must show object identity + impact; safe default is “Cancel” |
+| `A4` | Cancelled | user/system cancelled generation | `[[CANCELLED_IMAGE]]` | Provide retry/regenerate affordance |
 
 **Controls and interactions (required)** For an optimistic update, use the action’s Notes to describe how to roll back on failure and show a safe error (§6.7.4).
 
 | Element | Stable test selector | Interaction | Validation | System effect | Contracts | Notes |
 |---|---|---|---|---|---|---|
-| `{{BUTTON_NAME}}` | `{{STABLE_SELECTOR}}` | click | `{{RULES}}` | `{{API/JOB/EVT}}` | `API-001` | `{{ACTION_NOTES}}` |
+| `{{BUTTON_NAME}}` | `{{STABLE_SELECTOR}}` | click | `{{CONTROL_VALIDATION}}` | `{{API/JOB/EVT}}` | `API-001` | `{{ACTION_NOTES}}` |
 
 **Client-side validation rules**
 - V1: `{{RULE}}` → user message: `{{COPY}}`
-- V2: `[[RULE]]`
+- V2: `[[SECOND_RULE]]`
 
 **Error mapping (user-visible)**
 - `code: {{ERROR_CODE}}` → `{{UI_BEHAVIOR}}`
-- `code: [[ERROR_CODE]]` → `[[...]]`
+- `code: [[SECOND_ERROR_CODE]]` → `[[SECOND_ERROR_BEHAVIOR]]`
 
 **Loading / progress / cancellation**
-- Loading (network latency) indicator rules: `{{RULES}}`
-- Thinking/AI processing indicator rules: `{{RULES}}` (use progress/stage summaries; distinguish from Loading)
-- Streaming: `{{YES|NO}}`. If yes, specify the `STREAM-###` contract, `append` or `replace`, scroll anchoring and how the user can stop generation (§6.7.2).
+- Loading (network latency) indicator rules: `{{LOADING_RULES}}`
+- Thinking/AI processing indicator rules: `[[THINKING_RULES]]` (use progress/stage summaries; distinguish from Loading)
+- If the AI interaction mode is `streaming`, specify the `STREAM-###` contract, `append` or `replace`, scroll anchoring and how the user can stop generation (§6.7.2).
 - Cancellation of a remote operation: `{{ALLOW|DISALLOW}}` (and why). Stopping generation is required for streams even if the remote operation cannot be cancelled. Do not assume it was undone.
 
 
@@ -175,7 +175,7 @@ For a screen with an HFVI surface, reference the relevant VIS Scene IDs from App
 - Rendering: `inline markers | footnotes | side panel`
 - Marker syntax / span rules: if marker-based, specify `markers.syntax` (default `[[ref:{refId}]]`); if offset-based, specify `offsetUnit` and rendering behavior for spans.
 - Integrity handling: UI behavior for `integrity.status = ok|partial|invalid`.
-- Interaction: `hover preview | click open panel | click open source`
+- Interaction (if supported): `hover preview | click open panel | click open source`
 - Fallback: behavior when references are missing/malformed
 - Accessibility: keyboard navigation + screen-reader labels for each reference
 
@@ -184,18 +184,18 @@ For a screen with an HFVI surface, reference the relevant VIS Scene IDs from App
 - Properties: `{{PROPERTY_SCHEMA_OR_LINK}}`
 
 **Accessibility (required)**
-- Keyboard navigation: `{{REQUIREMENTS}}`
-- Screen reader / ARIA: `{{REQUIREMENTS}}`
-- Focus management: `{{REQUIREMENTS}}`
-- Contrast / motion reduction: `{{REQUIREMENTS}}`
+- Keyboard navigation: `{{KEYBOARD_REQUIREMENTS}}`
+- Screen reader / ARIA: `{{SCREEN_READER_REQUIREMENTS}}`
+- Focus management: `{{FOCUS_REQUIREMENTS}}`
+- Contrast / motion reduction: `{{CONTRAST_AND_MOTION_REQUIREMENTS}}`
 
 **Responsiveness (required if multi-device)**
-- Breakpoints: `{{...}}`
-- Layout changes: `{{...}}`
+- Breakpoints: `[[BREAKPOINTS]]`
+- Layout changes: `[[LAYOUT_CHANGES]]`
 
 **Copywriting / i18n (if applicable)**
-- String keys: `{{...}}`
-- Localization notes: `{{...}}`
+- String keys: `[[STRING_KEYS]]`
+- Localization notes: `[[LOCALIZATION_NOTES]]`
 
 ---
 
@@ -210,8 +210,8 @@ For a screen with an HFVI surface, reference the relevant VIS Scene IDs from App
 #### 6. UX non-functional requirements (recommended)
 
 - Perceived performance targets: `{{P95_INTERACTIVE_TIME_BUDGET}}`
-- Skeleton/loading guidance: `{{...}}`
-- Offline / poor network handling: `{{...}}`
+- Skeleton/loading guidance: `{{SKELETON_GUIDANCE}}`
+- Offline / poor network handling: `{{OFFLINE_BEHAVIOR}}`
 
 ---
 
@@ -242,4 +242,4 @@ On failure, tests SHOULD capture:
 
 | ID | Question | Owner | Blocker? | Target date | Notes |
 |---|---|---|:---:|---|---|
-| `UIQ-001` | `{{QUESTION}}` | `{{OWNER}}` | Y/N | `{{DATE}}` | `{{QUESTION_NOTES}}` |
+| `UIQ-001` | `{{QUESTION}}` | `{{QUESTION_OWNER}}` | Y/N | `{{DATE}}` | `{{QUESTION_NOTES}}` |

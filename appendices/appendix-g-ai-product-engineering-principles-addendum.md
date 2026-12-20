@@ -205,7 +205,7 @@ For any externally consumed endpoint/event:
   - `schemaVersion` (or equivalent) for the job envelope
   - `status` (stable enum)
   - `createdAt` / `updatedAt`
-  - attempt counters and retry/backoff metadata
+  - `runs[].attempt` for each attempt number and a reference to the configuration that defines retry limits and backoff
   - `profileId` and at least one of `configId` or `configHash`, plus `sideEffectsMode` and a `runs[].manifestRef` for each attempt (§4.4.6)
   - declared budgets and a budget consumption summary (at least the limiting budget and whether it was hard/soft)
   - references to primary input/output artifacts (IDs/URIs) rather than embedding raw sensitive content in the envelope
@@ -227,12 +227,12 @@ Canonical structure (matches §4.4.6):
 
 - `status` (job lifecycle): `queued → running → {succeeded | degraded | failed | cancelled}`
 - `runs[]` (attempts): each run includes:
-  - `manifestRef` (pointer to RunManifest)
+  - `attempt` (attempt number) and `manifestRef` (pointer to RunManifest)
   - `result` (algorithm outcome): `PipelineResult<T>` with `status ∈ {ok | degraded | error | cancelled}`. Preserve `error` for `error` or `cancelled` (§4.4.5). A cancellation request alone does not confirm cancellation.
 
 **Terminal status mapping (recommended)**
 
-Apply this mapping **only when the declared job lifecycle is confirmed terminal**: actual execution has stopped and no further retries will be scheduled. The orchestrator MUST NOT infer terminality from `runs[-1]`, a cancellation request, or a cancellation acknowledgment alone; it MUST consider retry policy (`attempt.count` vs `attempt.max`) and confirmed execution state.
+Apply this mapping **only when the declared job lifecycle is confirmed terminal**: actual execution has stopped and no further retries will be scheduled. The orchestrator MUST NOT infer terminality from `runs[-1]`, a cancellation request, or a cancellation acknowledgment alone. It MUST consider retry policy from the referenced configuration, the actual attempts in `runs[]` and confirmed execution state.
 Cancellation requested, confirmed execution stop, and external business outcome MUST remain distinct facts. A terminal local lifecycle state MUST NOT imply that an already-issued remote action did not execute or that its unknown business outcome is settled; retain the original action/key, reservations, and reconciliation reference under S10/S13 without adding undeclared fields to closed legacy envelopes.
 - If terminal and `runs[-1].result.status = ok` → `job.status = succeeded`
 - If terminal and `runs[-1].result.status = degraded` → `job.status = degraded`

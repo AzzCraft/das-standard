@@ -84,7 +84,7 @@ D. [Annex D — UI Spec Appendix (reference)](#annex-d--ui-spec-appendix-referen
 - **Doc ID**: `{{DOC_ID}}` (stable identifier; recommended: `MASTER-{{PROJECT_SLUG}}`)
 - **Supersedes** (optional): `[[PREVIOUS_DOC]]` (previous master doc if this doc replaces another)
 - **Superseded by** (optional): `[[SUCCESSOR_DOC]]` (fill when deprecating this doc)
-- **Migration mapping** (optional): `[[PATH_OR_URL]]` (ID remap table / migration notes)
+- **Migration mapping** (optional): `[[MIGRATION_MAP]]` (ID remap table / migration notes)
 - **Owner**: `{{OWNER}}` (canonical machine-check field)
 - **Governing standard**: `{{ENGINEERING_STANDARD_PATH_OR_URL}}`
 - **Scope**: Canonical Master Doc for `{{PROJECT_NAME}}`, covering product definition, architecture, contracts, verification, and execution plan.
@@ -189,7 +189,7 @@ The keywords **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT**, **MAY** indicat
 
 | Date | Version | Author | Summary | Links (PR/ADR) |
 |---|---:|---|---|---|
-| `{{YYYY_MM_DD}}` | `{{VERSION}}` | `{{AUTHOR}}` | `Initial adoption` | `[[LINK]]` |
+| `{{YYYY_MM_DD}}` | `{{ADOPTION_VERSION}}` | `{{AUTHOR}}` | `Initial adoption` | `[[ADOPTION_LINK]]` |
 
 ##### 0.8 Decision log (ADR index, append-only)
 
@@ -197,7 +197,7 @@ The keywords **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT**, **MAY** indicat
 
 | ADR ID | Date | Decision | Owner | Status | Rationale | Consequences |
 |---|---|---|---|---|---|---|
-| `ADR-0001` | `{{YYYY_MM_DD}}` | `{{DECISION}}` | `{{OWNER}}` | `proposed/accepted/superseded` | `{{WHY}}` | `{{TRADEOFFS}}` |
+| `ADR-0001` | `{{DECISION_DATE}}` | `{{DECISION}}` | `{{ADR_OWNER}}` | `proposed/accepted/superseded` | `{{WHY}}` | `{{TRADEOFFS}}` |
 
 ##### 0.9 Branch progress tracking (required; branch-aware)
 
@@ -237,7 +237,7 @@ The keywords **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT**, **MAY** indicat
 | `Job Envelope` | Backend wrapper that tracks job orchestration status and contains the algorithm `Pipeline Result`. | `Job record` | Carries `jobId` and (once started) `runId`. |
 | `Pipeline Result` | Algorithm execution envelope (`status`, `output`, stage summaries, errors, diagnostics). | `Run result` | `status ∈ {ok,degraded,error,cancelled}`. Include `error` for `error` or `cancelled` (§4.4.5). |
 | `NormalizedError` | A normalized error object with stable `code`, `kind`, and `retryable`. | `Error code` | Used across services and persisted in envelopes. |
-| `{{TERM_1}}` | `{{DEFINITION}}` | `[[SYNONYMS]]` | `[[NOTES]]` |
+| `{{TERM_1}}` | `{{DEFINITION}}` | `[[SYNONYMS]]` | `[[TERM_NOTES]]` |
 
 ##### 0.11 Traceability index (required; keep current)
 
@@ -272,7 +272,7 @@ Optional traceability table:
 **Goals (measurable)** — Record the source, assumptions, metric window, denominator and treatment of failures or missing results. Separate business value, scope for this change and delivery order. Keep prior decisions traceable by ID.
 
 - G1: `{{METRIC_TARGET}}` (example: `answer_citation_coverage >= 0.95`)
-- G2: `[[METRIC_TARGET]]`
+- G2: `[[SECOND_METRIC_TARGET]]`
 
 **Non-goals (explicit exclusions)**
 
@@ -309,7 +309,7 @@ Optional traceability table:
 - **Failure modes**: `{{EXPECTED_USER_VISIBLE_FAILURES}}`
 - **Telemetry**: `{{EVENTS_METRICS_LOGS}}`
 
-###### Workflow W2 — `[[WORKFLOW_NAME]]`
+###### Workflow W2 — `[[SECOND_WORKFLOW_NAME]]`
 
 (Repeat)
 
@@ -319,7 +319,7 @@ Optional traceability table:
 
 | Feature ID | Name | Description | Priority | Status | Owner | Dependencies |
 |---|---|---|---|---|---|---|
-| `F-001` | `{{NAME}}` | `{{DESCRIPTION}}` | `P0/P1/P2` | `planned/in-dev/done` | `{{OWNER}}` | `[[F-...]]` |
+| `F-001` | `{{NAME}}` | `{{DESCRIPTION}}` | `P0/P1/P2` | `planned/in-dev/done` | `{{FEATURE_OWNER}}` | `[[F-...]]` |
 
 ##### 1.6 Functional requirements (testable)
 
@@ -330,20 +330,20 @@ Optional traceability table:
 - **FR-XXX**: `{{TITLE}}`
   - **Description**: `{{WHAT_MUST_HAPPEN}}`; **rule source / unresolved questions**: `[[SOURCE_REFERENCE_AND_OPEN_QUESTIONS]]`
   - **Actors**: `{{ROLES}}`
-  - **Preconditions**: `{{PRECONDITIONS}}`
+  - **Preconditions**: `{{REQUIREMENT_PRECONDITIONS}}`
   - **Main flow**: `{{MAIN_FLOW}}`
   - **Edge cases**: `{{EDGE_CASES}}`
   - **Acceptance criteria** (state the independent expected-result basis and the observed scope of each check):
-    - AC1: `Given {{...}} When {{...}} Then {{...}}`
-    - AC2: `Given {{...}} When {{...}} Then {{...}}`
+    - AC1: `Given {{AC1_GIVEN}} When {{AC1_WHEN}} Then {{AC1_THEN}}`
+    - AC2: `Given {{AC2_GIVEN}} When {{AC2_WHEN}} Then {{AC2_THEN}}`
   - **BDD scenarios** (recommended): `SCN-###` → `{{PATH_TO_FEATURE_OR_TEST}}` (see Appendix J)
-  - **Observability**: `{{EVENTS_METRICS_LOGS}}`
+  - **Observability**: `{{REQUIREMENT_TELEMETRY}}`
   - **Security/privacy**: `{{DATA_CLASSIFICATION_ACCESS_CONTROLS}}`
   - **Contracts impacted**: `{{API/JOB/SCHEMA/ID_REFERENCES}}`
 
 _Add FRs below:_
 
-- FR-001: `[[...]]`
+- FR-001: `[[ADDITIONAL_REQUIREMENT]]`
 
 ##### 1.7 Non-functional requirements (NFRs)
 
@@ -361,7 +361,7 @@ _Add FRs below:_
 - **Prototype link (recommended)**: `[[PROTOTYPE_LINK]]` (for click-through flows / interactions)
 - **Design system / tokens**: `[[DESIGN_SYSTEM_LINK_OR_PATH]]`
 - **Key screens / frames** (pin to a stable location in the approved design baseline):
-  - `[[SCREEN_NAME]]`: `[[LINK]]`
+  - `[[SCREEN_NAME]]`: `[[SCREEN_LINK]]`
 
 - **UI Spec Appendix** (required for every applicable UI surface; a simple UI may use a short form): `[[UI_SPEC_APPENDIX_PATH_OR_URL]]` (use Appendix D template)
 
@@ -437,7 +437,7 @@ _Add entity list:_
 > Define domain ownership boundaries and the shared vocabulary. A technical-only module can instead record `[[TECHNICAL_MODULE_PURPOSE_PUBLIC_INTERFACES_DEPENDENCIES]]` here without filling a fictitious context. This reduces semantic drift between UI, backend, and contracts.
 
 - **Ubiquitous Language glossary** (recommended; required for non-trivial domains):
-  - Term: `[[TERM]]` — Definition: `[[DEFINITION]]` — Synonyms to avoid: `[[SYNONYMS]]` — Owner: `{{OWNER}}`
+  - Term: `[[TERM]]` — Definition: `[[DOMAIN_DEFINITION]]` — Synonyms to avoid: `[[AVOIDED_SYNONYMS]]` — Owner: `[[DOMAIN_TERM_OWNER]]`
 - **Bounded contexts** (one context may span modules; one repo may contain isolated contexts):
   - Context: `[[CONTEXT_NAME]]` — Owner: `[[CONTEXT_OWNER]]` — Implementing repos/modules: `[[IMPLEMENTATION_MAPPING]]`
     - Owns (data + rules): `[[WHAT_IT_OWNS]]` — System of record / authorized write entry: `[[SYSTEM_OF_RECORD_AND_WRITE_ENTRY]]`
@@ -451,13 +451,13 @@ _Add entity list:_
 > If the system uses events/commands, list the canonical events/commands and their contract IDs.
 > Every event/command that crosses a boundary MUST be a first-class contract (schema + semantics + fixtures + checks).
 
-- Event: `{{EVENT_NAME}}` (`{{SCHEMA_ID}}`)
-  - Producer: `{{COMPONENT}}`
+- Event: `{{EVENT_NAME}}` (`{{EVENT_SCHEMA_ID}}`)
+  - Producer: `{{EVENT_PRODUCER}}`
   - Consumers: `{{COMPONENTS}}`
   - Compatibility window: `{{WINDOW}}`
-- Command: `{{COMMAND_NAME}}` (`{{SCHEMA_ID}}`)
-  - Issuer: `{{COMPONENT}}`
-  - Handler: `{{COMPONENT}}`
+- Command: `{{COMMAND_NAME}}` (`{{COMMAND_SCHEMA_ID}}`)
+  - Issuer: `{{COMMAND_ISSUER}}`
+  - Handler: `{{COMMAND_HANDLER}}`
 
 ---
 
@@ -475,13 +475,13 @@ _Add entity list:_
 
 > Insert a context diagram image and a short narrative.
 
-`assets/{{YYYYMMDD}}/context-diagram.png` (example asset path)
+`assets/{{DIAGRAM_DATE}}/context-diagram.png` (example asset path)
 
 Narrative:
 
-- Users interact with `[[FRONTEND]]`.
+- If a frontend exists, users interact with `[[FRONTEND]]`.
 - `{{BACKEND}}` is the system of record and orchestrator.
-- `{{ALGO_SERVICE}}` performs `{{RETRIEVAL/LLM/...}}` and returns validated results.
+- If present, `[[ALGO_SERVICE]]` performs `[[RETRIEVAL/LLM/...]]` and returns validated results.
 - `{{CONTRACT_HUB}}` stores shared contracts, fixtures, identifiers, and checks.
 - `{{INTEGRATION_HARNESS}}` runs end-to-end smoke and compatibility tests.
 
@@ -504,12 +504,12 @@ Narrative:
 
 | Repo/Module | Purpose | Owner | Primary language | Canonical `verify` command |
 |---|---|---|---|---|
-| `{{CONTRACTS_REPO_OR_PKG}}` | Schemas, fixtures, identifiers | `{{TEAM}}` | `{{LANG}}` | `{{CMD}}` |
-| `[[FRONTEND_REPO_OR_PKG]]` | UI/UX (if present) | `[[TEAM]]` | `[[LANG]]` | `[[CMD]]` |
-| `{{BACKEND_REPO_OR_PKG}}` | SoR + orchestrator | `{{TEAM}}` | `{{LANG}}` | `{{CMD}}` |
-| `[[ALGO_REPO_OR_PKG]]` | AI compute | `[[TEAM]]` | `[[LANG]]` | `[[CMD]]` |
-| `[[DATA_EVALS_REPO_OR_PKG]]` | Offline datasets + evals + benchmarks (optional; recommended for AI products) | `[[TEAM]]` | `[[LANG]]` | `[[CMD]]` |
-| `{{INTEGRATION_REPO_OR_PKG}}` | compose + smoke + compat | `{{TEAM}}` | `{{LANG}}` | `{{CMD}}` |
+| `{{CONTRACTS_REPO_OR_PKG}}` | Schemas, fixtures, identifiers | `{{CONTRACTS_TEAM}}` | `{{CONTRACTS_LANG}}` | `{{VERIFY_CMD_CONTRACTS}}` |
+| `[[FRONTEND_REPO_OR_PKG]]` | UI/UX (if present) | `[[FRONTEND_TEAM]]` | `[[FRONTEND_LANG]]` | `[[VERIFY_CMD_FRONTEND]]` |
+| `{{BACKEND_REPO_OR_PKG}}` | SoR + orchestrator | `{{BACKEND_TEAM}}` | `{{BACKEND_LANG}}` | `{{VERIFY_CMD_BACKEND}}` |
+| `[[ALGO_REPO_OR_PKG]]` | AI compute | `[[ALGO_TEAM]]` | `[[ALGO_LANG]]` | `[[VERIFY_CMD_ALGO]]` |
+| `[[DATA_EVALS_REPO_OR_PKG]]` | Offline datasets + evals + benchmarks (optional; recommended for AI products) | `[[DATA_EVALS_TEAM]]` | `[[DATA_EVALS_LANG]]` | `[[VERIFY_CMD_DATA_EVALS]]` |
+| `{{INTEGRATION_REPO_OR_PKG}}` | compose + smoke + compat | `{{INTEGRATION_TEAM}}` | `{{INTEGRATION_LANG}}` | `{{VERIFY_CMD_INTEGRATION}}` |
 
 **Verification rules (required)**
 
@@ -528,7 +528,7 @@ Narrative:
 
 | Service | Purpose | Scaling | Data stores | Notes |
 |---|---|---|---|---|
-| `{{SERVICE_NAME}}` | `{{PURPOSE}}` | `{{SCALING}}` | `{{STORES}}` | `[[NOTES]]` |
+| `{{SERVICE_NAME}}` | `{{PURPOSE}}` | `{{SCALING}}` | `{{STORES}}` | `[[SERVICE_NOTES]]` |
 
 ##### 4.3 Boundary classification (build/deploy/trust)
 
@@ -541,13 +541,13 @@ Definitions:
 - **Deploy boundary**: mixed versions can be observed (rolling deploys, caches, async jobs).
 - **Trust boundary**: inputs must be treated as untrusted (validate + sanitize + authz).
 
-**If this project does not have an `algo` repo/service**, remove any `backend -> algo` boundary row(s).
+Remove each boundary row that does not apply. Record the API IDs for an existing `frontend -> backend` boundary and the API or job IDs for an existing `backend -> algo` boundary.
 
 | Boundary | Build (Y/N) | Deploy (Y/N) | Trust (Y/N) | Contracts | Evolution mode | Notes |
 |---|---:|---:|---:|---|---|---|
-| `frontend -> backend` | `N` | `Y` | `Y` | `{{API_IDS}}` | `compat` | `{{NOTES}}` |
-| `backend -> algo` | `N` | `Y` | `Y` | `{{API/JOB_IDS}}` | `compat` | `{{NOTES}}` |
-| `backend <-> db` | `N` | `Y` | `Y` | `{{SCHEMA_IDS}}` | `expand/contract` | `{{NOTES}}` |
+| `frontend -> backend` | `N` | `Y` | `Y` | `[[API_IDS]]` | `compat` | `[[FRONTEND_BOUNDARY_NOTES]]` |
+| `backend -> algo` | `N` | `Y` | `Y` | `[[API/JOB_IDS]]` | `compat` | `[[ALGO_BOUNDARY_NOTES]]` |
+| `backend <-> db` | `N` | `Y` | `Y` | `{{SCHEMA_IDS}}` | `expand/contract` | `{{DATABASE_BOUNDARY_NOTES}}` |
 
 ##### 4.4 Environments & deployment pipeline (required for L1/L2; recommended for L0)
 
@@ -563,10 +563,10 @@ Rules:
 
 | Environment | Purpose | Data class allowed | External deps mode | Deployment method | Rollback plan | Notes |
 |---|---|---|---|---|---|---|
-| `local` | developer machine | `synthetic only` | `stubbed` | `docker compose up` | `git reset` | `[[NOTES]]` |
-| `dev` | feature testing | `masked/synthetic` | `mixed` | `CI deploy` | `redeploy` | `[[NOTES]]` |
-| `staging` | release candidate | `prod-like (masked)` | `prod-like` | `promotion` | `rollback + runbook` | `[[NOTES]]` |
-| `prod` | real users | `production` | `production` | `promotion` | `rollback + incident` | `[[NOTES]]` |
+| `local` | developer machine | `synthetic only` | `stubbed` | `docker compose up` | `git reset` | `[[LOCAL_NOTES]]` |
+| `dev` | feature testing | `masked/synthetic` | `mixed` | `CI deploy` | `redeploy` | `[[DEV_NOTES]]` |
+| `staging` | release candidate | `prod-like (masked)` | `prod-like` | `promotion` | `rollback + runbook` | `[[STAGING_NOTES]]` |
+| `prod` | real users | `production` | `production` | `promotion` | `rollback + incident` | `[[PROD_NOTES]]` |
 
 **Deployment pipeline (required for L1/L2)**
 
@@ -583,7 +583,7 @@ Rules:
 
 | Dependency/Vendor | Purpose | Contract surface | Auth | Rate limits | Data policy | SLA/SLO | Fallback / degraded mode | Owner |
 |---|---|---|---|---|---|---|---|---|
-| `{{VENDOR}}` | `{{PURPOSE}}` | `{{API_OR_SCHEMA_OR_WEBHOOK}}` | `{{METHOD}}` | `{{LIMITS}}` | `{{PII_OR_RETENTION}}` | `{{SLA}}` | `{{FALLBACK}}` | `{{TEAM}}` |
+| `{{VENDOR}}` | `{{VENDOR_PURPOSE}}` | `{{API_OR_SCHEMA_OR_WEBHOOK}}` | `{{METHOD}}` | `{{LIMITS}}` | `{{PII_OR_RETENTION}}` | `{{SLA}}` | `{{FALLBACK}}` | `{{VENDOR_OWNER}}` |
 
 Required notes:
 
@@ -622,7 +622,7 @@ Casing examples (serialized):
 
 | Contract ID | Type | Purpose | Owner | Schema ref | Semantics ref | Fixtures ref | Checks ref | Compatibility window |
 |---|---|---|---|---|---|---|---|---|
-| `API-001` | API | `{{...}}` | `{{TEAM}}` | `{{PATH_OR_ID}}` | `{{PATH}}` | `{{PATH}}` | `{{COMMAND_OR_PATH}}` | `{{WINDOW_OR_REGISTRY_LINK}}` |
+| `API-001` | API | `{{API_PURPOSE}}` | `{{API_OWNER}}` | `{{PATH_OR_ID}}` | `{{API_SEMANTICS_PATH}}` | `{{API_FIXTURES_PATH}}` | `{{COMMAND_OR_PATH}}` | `{{WINDOW_OR_REGISTRY_LINK}}` |
 
 **Semantics ref guidance (recommended):** Use a stable pointer.
 
@@ -636,7 +636,7 @@ Casing examples (serialized):
 
 | API ID | Canonical ref | Endpoint / Method | Auth | Status codes | Purpose | Request schema | Response schema | Error codes | Owner |
 |---|---|---|---|---|---|---|---|---|---|
-| `API-001` | `{{PATH_OR_URL}}` | `POST /v1/...` | `{{AUTH_SCHEME}}` | `200, 400, 401` | `{{...}}` | `SCHEMA-...` | `SCHEMA-...` | `ERR-...` | `{{TEAM}}` |
+| `API-001` | `{{PATH_OR_URL}}` | `POST /v1/...` | `{{AUTH_SCHEME}}` | `200, 400, 401` | `{{API_PURPOSE}}` | `SCHEMA-...` | `SCHEMA-...` | `ERR-...` | `{{API_OWNER}}` |
 
 > **SSOT rule:** If multiple representations exist (e.g., `contracts/api` registry, OpenAPI, and/or separate request/response schemas), you MUST declare exactly one as the authoring SSOT. All others MUST be generated (or mechanically checked) to prevent drift.
 
@@ -654,7 +654,7 @@ Casing examples (serialized):
 - job type field: `jobType` (stable enum; see §5.7)
 - status field: `status`
 - timestamps: `createdAt` and `updatedAt` (and optionally `startedAt`/`finishedAt`)
-- attempt counters + retry/backoff metadata
+- `runs[].attempt` for the attempt number. Read retry limits and backoff from the referenced configuration.
 - correlation IDs (as applicable): `requestId`, `traceId`, `runId`
 - diagnostics: stable codes + structured fields (avoid raw sensitive payload by default)
 
@@ -668,9 +668,9 @@ Casing examples (serialized):
 
 - **Contract ID(s)**: `[[STREAM-...]]`
 - Message schema(s): `[[SCHEMA-...]]`
-- Ordering guarantees: `[[...]]`
-- Backpressure policy: `[[...]]`
-- Reconnect policy: `[[...]]`
+- Ordering guarantees: `[[ORDERING_GUARANTEES]]`
+- Backpressure policy: `[[BACKPRESSURE_POLICY]]`
+- Reconnect policy: `[[RECONNECT_POLICY]]`
 
 ##### 5.6 Error taxonomy (normalized errors)
 
@@ -683,24 +683,24 @@ Casing examples (serialized):
 
 ##### 5.7 Identifier contracts
 
-> Identifiers that appear in UI, logs, dashboards, run manifests, or cross-boundary payloads are contracts.
+> Identifiers that appear in UI, logs, dashboards, run manifests, or cross-boundary payloads are contracts. Include only the identifier sets the project uses.
 
 | ID Contract | What it contains | Owner | Stability | Path |
 |---|---|---|---|---|
-| `ID-PERMISSIONS` | permission codes | `{{TEAM}}` | `stable` | `{{PATH}}` |
-| `ID-ROUTES` | route ids | `{{TEAM}}` | `stable` | `{{PATH}}` |
-| `ID-FEATURE-FLAGS` | feature flags | `{{TEAM}}` | `{{STABILITY}}` | `{{PATH}}` |
-| `ID-JOB-TYPES` | job type ids | `{{TEAM}}` | `stable` | `{{PATH}}` |
-| `ID-METRICS` | metric ids | `{{TEAM}}` | `{{STABILITY}}` | `{{PATH}}` |
-| `ID-PROMPTS` | prompt ids + versions | `{{TEAM}}` | `{{STABILITY}}` | `{{PATH}}` |
-| `ID-MODELS` | model ids + versions (for execution or generation, see guide §19) | `{{TEAM}}` | `{{STABILITY}}` | `{{PATH}}` |
+| `ID-PERMISSIONS` | permission codes | `{{PERMISSIONS_OWNER}}` | `stable` | `{{PERMISSIONS_PATH}}` |
+| `ID-ROUTES` | route ids | `{{ROUTES_OWNER}}` | `stable` | `{{ROUTES_PATH}}` |
+| `ID-FEATURE-FLAGS` | feature flags | `{{FEATURE_FLAGS_OWNER}}` | `{{FEATURE_FLAGS_STABILITY}}` | `{{FEATURE_FLAGS_PATH}}` |
+| `ID-JOB-TYPES` | job type ids | `{{JOB_TYPES_OWNER}}` | `stable` | `{{JOB_TYPES_PATH}}` |
+| `ID-METRICS` | metric ids | `{{METRICS_OWNER}}` | `{{METRICS_STABILITY}}` | `{{METRICS_PATH}}` |
+| `ID-PROMPTS` | prompt ids + versions | `[[PROMPTS_OWNER]]` | `[[PROMPTS_STABILITY]]` | `[[PROMPTS_PATH]]` |
+| `ID-MODELS` | model ids + versions (for execution or generation, see guide §19) | `[[MODELS_OWNER]]` | `[[MODELS_STABILITY]]` | `[[MODELS_PATH]]` |
 
 ##### 5.8 Golden fixtures (examples)
 
 | Fixture ID | Contract | Purpose | Path | Used by checks |
 |---|---|---|---|---|
-| `FX-001` | `API-001` | happy path request/response | `{{PATH}}` | `{{CHECKS}}` |
-| `FX-002` | `JOB-001` | representative failure | `{{PATH}}` | `{{CHECKS}}` |
+| `FX-001` | `API-001` | happy path request/response | `{{FX_001_PATH}}` | `{{FX_001_CHECKS}}` |
+| `FX-002` | `JOB-001` | representative failure | `{{FX_002_PATH}}` | `{{FX_002_CHECKS}}` |
 
 ---
 
@@ -710,9 +710,9 @@ Casing examples (serialized):
 
 | Data type | Examples | Sensitivity | Retention | Access |
 |---|---|---|---|---|
-| PII | `{{...}}` | `high` | `{{DAYS}}` | `{{ROLES}}` |
-| Raw user content | `{{audio/text/images}}` | `high` | `{{DAYS}}` | `{{ROLES}}` |
-| Derived artifacts | `{{embeddings/indexes/caches}}` | `inherits` | `{{DAYS}}` | `{{ROLES}}` |
+| PII | `{{PII_EXAMPLES}}` | `high` | `{{PII_DAYS}}` | `{{PII_ROLES}}` |
+| Raw user content | `{{audio/text/images}}` | `high` | `{{RAW_CONTENT_DAYS}}` | `{{RAW_CONTENT_ROLES}}` |
+| Derived artifacts | `{{embeddings/indexes/caches}}` | `inherits` | `{{DERIVED_ARTIFACTS_DAYS}}` | `{{DERIVED_ARTIFACTS_ROLES}}` |
 
 ##### 6.2 Storage design
 
@@ -720,15 +720,15 @@ Casing examples (serialized):
 - Primary database version: `{{DB_VERSION}}` (example: `16`)
 - Migration tooling + location: `{{MIGRATION_TOOLING}}` (example: `Prisma migrations at backend/prisma/migrations/`)
 - Migration policy (expand/contract; rollback posture): `{{DB_MIGRATION_POLICY}}` (for transfers, link one mapping, cutover and recovery record per guide §§21–22)
-- Vector database: `[[TYPE]]`
-- Object storage: `[[TYPE]]`
-- Caching: `[[TYPE]]` with key/version policy (cache keys are contracts)
+- Vector database: `[[VECTOR_DB_TYPE]]`
+- Object storage: `[[OBJECT_STORAGE_TYPE]]`
+- Caching: `[[CACHE_TYPE]]` with key/version policy (cache keys are contracts)
 
 ##### 6.3 Deletion and retention
 
 - User deletion flow: `{{WHAT_HAPPENS_TO_DERIVED_DATA}}`
-- Retention windows: `{{...}}`
-- Audit trail: `[[...]]`
+- Retention windows: `{{RETENTION_WINDOWS}}`
+- Audit trail: `[[AUDIT_TRAIL]]`
 
 ##### 6.4 Security baseline (minimum)
 
@@ -740,7 +740,7 @@ Casing examples (serialized):
 ##### 6.5 Threat model (recommended)
 
 - Threat model doc/link: `[[LINK_OR_PATH]]`
-- Trust boundaries covered: `[[LIST]]`
+- Trust boundaries covered: `[[TRUST_BOUNDARIES]]`
 - Top threats and mitigations: `[[SUMMARY]]`
 
 ---
@@ -758,7 +758,7 @@ Casing examples (serialized):
 
 > For each pipeline, define stages, contracts, budgets (hard/soft), determinism tier, and failure handling.
 
-**Pipeline P1: `{{NAME}}`**
+**Pipeline P1: `{{PIPELINE_NAME}}`**
 
 - Determinism tier: `{{tier0|tier1|tier2}}` and why
 - Budgets (declare hard vs soft):
@@ -768,29 +768,29 @@ Casing examples (serialized):
   - `max_cost_units`: `{{MAX_COST_UNITS}}` (`hard|soft`)
 - Stages:
   1) `{{stage_id}}`: input `SCHEMA-...`, output `SCHEMA-...`, diagnostics `{{CODES}}`, budget ledger `SCHEMA-BUDGET-...`
-  2) `[[stage_id]]`: ...
+  2) `[[SECOND_STAGE_ID]]`: ...
 
 **Run manifest & replay (required for production-visible outputs)**
 
 - Run manifest schema: `{{SCHEMA_RUN_MANIFEST_ID}}`
 - Must record: version fingerprints, config/profile id, budgets, determinism tier, snapshots, tool/model identifiers.
-- Replay command(s): `{{COMMANDS}}`
+- Replay command(s): `{{REPLAY_COMMANDS}}`
 
 ##### 7.3 Retrieval (RAG) design (if applicable)
 
 - Index sources: `[[docs/cases/logs]]`
-- Access control: `{{PER_TENANT_OR_PER_OWNER_RULES}}`
-- Chunking rules: `[[...]]`
-- Embedding model(s): `{{ID-MODELS_REFERENCE}}`
+- Access control: `[[PER_TENANT_OR_PER_OWNER_RULES]]`
+- Chunking rules: `[[CHUNKING_RULES]]`
+- Embedding model(s): `[[ID-MODELS_REFERENCE]]`
 - Retrieval policy: `[[top_k, filters]]`
-- Citation policy: `{{RULES_FOR_CITATIONS_AND_FAILURES}}`
+- Citation policy: `[[RULES_FOR_CITATIONS_AND_FAILURES]]`
 
 ##### 7.4 Prompting and tool policy (if applicable)
 
-- Prompt IDs: `{{ID-PROMPTS_REFERENCE}}`
-- Tool allowlist: `{{TOOLS}}`
-- Tool budgets and timeouts: `{{...}}`
-- Prompt injection mitigations: `{{RULES}}`
+- Prompt IDs: `[[ID-PROMPTS_REFERENCE]]`
+- Tool allowlist: `[[TOOLS]]`
+- Tool budgets and timeouts: `[[TOOL_BUDGETS_AND_TIMEOUTS]]`
+- Prompt injection mitigations: `[[PROMPT_INJECTION_MITIGATIONS]]`
 
 ##### 7.5 Validation and repair ladder
 
@@ -806,7 +806,7 @@ Casing examples (serialized):
 - Metrics: `{{METRICS}}` (example: faithfulness, answer_relevance, context_relevance)
 - Thresholds: `{{PASS_FAIL_OR_TIERS}}` (if acceptance relies on an AI reviewer, see guide §20 for independent references and fallback)
 - CI eval set: `{{WHERE_AND_SIZE}}`
-- Offline benchmark: `[[WHERE_AND_SIZE]]`
+- Offline benchmark: `[[BENCHMARK_LOCATION_AND_SIZE]]`
 - Report schema: `{{SCHEMA_EVAL_REPORT_ID}}`
 
 ---
@@ -818,7 +818,7 @@ Casing examples (serialized):
 - Correlation ID format: `{{FORMAT}}`
 - Must propagate: `frontend -> backend -> algo -> async callbacks`
 - Canonical field names (serialized; MUST be camelCase at boundaries): `requestId`, `traceId`, `jobId`, `runId`, `manifestHash`, `inputHash`, `profileId`, `sideEffectsMode`
-- Redaction policy: `{{NO_SECRETS_AVOID_RAW_SENSITIVE_BY_DEFAULT}}`
+- Redaction policy: `{{REDACTION_POLICY}}`
 
 ##### 8.2 Metrics and dashboards
 
@@ -830,13 +830,13 @@ Casing examples (serialized):
 
 | Operation | SLO | Alert condition | Owner |
 |---|---|---|---|
-| `{{OPERATION}}` | `{{SLO}}` | `{{CONDITION}}` | `{{OWNER}}` |
+| `{{OPERATION}}` | `{{OPERATION_SLO}}` | `{{ALERT_CONDITION}}` | `{{ALERT_OWNER}}` |
 
 ##### 8.4 Runbooks and operational readiness (recommended)
 
 - Common failure modes: `[[queue backlog, model outage, vector db latency spike, cost spike]]`
-- Runbook links: `[[PATHS]]`
-- On-call / escalation: `[[POLICY]]`
+- Runbook links: `[[RUNBOOK_PATHS]]`
+- On-call / escalation: `[[ESCALATION_POLICY]]`
 
 ---
 
@@ -846,8 +846,8 @@ Casing examples (serialized):
 
 | Phase | Duration | Scope | Exit criteria |
 |---|---|---|---|
-| Phase 1 | `{{...}}` | `{{...}}` | `{{verify + smoke + key FRs}}` |
-| Phase 2 | `[[...]]` | `[[...]]` | `[[...]]` |
+| Phase 1 | `{{PHASE_1_DURATION}}` | `{{PHASE_1_SCOPE}}` | `{{verify + smoke + key FRs}}` |
+| Phase 2 | `[[PHASE_2_DURATION]]` | `[[PHASE_2_SCOPE]]` | `[[PHASE_2_EXIT_CRITERIA]]` |
 
 ##### 9.2 Rollout strategy
 
@@ -858,8 +858,8 @@ Casing examples (serialized):
 ##### 9.3 Compatibility and migration plan (required when breaking changes exist)
 
 - Compatibility window: `{{DATES_OR_VERSIONS}}`
-- Expand/contract steps: `{{...}}`
-- Consumer upgrade plan: `{{...}}`
+- Expand/contract steps: `{{EXPAND_CONTRACT_STEPS}}`
+- Consumer upgrade plan: `{{CONSUMER_UPGRADE_PLAN}}`
 
 ---
 
@@ -869,17 +869,17 @@ Casing examples (serialized):
 
 | Risk | Impact | Likelihood | Mitigation | Owner |
 |---|---|---|---|---|
-| `{{...}}` | `{{...}}` | `{{...}}` | `{{...}}` | `{{...}}` |
+| `{{RISK}}` | `{{RISK_IMPACT}}` | `{{RISK_LIKELIHOOD}}` | `{{MITIGATION}}` | `{{RISK_OWNER}}` |
 
 ##### 10.2 Open questions (must be resolved before implementation)
 
 | Question | Blocker? (Y/N) | Owner | Target date | Notes |
 |---|---:|---|---|---|
-| `{{...}}` | `Y` | `{{...}}` | `{{...}}` | `{{...}}` |
+| `{{QUESTION}}` | `Y` | `{{QUESTION_OWNER}}` | `{{QUESTION_DUE_DATE}}` | `{{QUESTION_NOTES}}` |
 
 ##### 10.3 Assumptions (explicit)
 
-- A1: `{{...}}`
+- A1: `{{ASSUMPTION}}`
 
 ---
 
@@ -915,7 +915,7 @@ Casing examples (serialized):
 
 | Task ID | Description | Scope (paths) | Contracts touched | Tests/verify | Owner | Status |
 |---|---|---|---|---|---|---|
-| `T-001` | `{{...}}` | `{{PATHS}}` | `{{CONTRACT_IDS}}` | `{{COMMANDS}}` | `{{OWNER}}` | `planned` |
+| `T-001` | `{{TASK_DESCRIPTION}}` | `{{PATHS}}` | `{{CONTRACT_IDS}}` | `{{COMMANDS}}` | `{{TASK_OWNER}}` | `planned` |
 
 **Status vocabulary (recommended):** `planned | in_progress | blocked | partial | done`
 
@@ -1017,26 +1017,26 @@ A converted Master Doc must:
 #### Annex B — Template Snippets (copy/paste)
 
 ##### B.1 Requirement snippet
-
-- **FR-XXX**: `{{title}}`
-  - **Description**: `{{...}}`
-  - **Actors**: `{{...}}`
-  - **Preconditions**: `{{...}}`
-  - **Main flow**: `{{...}}`
-  - **Edge cases**: `{{...}}`
-  - **Acceptance criteria**:
-    - AC1: `Given {{...}} When {{...}} Then {{...}}`
-    - AC2: `Given {{...}} When {{...}} Then {{...}}`
-  - **Observability**: `{{...}}`
-  - **Security/privacy**: `{{...}}`
-  - **Contracts impacted**: `{{...}}`
-
+```markdown
+- **FR-XXX**: `{{TITLE}}`
+  - **Description**: `{{WHAT_MUST_HAPPEN}}`; **rule source / unresolved questions**: `[[SOURCE_REFERENCE_AND_OPEN_QUESTIONS]]`
+  - **Actors**: `{{ROLES}}`
+  - **Preconditions**: `{{REQUIREMENT_PRECONDITIONS}}`
+  - **Main flow**: `{{MAIN_FLOW}}`
+  - **Edge cases**: `{{EDGE_CASES}}`
+  - **Acceptance criteria** (state the independent expected-result basis and the observed scope of each check):
+    - AC1: `Given {{AC1_GIVEN}} When {{AC1_WHEN}} Then {{AC1_THEN}}`
+    - AC2: `Given {{AC2_GIVEN}} When {{AC2_WHEN}} Then {{AC2_THEN}}`
+  - **Observability**: `{{REQUIREMENT_TELEMETRY}}`
+  - **Security/privacy**: `{{DATA_CLASSIFICATION_ACCESS_CONTROLS}}`
+  - **Contracts impacted**: `{{API/JOB/SCHEMA/ID_REFERENCES}}`
+```
 ##### B.2 Task snippet (AI execution)
-
+```markdown
 | Task ID | Description | Scope (paths) | Contracts touched | Tests/verify | Owner | Status |
 |---|---|---|---|---|---|---|
-| `T-XXX` | `{{...}}` | `{{allowed dirs}}` | `{{contract IDs}}` | `{{commands}}` | `{{name}}` | `planned` |
-
+| `T-XXX` | `{{TASK_DESCRIPTION}}` | `{{PATHS}}` | `{{CONTRACT_IDS}}` | `{{COMMANDS}}` | `{{TASK_OWNER}}` | `planned` |
+```
 ##### B.3 AI prompt snippet (optional)
 
 ```text

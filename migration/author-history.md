@@ -262,6 +262,24 @@ deployment checklist and verification guide follow the relevant minimums.
 - `appendices/appendix-h-ui-design-review-checklist.md` — `9395bfd084083d94a3d2e3cc6d9d61741d6bd6711a80a2ffea3eb47b291dea8a`
 - `appendices/appendix-m-doc-family-governance-and-module-doc-templates.md` — `075d18351f28c537c9f8267ef0d2a6bcf73c1b5d67b21cc3d2e2a6b243a5a0eb`
 
+## 2026-12-20 · Beta2 document fields and UI evidence
+
+Template fields now distinguish acceptance outcomes and repository commands.
+Conditional inputs follow the documented project boundaries. Job examples and
+terminal checks use recorded attempts and the referenced configuration.
+UI review distinguishes an automatic repair from a suggested fix. Citation
+records follow rendering, with a separate condition for interactive references.
+S16 includes the required state for a deliberately faulty example in the
+existing business state precondition. The advisory error trigger stays separate.
+Compared with Beta1, 37 inherited fields differ (12 strengths and 25 activation
+conditions). This revision keeps the same IDs and strengths.
+
+- `appendices/appendix-c-project-master-doc-template.md` — `be0a56d4063b65aa370c8646f6e805c008131acd198e440105eaa4226b4d2bc4`
+- `appendices/appendix-d-ui-spec-appendix-template.md` — `af7b4ecc234e5dd0ff7beab7ceb0346d09879fa3ff56bb15ef962b0879b8184b`
+- `appendices/appendix-g-ai-product-engineering-principles-addendum.md` — `12c83f28e39d7e92250f5c97df8924aff1f24d60596aeb2c6948969bb4efc676`
+- `appendices/appendix-h-ui-design-review-checklist.md` — `13e733ed22de9d30ad131b4dd19a9ef241fc0e11cc690a7c9950845f56666b4b`
+- `modules/edition-1.5.md#s16` — `d38bed9f43306b32c8ffd84b3e4358cb6e565584c35e1429c44b8b23c66eb205`
+
 ## Identity and generation
 
 Historical navigation unit hashes identify original 1.4 carriers. Current requirement fragments, current generated reading views and the content snapshot identify current author bytes. They serve different purposes and must not be substituted for one another. Only declared governing version/date metadata and generated tails are normalized. Current SPECIFICATION and Context Pack prefixes are rendered from the checked current authors; historical bytes do not overwrite them.

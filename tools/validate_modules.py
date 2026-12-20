@@ -55,15 +55,15 @@ REVIEWED_CURRENT_BODIES = {
     'SPECIFICATION.md':
         'c009bc4d6f94c71abe0fda2079d810a2c0dc0945c3e25f257149628cd198d5ea',
     'appendices/appendix-c-project-master-doc-template.md':
-        '69cc22bc30b3eed9543df427379e19c56101a8bc5e7c738952dd86ceb0fc0356',
+        'be0a56d4063b65aa370c8646f6e805c008131acd198e440105eaa4226b4d2bc4',
     'appendices/appendix-d-ui-spec-appendix-template.md':
-        'f0506820b8ad7d4f8322f6a74ca05a4cddb3d1389fdca9b679e6c78dca5af1c9',
+        'af7b4ecc234e5dd0ff7beab7ceb0346d09879fa3ff56bb15ef962b0879b8184b',
     'appendices/appendix-e-multi-repo-contract-driven-standard.md':
         'be9d58dc23386074dc42d7fff6c55cdf7c0fb545cc65dd97961ec559ebea0a33',
     'appendices/appendix-g-ai-product-engineering-principles-addendum.md':
-        '93f1571329f6b55e471e8924df2cd57c06549854606d645b863c60421436af35',
+        '12c83f28e39d7e92250f5c97df8924aff1f24d60596aeb2c6948969bb4efc676',
     'appendices/appendix-h-ui-design-review-checklist.md':
-        '9395bfd084083d94a3d2e3cc6d9d61741d6bd6711a80a2ffea3eb47b291dea8a',
+        '13e733ed22de9d30ad131b4dd19a9ef241fc0e11cc690a7c9950845f56666b4b',
     'appendices/appendix-j-bdd-scenarios-verification-playbook.md':
         '83b6cedd5bbe10e87c353da2b33311a079cc009c79111cdc9b7e19b03494cb75',
     'appendices/appendix-k-hfvi-vis-template.md':
@@ -1444,7 +1444,7 @@ BACKEND_LEAVES = (
     ("job-schema-version", "0013", 205, "`schemaVersion`", "MUST", ("activity.backend_long_running_job",)),
     ("job-status", "0013", 206, "`status`", "MUST", ("activity.backend_long_running_job",)),
     ("job-timestamps", "0013", 207, "`createdAt` / `updatedAt`", "MUST", ("activity.backend_long_running_job",)),
-    ("job-attempt-retry-metadata", "0013", 208, "attempt counters and retry/backoff metadata", "MUST", ("activity.backend_long_running_job",)),
+    ("job-attempt-retry-metadata", "0013", 208, "`runs[].attempt` for each attempt number and a reference to the configuration that defines retry limits and backoff", "MUST", ("activity.backend_long_running_job",)),
     ("job-budget-summary", "0013", 210, "declared budgets and a budget consumption summary", "MUST", ("activity.backend_long_running_job",)),
     ("job-artifact-references", "0013", 211, "references to primary input/output artifacts", "MUST", ("activity.backend_long_running_job",)),
     ("job-typed-error", "0013", 212, "typed error/diagnostics representation", "MUST", ("activity.backend_long_running_job",)),
@@ -1457,7 +1457,7 @@ BACKEND_LEAVES = (
     ("versioned-job-hub-artifacts", "0013", 218, "stored and versioned in the contract hub", "SHOULD", ("activity.backend_long_running_job",)),
     ("full-pipeline-result-every-attempt", "0014", 224, "full algorithm **PipelineResult** for **each attempt**", "MUST", ("activity.backend_algorithm_job",)),
     ("no-last-run-only-terminality", "0015", 235, "MUST NOT infer terminality from `runs[-1]`, a cancellation request, or a cancellation acknowledgment alone", "MUST", ("activity.backend_algorithm_job",)),
-    ("retry-cancel-terminal-state", "0015", 235, "retry policy (`attempt.count` vs `attempt.max`) and confirmed execution state", "MUST", ("activity.backend_algorithm_job",)),
+    ("retry-cancel-terminal-state", "0015", 235, "retry policy from the referenced configuration, the actual attempts in `runs[]` and confirmed execution state", "MUST", ("activity.backend_algorithm_job",)),
     ("retry-state-when-attempts-remain", "0016", 242, "remain `queued`", "SHOULD", ("activity.backend_algorithm_job", "job.last_run_failed_retries_remain")),
     ("normalized-run-error", "0017", 246, "shared `NormalizedError` shape", "MUST", ("activity.backend_algorithm_job_failure",)),
     ("structured-nonfatal-diagnostics", "0017", 247, "shared `Diagnostics` shape", "SHOULD", ("activity.backend_algorithm_job_diagnostics",)),
@@ -2025,7 +2025,7 @@ PLAYBOOKS = (
             ('critical-state-components', 24, 'consistent components', 'MUST', ('activity.critical_ui_screen',)),
             ('ai-loading-thinking', 25, 'distinguish Loading vs Thinking', 'MUST', ('activity.ai_ui_flow', 'pipeline.compute_bound')),
             ('ai-streaming-state', 25, 'Streaming', 'MUST', ('activity.ai_ui_flow', 'activity.ui_stream_screen')),
-            ('ai-repairing-state', 25, 'Repairing', 'MUST', ('activity.ai_ui_flow', 'ui.minimal_fix_available')),
+            ('ai-repairing-state', 25, 'Repairing', 'MUST', ('activity.ai_ui_flow', 'ui.automatic_repair')),
             ('ai-confirmation-state', 25, 'Needs-confirmation', 'MUST', ('activity.ai_ui_flow', 'ui.confirmation_required')),
             ('ai-cancel-retry', 25, 'provide appropriate recovery controls', 'MUST', ('activity.ai_ui_flow', 'ui.meaningful_failure_recovery')),
             ('form-required-markers', 27, 'Required fields are marked', 'SHOULD', ('activity.ui_form',)),
@@ -2529,7 +2529,7 @@ PLAYBOOKS += (
         ('actual-job-envelope-minimum-status', '0028', 655, 'status', 'MUST', ('activity.project_master_doc_template', 'activity.long_running_operations'), (643, 665), (650, 'Required fields')),
         ('actual-job-envelope-minimum-created-at', '0028', 656, 'createdAt', 'MUST', ('activity.project_master_doc_template', 'activity.long_running_operations'), (643, 665), (650, 'Required fields')),
         ('actual-job-envelope-minimum-updated-at', '0028', 656, 'updatedAt', 'MUST', ('activity.project_master_doc_template', 'activity.long_running_operations'), (643, 665), (650, 'Required fields')),
-        ('actual-job-envelope-minimum-attempt-retry', '0028', 657, 'attempt counters', 'MUST', ('activity.project_master_doc_template', 'activity.long_running_operations'), (643, 665), (650, 'Required fields')),
+        ('actual-job-envelope-minimum-attempt-retry', '0028', 657, '`runs[].attempt` for the attempt number', 'MUST', ('activity.project_master_doc_template', 'activity.long_running_operations'), (643, 665), (650, 'Required fields')),
         ('actual-job-envelope-minimum-applicable-correlation', '0028', 658, 'correlation IDs (as applicable)', 'MUST', ('activity.project_master_doc_template', 'activity.long_running_operations', 'job.correlation_applicable'), (643, 665), (650, 'Required fields')),
         ('actual-job-envelope-minimum-diagnostics', '0028', 659, 'stable codes + structured fields', 'MUST', ('activity.project_master_doc_template', 'activity.long_running_operations'), (643, 665), (650, 'Required fields')),
         ('actual-job-terminal-no-regression', '0029', 663, 'Terminal states MUST NOT transition back to non-terminal states', 'MUST', ('activity.project_master_doc_template', 'activity.long_running_operations'), (643, 665), (663, 'MUST NOT')),
@@ -2809,13 +2809,13 @@ PLAYBOOKS += (
     )),
     ('das.interaction.standard-ui', 'ui', '', (
         ('required-screen-controls-record', 'legacy-guide-d-controls-record', 153, 'Element | Stable test selector | Interaction | Validation | System effect | Contracts | Notes', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.ui_control'}]}, [151, 169], [151, 'required']),
-        ('citation-screen-record-contract', 'legacy-guide-d-citation-record', 174, 'Citation contract', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.citation_interaction_ui'}]}, [172, 180], [172, 'required if the screen renders citations']),
-        ('citation-screen-record-rendering', 'legacy-guide-d-citation-record', 175, 'Rendering', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.citation_interaction_ui'}]}, [172, 180], [172, 'required if the screen renders citations']),
-        ('citation-screen-record-marker-or-offset-rules', 'legacy-guide-d-citation-record', 176, 'if marker-based', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.citation_interaction_ui'}]}, [172, 180], [172, 'required if the screen renders citations']),
-        ('citation-screen-record-integrity-behavior', 'legacy-guide-d-citation-record', 177, 'Integrity handling', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.citation_interaction_ui'}]}, [172, 180], [172, 'required if the screen renders citations']),
-        ('citation-screen-record-interaction', 'legacy-guide-d-citation-record', 178, 'Interaction', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.citation_interaction_ui'}]}, [172, 180], [172, 'required if the screen renders citations']),
-        ('citation-screen-record-fallback', 'legacy-guide-d-citation-record', 179, 'Fallback', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.citation_interaction_ui'}]}, [172, 180], [172, 'required if the screen renders citations']),
-        ('citation-screen-record-accessible-references', 'legacy-guide-d-citation-record', 180, 'keyboard navigation + screen-reader labels', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.citation_interaction_ui'}]}, [172, 180], [172, 'required if the screen renders citations']),
+        ('citation-screen-record-contract', 'legacy-guide-d-citation-record', 174, 'Citation contract', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.ui_citation_rendering'}]}, [172, 180], [172, 'required if the screen renders citations']),
+        ('citation-screen-record-rendering', 'legacy-guide-d-citation-record', 175, 'Rendering', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.ui_citation_rendering'}]}, [172, 180], [172, 'required if the screen renders citations']),
+        ('citation-screen-record-marker-or-offset-rules', 'legacy-guide-d-citation-record', 176, 'if marker-based', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.ui_citation_rendering'}]}, [172, 180], [172, 'required if the screen renders citations']),
+        ('citation-screen-record-integrity-behavior', 'legacy-guide-d-citation-record', 177, 'Integrity handling', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.ui_citation_rendering'}]}, [172, 180], [172, 'required if the screen renders citations']),
+        ('citation-screen-record-interaction', 'legacy-guide-d-citation-record', 178, 'Interaction', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.ui_citation_rendering'}, {'op': 'fact', 'key': 'activity.citation_interaction_ui'}]}, [172, 180], [172, 'required if the screen renders citations']),
+        ('citation-screen-record-fallback', 'legacy-guide-d-citation-record', 179, 'Fallback', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.ui_citation_rendering'}]}, [172, 180], [172, 'required if the screen renders citations']),
+        ('citation-screen-record-accessible-references', 'legacy-guide-d-citation-record', 180, 'keyboard navigation + screen-reader labels', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.ui_citation_rendering'}]}, [172, 180], [172, 'required if the screen renders citations']),
         ('required-accessibility-record-keyboard', 'legacy-guide-d-accessibility-record', 187, 'Keyboard navigation', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}]}, [186, 190], [186, 'required']),
         ('required-accessibility-record-aria', 'legacy-guide-d-accessibility-record', 188, 'Screen reader / ARIA', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}]}, [186, 190], [186, 'required']),
         ('required-accessibility-record-focus', 'legacy-guide-d-accessibility-record', 189, 'Focus management', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}]}, [186, 190], [186, 'required']),
@@ -3972,7 +3972,7 @@ EDITION_COMPLETION_GROUPS += (
         ["unproved-replay-boundary-disables-optimization-or-action", 443, "未能证明所需重放边界时关闭对应优化或受影响动作", 443, "关闭", "MUST", ["surface.http", "http.tls_early_data"], [423, 443]],
     )),
     dict(owner=EDITION_OWNERS[16], section=16, scope=[448, 479],
-         sha256="5cd21f10ba653c876eca8688fb30a450e41b0601848707bf226dfcaf077aaeca", rows=(
+         sha256="d38bed9f43306b32c8ffd84b3e4358cb6e565584c35e1429c44b8b23c66eb205", rows=(
         ["existing-uispec-workflow-screen-profile-references", 448, "复用 UI Spec、W#/UI 标识、interaction profile 和既有页面/工作流条目", 448, "复用 UI Spec、W#/UI 标识、interaction profile 和既有页面/工作流条目", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
         ["affected-tasks-users-surfaces-design-states-denominator-frozen", 448, "冻结受影响任务、用户/角色、支持面、设计来源或批准替代基线、状态与验收分母", 448, "冻结受影响任务、用户/角色、支持面、设计来源或批准替代基线、状态与验收分母", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
         ["scope-implementation-verification-exclusion-waiver-distinct", 448, "scope、实现、验证、excluded、waived 分开记录", 448, "scope、实现、验证、excluded、waived 分开记录", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
@@ -4003,7 +4003,7 @@ EDITION_COMPLETION_GROUPS += (
         ["no-auto-created-baseline-no-regression-claim", 477, "不能自动创建基线后宣称“没有回归”", 477, "不能", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
         ["baseline-scope-exclusion-changes-approved-before-failure-result", 477, "基线更新、范围缩减和排除项事前独立批准", 477, "基线更新、范围缩减和排除项事前独立批准", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
         ["ui-notrun-evidence-reuse-original-s12-rules", 477, "`not_run` 保持真实含义", 477, "`not_run` 保持真实含义", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
-        ["real-origin-route-object-state-and-collection-precondition", 479, "UI 断言先证明目标 origin/route、对象、当前业务状态和采集完整", 479, "UI 断言先证明目标 origin/route、对象、当前业务状态和采集完整", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
+        ["real-origin-route-object-state-and-collection-precondition", 479, "UI 断言先证明目标 origin/route、对象、当前业务状态和采集完整。指定坏样例须仍到达受测业务状态", 479, "UI 断言先证明目标 origin/route、对象、当前业务状态和采集完整", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
         ["normal-state-no-login-error-empty-shell-vacuous-pass", 479, "需要正常态的检查不能在登录页、错误壳或空页面上判通过", 479, "不能", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
         ["error-disappearance-first-trigger-and-negative-case-reachability", 479, "检查旧错误已消失前应证明对应错误确实被触发", 479, "应", "SHOULD", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],
         ["candidate-no-driver-approved-baseline-denominator-change", 479, "候选不得修改驱动、批准基线或验收分母", 479, "不得", "MUST", {"op": "any", "args": [{"op": "fact", "key": "surface.ui"}, {"op": "fact", "key": "surface.hfvi"}]}, [448, 479]],

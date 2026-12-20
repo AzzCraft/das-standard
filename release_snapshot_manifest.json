@@ -14,7 +14,7 @@
     "floating": false
   },
   "bundleDigestAlgorithm": "sha256",
-  "bundleDigest": "2c0d4a983d47e93f90c5eb1edba150369ed2bcf14ea8129abbd5c57a4d2fd8a4",
+  "bundleDigest": "fbefafe8a28d99bf1eab7e0d9c444902a00f70f275b655c00a88e5979ae3bafa",
   "artifacts": [
     {
       "path": ".github/workflows/release.yml",
@@ -114,7 +114,7 @@
     },
     {
       "path": "SPECIFICATION.md",
-      "sha256": "ea238ef52222f9b1f8753e1230945b2a9deb6c4c6f196e631dacb5c994300f31",
+      "sha256": "b05d29e288700f508a86851d973eac09a35d5021240ede912c4b0aba73949c77",
       "artifactClass": "normative",
       "required": true
     },
@@ -126,13 +126,13 @@
     },
     {
       "path": "appendices/appendix-c-project-master-doc-template.md",
-      "sha256": "69cc22bc30b3eed9543df427379e19c56101a8bc5e7c738952dd86ceb0fc0356",
+      "sha256": "be0a56d4063b65aa370c8646f6e805c008131acd198e440105eaa4226b4d2bc4",
       "artifactClass": "normative",
       "required": true
     },
     {
       "path": "appendices/appendix-d-ui-spec-appendix-template.md",
-      "sha256": "f0506820b8ad7d4f8322f6a74ca05a4cddb3d1389fdca9b679e6c78dca5af1c9",
+      "sha256": "af7b4ecc234e5dd0ff7beab7ceb0346d09879fa3ff56bb15ef962b0879b8184b",
       "artifactClass": "normative",
       "required": true
     },
@@ -150,13 +150,13 @@
     },
     {
       "path": "appendices/appendix-g-ai-product-engineering-principles-addendum.md",
-      "sha256": "93f1571329f6b55e471e8924df2cd57c06549854606d645b863c60421436af35",
+      "sha256": "12c83f28e39d7e92250f5c97df8924aff1f24d60596aeb2c6948969bb4efc676",
       "artifactClass": "normative",
       "required": true
     },
     {
       "path": "appendices/appendix-h-ui-design-review-checklist.md",
-      "sha256": "9395bfd084083d94a3d2e3cc6d9d61741d6bd6711a80a2ffea3eb47b291dea8a",
+      "sha256": "13e733ed22de9d30ad131b4dd19a9ef241fc0e11cc690a7c9950845f56666b4b",
       "artifactClass": "normative",
       "required": true
     },
@@ -504,7 +504,7 @@
     },
     {
       "path": "migration/author-history.md",
-      "sha256": "65601e54c54b3d5fef1d6cff51a783b08c9a10d833f522a69c88090af9be52c2",
+      "sha256": "c1b826561c4ad7049dd9e17f6c7376ad43542d7a7599455fb24d9c8f2efe6d33",
       "artifactClass": "supporting",
       "required": true
     },
@@ -630,7 +630,7 @@
     },
     {
       "path": "modules/edition-1.5.md",
-      "sha256": "323cce0c4dde21b0afb6831cd4dd1746102ce9044d58d6baea09aef69a42f4dd",
+      "sha256": "963e4928667998ab30cae2422b906057625072d84474a622fccc5f6a97861a42",
       "artifactClass": "normative",
       "required": true
     },
@@ -642,7 +642,7 @@
     },
     {
       "path": "modules/requirements.md",
-      "sha256": "9a653f22f6aaa0e19af551aefdd571db4f4cc123bf78913cb049e2d9cb3453e4",
+      "sha256": "1615d50171f3418b31f8447dd8a32bf017dc798404af44e1a0415b5beb973711",
       "artifactClass": "normative",
       "required": true
     },
@@ -714,7 +714,7 @@
     },
     {
       "path": "standard_requirements.json",
-      "sha256": "f1a6ce521c67e670b0ccb14d3434a14f656b2c2139cd8b6f05762df0b4045c67",
+      "sha256": "291d5f35696d482aa3495282aed60f7b21f93fa5218d2fedd345543fbf1aba6a",
       "artifactClass": "supporting",
       "required": true
     },
@@ -864,7 +864,7 @@
     },
     {
       "path": "tools/validate_modules.py",
-      "sha256": "4bdf5540052d6fc25ba0c208de6bcf30e58bc5743aae36f4af77c584d9d80b40",
+      "sha256": "975571f73b5cf86abbc187d3497037c275231ab5b9d8826c6de5edb6c267d244",
       "artifactClass": "supporting",
       "required": true
     },
@@ -900,7 +900,7 @@
     },
     {
       "path": "verify_report.schema.json",
-      "sha256": "8c81c4490bd895bffde0ccdefcf5dd021f7b94fcadc7d53b68338177f92470ba",
+      "sha256": "f85ae98f0c61b30fbc0c5726a6fbd9b9aae0fea50eae04015c26ae0b3f79c186",
       "artifactClass": "schema",
       "required": true
     }

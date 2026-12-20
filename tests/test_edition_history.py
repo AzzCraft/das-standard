@@ -25,14 +25,28 @@ def ai_review_condition(*capabilities):
                               for key in ('activity.ui_design_review', 'activity.ai_ui_flow', *capabilities)]}]}
 
 
+def citation_record_condition(*capabilities):
+    return {'op': 'all', 'args': [
+        {'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]},
+        *({'op': 'fact', 'key': key} for key in ('activity.ui_spec_doc', 'activity.ui_screen', *capabilities))]}
+
+
 BETA2_REVIEWED_SEMANTIC_REVISIONS = {
+    **{
+        ('das.interaction.standard-ui.ui.citation-screen-record-' + criterion, 'activation'): (
+            citation_record_condition('activity.citation_interaction_ui'),
+            citation_record_condition('activity.ui_citation_rendering', 'activity.citation_interaction_ui')
+            if criterion == 'interaction' else citation_record_condition('activity.ui_citation_rendering'))
+        for criterion in ('contract', 'rendering', 'marker-or-offset-rules', 'integrity-behavior',
+                          'interaction', 'fallback', 'accessible-references')
+    },
     **{
         ('das.interaction.standard-ui.review.' + criterion, 'activation'):
             (ai_review_condition(), ai_review_condition(fact))
         for criterion, fact in (
             ('ai-loading-thinking', 'pipeline.compute_bound'),
             ('ai-streaming-state', 'activity.ui_stream_screen'),
-            ('ai-repairing-state', 'ui.minimal_fix_available'),
+            ('ai-repairing-state', 'ui.automatic_repair'),
             ('ai-confirmation-state', 'ui.confirmation_required'),
             ('ai-cancel-retry', 'ui.meaningful_failure_recovery'))
     },
@@ -326,9 +340,9 @@ def test_current_clarification_and_historical_candidate_keep_distinct_meanings()
     semantic_fields = ('id', 'ownerModule', 'parentClause', 'legacyUnitId', 'strength',
                        'applicability', 'criterion', 'activation')
     assert [leaf['id'] for leaf in old['requirements']] == [leaf['id'] for leaf in new['requirements']]
-    assert len(BETA2_REVIEWED_SEMANTIC_REVISIONS) == 30
+    assert len(BETA2_REVIEWED_SEMANTIC_REVISIONS) == 37
     assert sum(field == 'strength' for _, field in BETA2_REVIEWED_SEMANTIC_REVISIONS) == 12
-    assert sum(field == 'activation' for _, field in BETA2_REVIEWED_SEMANTIC_REVISIONS) == 18
+    assert sum(field == 'activation' for _, field in BETA2_REVIEWED_SEMANTIC_REVISIONS) == 25
     checked_revisions = set()
     for historical_leaf, current_leaf in zip(old['requirements'], new['requirements'], strict=True):
         for field in semantic_fields:
@@ -569,8 +583,25 @@ def test_job_examples_keep_retry_policy_out_of_the_wire_format():
         assert 'sideEffectsMode' in job and job['runs'][0]['manifestRef']['runId']
     assert 'retry limits and backoff' in spec
     minimum = guide.split('**B8 ')[1].split('**B9 ')[0]
+    master = next((ROOT / 'appendices').glob('appendix-c-*.md')).read_text()
+    for text in (minimum, master.split('##### 5.4 ')[1].split('##### 5.5 ')[0]):
+        assert 'runs[].attempt' in text and 'configuration' in text
+    for text in (guide, (ROOT / 'modules/requirements.md').read_text()):
+        assert 'attempt.count' not in text and 'attempt.max' not in text
     for key in ('profileId', 'configId', 'configHash', 'sideEffectsMode', 'runs[].manifestRef'):
         assert key in minimum
+
+
+def test_negative_ui_case_reaches_the_target_state_even_when_error_trigger_is_advisory():
+    rows = validator.load(ROOT / 'standard_requirements.json')['editionRequirements']
+    conditions = {r['criterion']: r for r in rows if r['controlId'] == 'S16'}
+    state = conditions['real-origin-route-object-state-and-collection-precondition']
+    trigger = conditions['error-disappearance-first-trigger-and-negative-case-reachability']
+    assert state['strength'] == 'MUST' and trigger['strength'] == 'SHOULD'
+    assert any('指定坏样例须仍到达受测业务状态' in validator.source_fragment(ROOT, ref)
+               for ref in state['bodyRefs'])
+    assert '应证明对应错误确实被触发' in validator.requirement_excerpt(ROOT, trigger)
+    assert '指定坏样例' not in validator.requirement_excerpt(ROOT, trigger)
 
 
 def test_checklists_retain_the_applicable_minimums():

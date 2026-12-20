@@ -38,10 +38,12 @@
       ]
     },
     "buildRef": {
-      "type": "string"
+      "type": "string",
+      "pattern": "\\S"
     },
     "repoSha": {
-      "type": "string"
+      "type": "string",
+      "pattern": "\\S"
     },
     "verifyRegistryRef": {
       "$ref": "#/$defs/fileRef"
@@ -57,10 +59,12 @@
         ],
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "pattern": "\\S"
           },
           "version": {
-            "type": "string"
+            "type": "string",
+            "pattern": "\\S"
           }
         }
       },

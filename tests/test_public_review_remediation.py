@@ -660,6 +660,22 @@ def test_gate_outcomes_require_consistent_execution(executed, outcome):
     validator.check_report_registry(report, registry)
 
 
+@pytest.mark.parametrize("field", ["buildRef", "repoSha", "name", "version"])
+@pytest.mark.parametrize("empty", ["", " \t "])
+def test_passing_report_identifies_build_and_tools(field, empty):
+    registry = validator.load("verify_registry.example.json")
+    report = validator.load("verify_report.example.json")
+    for data in (report, registry):
+        data["standardManifestVersion"] = "1.5.0-beta.2"
+        data["gates"] = data["gates"][:1]
+    report["overallOutcome"] = "pass"
+    validator.check_report_registry(report, registry)
+    target = report if field in ("buildRef", "repoSha") else report["toolchain"][-1]
+    target[field] = empty
+    with pytest.raises(ValidationError):
+        validator.check_report_registry(report, registry)
+
+
 @pytest.mark.parametrize("kind, pin, value", [
     ("git", "tag", "latest"), ("package", "version", "latest"),
     ("container_image", "digest", "not-a-digest")])

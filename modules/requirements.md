@@ -2178,7 +2178,7 @@ Activation: `{"key":"activity.backend_long_running_job","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:201–218](#requirement-context-037)
 
-**MUST:** Long-running operations MUST be modeled as explicit jobs with a stable job envelope that includes at least: attempt counters and retry/backoff metadata
+**MUST:** Long-running operations MUST be modeled as explicit jobs with a stable job envelope that includes at least: `runs[].attempt` for each attempt number and a reference to the configuration that defines retry limits and backoff
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0013`.
 
@@ -2472,7 +2472,7 @@ Activation: `{"key":"activity.backend_algorithm_job","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:222–255](#requirement-context-038)
 
-Apply this mapping **only when the declared job lifecycle is confirmed terminal**: actual execution has stopped and no further retries will be scheduled. The orchestrator MUST NOT infer terminality from `runs[-1]`, a cancellation request, or a cancellation acknowledgment alone; it MUST consider retry policy (`attempt.count` vs `attempt.max`) and confirmed execution state.
+Apply this mapping **only when the declared job lifecycle is confirmed terminal**: actual execution has stopped and no further retries will be scheduled. The orchestrator MUST NOT infer terminality from `runs[-1]`, a cancellation request, or a cancellation acknowledgment alone. It MUST consider retry policy from the referenced configuration, the actual attempts in `runs[]` and confirmed execution state.
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0015`.
 
@@ -2752,7 +2752,7 @@ Activation: `{"key":"activity.backend_algorithm_job","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-g-ai-product-engineering-principles-addendum.md:222–255](#requirement-context-038)
 
-Apply this mapping **only when the declared job lifecycle is confirmed terminal**: actual execution has stopped and no further retries will be scheduled. The orchestrator MUST NOT infer terminality from `runs[-1]`, a cancellation request, or a cancellation acknowledgment alone; it MUST consider retry policy (`attempt.count` vs `attempt.max`) and confirmed execution state.
+Apply this mapping **only when the declared job lifecycle is confirmed terminal**: actual execution has stopped and no further retries will be scheduled. The orchestrator MUST NOT infer terminality from `runs[-1]`, a cancellation request, or a cancellation acknowledgment alone. It MUST consider retry policy from the referenced configuration, the actual attempts in `runs[]` and confirmed execution state.
 
 [Normative source](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); legacy unit: `legacy-text-38706f1d-0015`.
 
@@ -13380,7 +13380,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:643–665](#requirement-context-264), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Required fields** (MUST match casing policy in §5.1). Apply the minimum in the standard’s §4.4.6, including `profileId`, either `configId` or `configHash`, `sideEffectsMode` and a `runs[].manifestRef` for each attempt. Keep each retry’s own reference. attempt counters + retry/backoff metadata
+**Required fields** (MUST match casing policy in §5.1). Apply the minimum in the standard’s §4.4.6, including `profileId`, either `configId` or `configHash`, `sideEffectsMode` and a `runs[].manifestRef` for each attempt. Keep each retry’s own reference. `runs[].attempt` for the attempt number. Read retry limits and backoff from the referenced configuration.
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0028`.
 
@@ -13758,7 +13758,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:852–862](#requirement-context-270), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-9.3 Compatibility and migration plan (required when breaking changes exist) Consumer upgrade plan: `{{...}}`
+9.3 Compatibility and migration plan (required when breaking changes exist) Consumer upgrade plan: `{{CONSUMER_UPGRADE_PLAN}}`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-breaking-migration-record`.
 
@@ -13772,7 +13772,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:852–862](#requirement-context-270), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-9.3 Compatibility and migration plan (required when breaking changes exist) Expand/contract steps: `{{...}}`
+9.3 Compatibility and migration plan (required when breaking changes exist) Expand/contract steps: `{{EXPAND_CONTRACT_STEPS}}`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-breaking-migration-record`.
 
@@ -14304,7 +14304,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:435–445](#requirement-context-280), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Ubiquitous Language glossary** (recommended; required for non-trivial domains): Term: `[[TERM]]` — Definition: `[[DEFINITION]]` — Synonyms to avoid: `[[SYNONYMS]]` — Owner: `{{OWNER}}`
+**Ubiquitous Language glossary** (recommended; required for non-trivial domains): Term: `[[TERM]]` — Definition: `[[DOMAIN_DEFINITION]]` — Synonyms to avoid: `[[AVOIDED_SYNONYMS]]` — Owner: `[[DOMAIN_TERM_OWNER]]`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-domain-glossary`.
 
@@ -14318,7 +14318,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:435–445](#requirement-context-280), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Ubiquitous Language glossary** (recommended; required for non-trivial domains): Term: `[[TERM]]` — Definition: `[[DEFINITION]]` — Synonyms to avoid: `[[SYNONYMS]]` — Owner: `{{OWNER}}`
+**Ubiquitous Language glossary** (recommended; required for non-trivial domains): Term: `[[TERM]]` — Definition: `[[DOMAIN_DEFINITION]]` — Synonyms to avoid: `[[AVOIDED_SYNONYMS]]` — Owner: `[[DOMAIN_TERM_OWNER]]`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-domain-glossary`.
 
@@ -14332,7 +14332,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:435–445](#requirement-context-280), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Ubiquitous Language glossary** (recommended; required for non-trivial domains): Term: `[[TERM]]` — Definition: `[[DEFINITION]]` — Synonyms to avoid: `[[SYNONYMS]]` — Owner: `{{OWNER}}`
+**Ubiquitous Language glossary** (recommended; required for non-trivial domains): Term: `[[TERM]]` — Definition: `[[DOMAIN_DEFINITION]]` — Synonyms to avoid: `[[AVOIDED_SYNONYMS]]` — Owner: `[[DOMAIN_TERM_OWNER]]`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-domain-glossary`.
 
@@ -14346,7 +14346,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:435–445](#requirement-context-280), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Ubiquitous Language glossary** (recommended; required for non-trivial domains): Term: `[[TERM]]` — Definition: `[[DEFINITION]]` — Synonyms to avoid: `[[SYNONYMS]]` — Owner: `{{OWNER}}`
+**Ubiquitous Language glossary** (recommended; required for non-trivial domains): Term: `[[TERM]]` — Definition: `[[DOMAIN_DEFINITION]]` — Synonyms to avoid: `[[AVOIDED_SYNONYMS]]` — Owner: `[[DOMAIN_TERM_OWNER]]`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-domain-glossary`.
 
@@ -14402,7 +14402,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:760–777](#requirement-context-281), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Run manifest & replay (required for production-visible outputs)** Replay command(s): `{{COMMANDS}}`
+**Run manifest & replay (required for production-visible outputs)** Replay command(s): `{{REPLAY_COMMANDS}}`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-production-replay-record`.
 
@@ -22102,7 +22102,7 @@ Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.
 
 Context and exceptions: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing when a fix is available and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls
+**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing while the system attempts an automatic fix and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls
 
 [Normative source](../appendices/appendix-h-ui-design-review-checklist.md); legacy unit: `legacy-guide-4d6c4f21-checklist`.
 
@@ -22116,7 +22116,7 @@ Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.
 
 Context and exceptions: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing when a fix is available and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls
+**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing while the system attempts an automatic fix and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls
 
 [Normative source](../appendices/appendix-h-ui-design-review-checklist.md); legacy unit: `legacy-guide-4d6c4f21-checklist`.
 
@@ -22130,7 +22130,7 @@ Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.
 
 Context and exceptions: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing when a fix is available and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls
+**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing while the system attempts an automatic fix and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls
 
 [Normative source](../appendices/appendix-h-ui-design-review-checklist.md); legacy unit: `legacy-guide-4d6c4f21-checklist`.
 
@@ -22140,11 +22140,11 @@ Owner: `das.interaction.standard-ui`; parent: `A-H`; strength: **MUST**; criteri
 
 Applicability: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"args":[{"key":"activity.ui_design_review","op":"fact"},{"key":"activity.ai_ui_flow","op":"fact"},{"key":"ui.minimal_fix_available","op":"fact"}],"op":"all"}],"op":"all"}`.
+Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"args":[{"key":"activity.ui_design_review","op":"fact"},{"key":"activity.ai_ui_flow","op":"fact"},{"key":"ui.automatic_repair","op":"fact"}],"op":"all"}],"op":"all"}`.
 
 Context and exceptions: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing when a fix is available and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls
+**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing while the system attempts an automatic fix and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls
 
 [Normative source](../appendices/appendix-h-ui-design-review-checklist.md); legacy unit: `legacy-guide-4d6c4f21-checklist`.
 
@@ -22158,7 +22158,7 @@ Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.
 
 Context and exceptions: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing when a fix is available and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls
+**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing while the system attempts an automatic fix and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls
 
 [Normative source](../appendices/appendix-h-ui-design-review-checklist.md); legacy unit: `legacy-guide-4d6c4f21-checklist`.
 
@@ -23008,7 +23008,7 @@ Owner: `das.interaction.standard-ui`; parent: `A-D`; strength: **MUST**; criteri
 
 Applicability: [appendices/appendix-d-ui-spec-appendix-template.md:172–180](#requirement-context-436)
 
-Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"key":"activity.ui_spec_doc","op":"fact"},{"key":"activity.ui_screen","op":"fact"},{"key":"activity.citation_interaction_ui","op":"fact"}],"op":"all"}`.
+Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"key":"activity.ui_spec_doc","op":"fact"},{"key":"activity.ui_screen","op":"fact"},{"key":"activity.ui_citation_rendering","op":"fact"}],"op":"all"}`.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:172–180](#requirement-context-436)
 
@@ -23022,7 +23022,7 @@ Owner: `das.interaction.standard-ui`; parent: `A-D`; strength: **MUST**; criteri
 
 Applicability: [appendices/appendix-d-ui-spec-appendix-template.md:172–180](#requirement-context-436)
 
-Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"key":"activity.ui_spec_doc","op":"fact"},{"key":"activity.ui_screen","op":"fact"},{"key":"activity.citation_interaction_ui","op":"fact"}],"op":"all"}`.
+Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"key":"activity.ui_spec_doc","op":"fact"},{"key":"activity.ui_screen","op":"fact"},{"key":"activity.ui_citation_rendering","op":"fact"}],"op":"all"}`.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:172–180](#requirement-context-436)
 
@@ -23036,7 +23036,7 @@ Owner: `das.interaction.standard-ui`; parent: `A-D`; strength: **MUST**; criteri
 
 Applicability: [appendices/appendix-d-ui-spec-appendix-template.md:172–180](#requirement-context-436)
 
-Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"key":"activity.ui_spec_doc","op":"fact"},{"key":"activity.ui_screen","op":"fact"},{"key":"activity.citation_interaction_ui","op":"fact"}],"op":"all"}`.
+Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"key":"activity.ui_spec_doc","op":"fact"},{"key":"activity.ui_screen","op":"fact"},{"key":"activity.ui_citation_rendering","op":"fact"}],"op":"all"}`.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:172–180](#requirement-context-436)
 
@@ -23050,7 +23050,7 @@ Owner: `das.interaction.standard-ui`; parent: `A-D`; strength: **MUST**; criteri
 
 Applicability: [appendices/appendix-d-ui-spec-appendix-template.md:172–180](#requirement-context-436)
 
-Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"key":"activity.ui_spec_doc","op":"fact"},{"key":"activity.ui_screen","op":"fact"},{"key":"activity.citation_interaction_ui","op":"fact"}],"op":"all"}`.
+Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"key":"activity.ui_spec_doc","op":"fact"},{"key":"activity.ui_screen","op":"fact"},{"key":"activity.ui_citation_rendering","op":"fact"}],"op":"all"}`.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:172–180](#requirement-context-436)
 
@@ -23064,11 +23064,11 @@ Owner: `das.interaction.standard-ui`; parent: `A-D`; strength: **MUST**; criteri
 
 Applicability: [appendices/appendix-d-ui-spec-appendix-template.md:172–180](#requirement-context-436)
 
-Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"key":"activity.ui_spec_doc","op":"fact"},{"key":"activity.ui_screen","op":"fact"},{"key":"activity.citation_interaction_ui","op":"fact"}],"op":"all"}`.
+Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"key":"activity.ui_spec_doc","op":"fact"},{"key":"activity.ui_screen","op":"fact"},{"key":"activity.ui_citation_rendering","op":"fact"},{"key":"activity.citation_interaction_ui","op":"fact"}],"op":"all"}`.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:172–180](#requirement-context-436)
 
-**Citations / references (required if the screen renders citations)** Interaction: `hover preview | click open panel | click open source`
+**Citations / references (required if the screen renders citations)** Interaction (if supported): `hover preview | click open panel | click open source`
 
 [Normative source](../appendices/appendix-d-ui-spec-appendix-template.md); legacy unit: `legacy-guide-d-citation-record`.
 
@@ -23078,7 +23078,7 @@ Owner: `das.interaction.standard-ui`; parent: `A-D`; strength: **MUST**; criteri
 
 Applicability: [appendices/appendix-d-ui-spec-appendix-template.md:172–180](#requirement-context-436)
 
-Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"key":"activity.ui_spec_doc","op":"fact"},{"key":"activity.ui_screen","op":"fact"},{"key":"activity.citation_interaction_ui","op":"fact"}],"op":"all"}`.
+Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"key":"activity.ui_spec_doc","op":"fact"},{"key":"activity.ui_screen","op":"fact"},{"key":"activity.ui_citation_rendering","op":"fact"}],"op":"all"}`.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:172–180](#requirement-context-436)
 
@@ -23092,7 +23092,7 @@ Owner: `das.interaction.standard-ui`; parent: `A-D`; strength: **MUST**; criteri
 
 Applicability: [appendices/appendix-d-ui-spec-appendix-template.md:172–180](#requirement-context-436)
 
-Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"key":"activity.ui_spec_doc","op":"fact"},{"key":"activity.ui_screen","op":"fact"},{"key":"activity.citation_interaction_ui","op":"fact"}],"op":"all"}`.
+Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"key":"activity.ui_spec_doc","op":"fact"},{"key":"activity.ui_screen","op":"fact"},{"key":"activity.ui_citation_rendering","op":"fact"}],"op":"all"}`.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:172–180](#requirement-context-436)
 
@@ -23614,7 +23614,7 @@ Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:192–198](#requirement-context-445)
 
-**Responsiveness (required if multi-device)** Breakpoints: `{{...}}`
+**Responsiveness (required if multi-device)** Breakpoints: `[[BREAKPOINTS]]`
 
 [Normative source](../appendices/appendix-d-ui-spec-appendix-template.md); legacy unit: `legacy-guide-d-multidevice-record`.
 
@@ -23628,7 +23628,7 @@ Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:192–198](#requirement-context-445)
 
-**Responsiveness (required if multi-device)** Layout changes: `{{...}}`
+**Responsiveness (required if multi-device)** Layout changes: `[[LAYOUT_CHANGES]]`
 
 [Normative source](../appendices/appendix-d-ui-spec-appendix-template.md); legacy unit: `legacy-guide-d-multidevice-record`.
 
@@ -23796,7 +23796,7 @@ Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:186–190](#requirement-context-450)
 
-**Accessibility (required)** Screen reader / ARIA: `{{REQUIREMENTS}}`
+**Accessibility (required)** Screen reader / ARIA: `{{SCREEN_READER_REQUIREMENTS}}`
 
 [Normative source](../appendices/appendix-d-ui-spec-appendix-template.md); legacy unit: `legacy-guide-d-accessibility-record`.
 
@@ -23810,7 +23810,7 @@ Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:186–190](#requirement-context-450)
 
-**Accessibility (required)** Contrast / motion reduction: `{{REQUIREMENTS}}`
+**Accessibility (required)** Contrast / motion reduction: `{{CONTRAST_AND_MOTION_REQUIREMENTS}}`
 
 [Normative source](../appendices/appendix-d-ui-spec-appendix-template.md); legacy unit: `legacy-guide-d-accessibility-record`.
 
@@ -23824,7 +23824,7 @@ Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:186–190](#requirement-context-450)
 
-**Accessibility (required)** Focus management: `{{REQUIREMENTS}}`
+**Accessibility (required)** Focus management: `{{FOCUS_REQUIREMENTS}}`
 
 [Normative source](../appendices/appendix-d-ui-spec-appendix-template.md); legacy unit: `legacy-guide-d-accessibility-record`.
 
@@ -23838,7 +23838,7 @@ Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:186–190](#requirement-context-450)
 
-**Accessibility (required)** Keyboard navigation: `{{REQUIREMENTS}}`
+**Accessibility (required)** Keyboard navigation: `{{KEYBOARD_REQUIREMENTS}}`
 
 [Normative source](../appendices/appendix-d-ui-spec-appendix-template.md); legacy unit: `legacy-guide-d-accessibility-record`.
 
@@ -30804,7 +30804,7 @@ Owner: `das.interaction.standard-ui`; parent: `cl-13.16`; control: `S16`; streng
 
 Activation: `{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"}`.
 
-Criterion: 检查旧错误已消失前应证明对应错误确实被触发，指定坏样例须仍到达受测业务状态。
+Criterion: 检查旧错误已消失前应证明对应错误确实被触发。
 
 Context and exceptions: [modules/edition-1.5.md:448–479](#requirement-context-506), [modules/edition-1.5.md:334–334](#requirement-context-480)
 
@@ -30912,7 +30912,7 @@ Owner: `das.interaction.standard-ui`; parent: `cl-13.16`; control: `S16`; streng
 
 Activation: `{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"}`.
 
-Criterion: UI 断言先证明目标 origin/route、对象、当前业务状态和采集完整；需要正常态的检查不能在登录页、错误壳或空页面上判通过。
+Criterion: 需要正常态的检查不能在登录页、错误壳或空页面上判通过。
 
 Context and exceptions: [modules/edition-1.5.md:448–479](#requirement-context-506), [modules/edition-1.5.md:334–334](#requirement-context-480)
 
@@ -30996,7 +30996,7 @@ Owner: `das.interaction.standard-ui`; parent: `cl-13.16`; control: `S16`; streng
 
 Activation: `{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"}`.
 
-Criterion: UI 断言先证明目标 origin/route、对象、当前业务状态和采集完整；需要正常态的检查不能在登录页、错误壳或空页面上判通过。
+Criterion: UI 断言先证明目标 origin/route、对象、当前业务状态和采集完整。指定坏样例须仍到达受测业务状态。
 
 Context and exceptions: [modules/edition-1.5.md:448–479](#requirement-context-506), [modules/edition-1.5.md:334–334](#requirement-context-480)
 
@@ -37146,7 +37146,7 @@ Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addend
 <a id="requirement-context-037"></a>
 ## appendices/appendix-g-ai-product-engineering-principles-addendum.md:201–218
 
-Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addendum.md](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); Unicode offsets 0–1617.
+Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addendum.md](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); Unicode offsets 0–1689.
 
 **B8 — Use explicit job envelopes and state machines**
 - **MUST:** Long-running operations MUST be modeled as explicit jobs with a stable job envelope that includes at least:
@@ -37155,7 +37155,7 @@ Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addend
   - `schemaVersion` (or equivalent) for the job envelope
   - `status` (stable enum)
   - `createdAt` / `updatedAt`
-  - attempt counters and retry/backoff metadata
+  - `runs[].attempt` for each attempt number and a reference to the configuration that defines retry limits and backoff
   - `profileId` and at least one of `configId` or `configHash`, plus `sideEffectsMode` and a `runs[].manifestRef` for each attempt (§4.4.6)
   - declared budgets and a budget consumption summary (at least the limiting budget and whether it was hard/soft)
   - references to primary input/output artifacts (IDs/URIs) rather than embedding raw sensitive content in the envelope
@@ -37170,7 +37170,7 @@ Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addend
 <a id="requirement-context-038"></a>
 ## appendices/appendix-g-ai-product-engineering-principles-addendum.md:222–255
 
-Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addendum.md](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); Unicode offsets 0–3133.
+Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addendum.md](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); Unicode offsets 0–3196.
 
 **B8.1 — Embed the algorithm Pipeline Result without lossy mapping (required)**
 
@@ -37180,12 +37180,12 @@ Canonical structure (matches §4.4.6):
 
 - `status` (job lifecycle): `queued → running → {succeeded | degraded | failed | cancelled}`
 - `runs[]` (attempts): each run includes:
-  - `manifestRef` (pointer to RunManifest)
+  - `attempt` (attempt number) and `manifestRef` (pointer to RunManifest)
   - `result` (algorithm outcome): `PipelineResult<T>` with `status ∈ {ok | degraded | error | cancelled}`. Preserve `error` for `error` or `cancelled` (§4.4.5). A cancellation request alone does not confirm cancellation.
 
 **Terminal status mapping (recommended)**
 
-Apply this mapping **only when the declared job lifecycle is confirmed terminal**: actual execution has stopped and no further retries will be scheduled. The orchestrator MUST NOT infer terminality from `runs[-1]`, a cancellation request, or a cancellation acknowledgment alone; it MUST consider retry policy (`attempt.count` vs `attempt.max`) and confirmed execution state.
+Apply this mapping **only when the declared job lifecycle is confirmed terminal**: actual execution has stopped and no further retries will be scheduled. The orchestrator MUST NOT infer terminality from `runs[-1]`, a cancellation request, or a cancellation acknowledgment alone. It MUST consider retry policy from the referenced configuration, the actual attempts in `runs[]` and confirmed execution state.
 Cancellation requested, confirmed execution stop, and external business outcome MUST remain distinct facts. A terminal local lifecycle state MUST NOT imply that an already-issued remote action did not execute or that its unknown business outcome is settled; retain the original action/key, reservations, and reconciliation reference under S10/S13 without adding undeclared fields to closed legacy envelopes.
 - If terminal and `runs[-1].result.status = ok` → `job.status = succeeded`
 - If terminal and `runs[-1].result.status = degraded` → `job.status = degraded`
@@ -37298,7 +37298,7 @@ Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addend
 <a id="requirement-context-046"></a>
 ## appendices/appendix-c-project-master-doc-template.md:675–687
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–545.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–596.
 
 ##### 5.6 Error taxonomy (normalized errors)
 
@@ -37311,7 +37311,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 
 ##### 5.7 Identifier contracts
 
-> Identifiers that appear in UI, logs, dashboards, run manifests, or cross-boundary payloads are contracts.
+> Identifiers that appear in UI, logs, dashboards, run manifests, or cross-boundary payloads are contracts. Include only the identifier sets the project uses.
 
 
 <a id="requirement-context-047"></a>
@@ -38778,7 +38778,7 @@ Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–21
 <a id="requirement-context-136"></a>
 ## appendices/appendix-c-project-master-doc-template.md:632–641
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–910.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–923.
 
 
 ##### 5.3 API contracts (OpenAPI / RPC)
@@ -38787,7 +38787,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 
 | API ID | Canonical ref | Endpoint / Method | Auth | Status codes | Purpose | Request schema | Response schema | Error codes | Owner |
 |---|---|---|---|---|---|---|---|---|---|
-| `API-001` | `{{PATH_OR_URL}}` | `POST /v1/...` | `{{AUTH_SCHEME}}` | `200, 400, 401` | `{{...}}` | `SCHEMA-...` | `SCHEMA-...` | `ERR-...` | `{{TEAM}}` |
+| `API-001` | `{{PATH_OR_URL}}` | `POST /v1/...` | `{{AUTH_SCHEME}}` | `200, 400, 401` | `{{API_PURPOSE}}` | `SCHEMA-...` | `SCHEMA-...` | `ERR-...` | `{{API_OWNER}}` |
 
 > **SSOT rule:** If multiple representations exist (e.g., `contracts/api` registry, OpenAPI, and/or separate request/response schemas), you MUST declare exactly one as the authoring SSOT. All others MUST be generated (or mechanically checked) to prevent drift.
 
@@ -39416,7 +39416,7 @@ Rules:
 <a id="requirement-context-159"></a>
 ## appendices/appendix-c-project-master-doc-template.md:228–240
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1559.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1564.
 
 ##### 0.10 Glossary and canonical terminology (required)
 
@@ -39430,7 +39430,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 | `Job Envelope` | Backend wrapper that tracks job orchestration status and contains the algorithm `Pipeline Result`. | `Job record` | Carries `jobId` and (once started) `runId`. |
 | `Pipeline Result` | Algorithm execution envelope (`status`, `output`, stage summaries, errors, diagnostics). | `Run result` | `status ∈ {ok,degraded,error,cancelled}`. Include `error` for `error` or `cancelled` (§4.4.5). |
 | `NormalizedError` | A normalized error object with stable `code`, `kind`, and `retryable`. | `Error code` | Used across services and persisted in envelopes. |
-| `{{TERM_1}}` | `{{DEFINITION}}` | `[[SYNONYMS]]` | `[[NOTES]]` |
+| `{{TERM_1}}` | `{{DEFINITION}}` | `[[SYNONYMS]]` | `[[TERM_NOTES]]` |
 
 <a id="requirement-context-160"></a>
 ## SPECIFICATION.md:690–699
@@ -39569,7 +39569,7 @@ Internal implementation MAY use language idioms (e.g., `snake_case` in Python). 
 <a id="requirement-context-167"></a>
 ## appendices/appendix-c-project-master-doc-template.md:814–821
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–435.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–410.
 
 #### 8. Observability, Operations, and Cost
 
@@ -39578,7 +39578,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 - Correlation ID format: `{{FORMAT}}`
 - Must propagate: `frontend -> backend -> algo -> async callbacks`
 - Canonical field names (serialized; MUST be camelCase at boundaries): `requestId`, `traceId`, `jobId`, `runId`, `manifestHash`, `inputHash`, `profileId`, `sideEffectsMode`
-- Redaction policy: `{{NO_SECRETS_AVOID_RAW_SENSITIVE_BY_DEFAULT}}`
+- Redaction policy: `{{REDACTION_POLICY}}`
 
 <a id="requirement-context-168"></a>
 ## SPECIFICATION.md:506–516
@@ -40641,7 +40641,7 @@ Every project MUST maintain a canonical Master Doc that is versioned with code a
 <a id="requirement-context-231"></a>
 ## appendices/appendix-c-project-master-doc-template.md:76–119
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–2887.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–2889.
 
 ##### 0.1 Metadata (required)
 
@@ -40654,7 +40654,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 - **Doc ID**: `{{DOC_ID}}` (stable identifier; recommended: `MASTER-{{PROJECT_SLUG}}`)
 - **Supersedes** (optional): `[[PREVIOUS_DOC]]` (previous master doc if this doc replaces another)
 - **Superseded by** (optional): `[[SUCCESSOR_DOC]]` (fill when deprecating this doc)
-- **Migration mapping** (optional): `[[PATH_OR_URL]]` (ID remap table / migration notes)
+- **Migration mapping** (optional): `[[MIGRATION_MAP]]` (ID remap table / migration notes)
 - **Owner**: `{{OWNER}}` (canonical machine-check field)
 - **Governing standard**: `{{ENGINEERING_STANDARD_PATH_OR_URL}}`
 - **Scope**: Canonical Master Doc for `{{PROJECT_NAME}}`, covering product definition, architecture, contracts, verification, and execution plan.
@@ -40691,13 +40691,13 @@ A branch copy of this Master Doc **MUST NOT** be marked `active` unless:
 <a id="requirement-context-232"></a>
 ## appendices/appendix-c-project-master-doc-template.md:621–625
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–351.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–391.
 
 ##### 5.2 Contract inventory index (required)
 
 | Contract ID | Type | Purpose | Owner | Schema ref | Semantics ref | Fixtures ref | Checks ref | Compatibility window |
 |---|---|---|---|---|---|---|---|---|
-| `API-001` | API | `{{...}}` | `{{TEAM}}` | `{{PATH_OR_ID}}` | `{{PATH}}` | `{{PATH}}` | `{{COMMAND_OR_PATH}}` | `{{WINDOW_OR_REGISTRY_LINK}}` |
+| `API-001` | API | `{{API_PURPOSE}}` | `{{API_OWNER}}` | `{{PATH_OR_ID}}` | `{{API_SEMANTICS_PATH}}` | `{{API_FIXTURES_PATH}}` | `{{COMMAND_OR_PATH}}` | `{{WINDOW_OR_REGISTRY_LINK}}` |
 
 <a id="requirement-context-233"></a>
 ## SPECIFICATION.md:1473–1473
@@ -40709,7 +40709,7 @@ For machine-readable checks, the Master Doc required-section model SHOULD explic
 <a id="requirement-context-234"></a>
 ## appendices/appendix-c-project-master-doc-template.md:324–342
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1135.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1181.
 
 ##### 1.6 Functional requirements (testable)
 
@@ -40720,14 +40720,14 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 - **FR-XXX**: `{{TITLE}}`
   - **Description**: `{{WHAT_MUST_HAPPEN}}`; **rule source / unresolved questions**: `[[SOURCE_REFERENCE_AND_OPEN_QUESTIONS]]`
   - **Actors**: `{{ROLES}}`
-  - **Preconditions**: `{{PRECONDITIONS}}`
+  - **Preconditions**: `{{REQUIREMENT_PRECONDITIONS}}`
   - **Main flow**: `{{MAIN_FLOW}}`
   - **Edge cases**: `{{EDGE_CASES}}`
   - **Acceptance criteria** (state the independent expected-result basis and the observed scope of each check):
-    - AC1: `Given {{...}} When {{...}} Then {{...}}`
-    - AC2: `Given {{...}} When {{...}} Then {{...}}`
+    - AC1: `Given {{AC1_GIVEN}} When {{AC1_WHEN}} Then {{AC1_THEN}}`
+    - AC2: `Given {{AC2_GIVEN}} When {{AC2_WHEN}} Then {{AC2_THEN}}`
   - **BDD scenarios** (recommended): `SCN-###` → `{{PATH_TO_FEATURE_OR_TEST}}` (see Appendix J)
-  - **Observability**: `{{EVENTS_METRICS_LOGS}}`
+  - **Observability**: `{{REQUIREMENT_TELEMETRY}}`
   - **Security/privacy**: `{{DATA_CLASSIFICATION_ACCESS_CONTROLS}}`
   - **Contracts impacted**: `{{API/JOB/SCHEMA/ID_REFERENCES}}`
 
@@ -40927,7 +40927,7 @@ If the project has a user-facing UI (web/mobile/admin), it MUST maintain a UI Sp
 <a id="requirement-context-244"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:139–149
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–1129.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–1132.
 
 **AI-native states (required if this screen includes AI interaction)**
 
@@ -40937,14 +40937,14 @@ Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendi
 |---|---|---|---|---|
 | `A0` | Thinking / Working | backend is compute-bound (RAG/tool calls/composition) | ``assets/ui/{{YYYYMMDD}}/UI-001__thinking.png` (example asset path)` | MUST be distinct from simple network loading |
 | `A1` | Streaming | partial output is arriving | ``assets/ui/{{YYYYMMDD}}/UI-001__streaming.png` (example asset path)` | Define append vs replace behavior + scroll anchoring |
-| `A2` | Repairing | system is attempting an automated fix after a recoverable failure | `[[OPTIONAL_IMAGE]]` | Must be cancellable; show what is being fixed |
-| `A3` | Needs confirmation | AI proposes an action that requires user confirmation | `[[OPTIONAL_IMAGE]]` | Must show object identity + impact; safe default is “Cancel” |
-| `A4` | Cancelled | user/system cancelled generation | `[[OPTIONAL_IMAGE]]` | Provide retry/regenerate affordance |
+| `A2` | Repairing | system is attempting an automated fix after a recoverable failure | `[[REPAIR_IMAGE]]` | Must be cancellable; show what is being fixed |
+| `A3` | Needs confirmation | AI proposes an action that requires user confirmation | `[[CONFIRMATION_IMAGE]]` | Must show object identity + impact; safe default is “Cancel” |
+| `A4` | Cancelled | user/system cancelled generation | `[[CANCELLED_IMAGE]]` | Provide retry/regenerate affordance |
 
 <a id="requirement-context-245"></a>
 ## appendices/appendix-c-project-master-doc-template.md:358–392
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–2077.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–2084.
 
 ##### 1.8 UX/UI requirements and design assets
 
@@ -40952,7 +40952,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 - **Prototype link (recommended)**: `[[PROTOTYPE_LINK]]` (for click-through flows / interactions)
 - **Design system / tokens**: `[[DESIGN_SYSTEM_LINK_OR_PATH]]`
 - **Key screens / frames** (pin to a stable location in the approved design baseline):
-  - `[[SCREEN_NAME]]`: `[[LINK]]`
+  - `[[SCREEN_NAME]]`: `[[SCREEN_LINK]]`
 
 - **UI Spec Appendix** (required for every applicable UI surface; a simple UI may use a short form): `[[UI_SPEC_APPENDIX_PATH_OR_URL]]` (use Appendix D template)
 
@@ -41039,17 +41039,17 @@ Minimum required content:
 <a id="requirement-context-249"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:128–136
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–685.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–736.
 
 **Primary states (required)**
 
 | State ID | Name | When shown | Visual reference | Acceptance notes |
 |---|---|---|---|---|
-| `S0` | Loading | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__loading.png` (example asset path)` | `{{LOADING_NOTES}}` |
-| `S1` | Empty | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__empty.png` (example asset path)` | `{{EMPTY_NOTES}}` |
-| `S2` | Ready | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__ready.png` (example asset path)` | `{{READY_NOTES}}` |
-| `S3` | Error | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__error.png` (example asset path)` | `{{ERROR_CODE/MSG_RULES}}` |
-| `S4` | Permission denied | `{{...}}` | `[[OPTIONAL_IMAGE]]` | `{{POLICY}}` |
+| `S0` | Loading | `{{LOADING_WHEN}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__loading.png` (example asset path)` | `{{LOADING_NOTES}}` |
+| `S1` | Empty | `{{EMPTY_WHEN}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__empty.png` (example asset path)` | `{{EMPTY_NOTES}}` |
+| `S2` | Ready | `{{READY_WHEN}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__ready.png` (example asset path)` | `{{READY_NOTES}}` |
+| `S3` | Error | `{{ERROR_WHEN}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__error.png` (example asset path)` | `{{ERROR_CODE/MSG_RULES}}` |
+| `S4` | Permission denied | `{{PERMISSION_DENIED_WHEN}}` | `[[PERMISSION_IMAGE]]` | `{{POLICY}}` |
 
 <a id="requirement-context-250"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:71–73
@@ -41317,7 +41317,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 <a id="requirement-context-264"></a>
 ## appendices/appendix-c-project-master-doc-template.md:643–665
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1143.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1207.
 
 ##### 5.4 Async/job contracts
 
@@ -41333,7 +41333,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 - job type field: `jobType` (stable enum; see §5.7)
 - status field: `status`
 - timestamps: `createdAt` and `updatedAt` (and optionally `startedAt`/`finishedAt`)
-- attempt counters + retry/backoff metadata
+- `runs[].attempt` for the attempt number. Read retry limits and backoff from the referenced configuration.
 - correlation IDs (as applicable): `requestId`, `traceId`, `runId`
 - diagnostics: stable codes + structured fields (avoid raw sensitive payload by default)
 
@@ -41346,7 +41346,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 <a id="requirement-context-265"></a>
 ## appendices/appendix-c-project-master-doc-template.md:580–594
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–757.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–772.
 
 ##### 4.5 External dependencies & vendor integrations (required if any)
 
@@ -41354,7 +41354,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 
 | Dependency/Vendor | Purpose | Contract surface | Auth | Rate limits | Data policy | SLA/SLO | Fallback / degraded mode | Owner |
 |---|---|---|---|---|---|---|---|---|
-| `{{VENDOR}}` | `{{PURPOSE}}` | `{{API_OR_SCHEMA_OR_WEBHOOK}}` | `{{METHOD}}` | `{{LIMITS}}` | `{{PII_OR_RETENTION}}` | `{{SLA}}` | `{{FALLBACK}}` | `{{TEAM}}` |
+| `{{VENDOR}}` | `{{VENDOR_PURPOSE}}` | `{{API_OR_SCHEMA_OR_WEBHOOK}}` | `{{METHOD}}` | `{{LIMITS}}` | `{{PII_OR_RETENTION}}` | `{{SLA}}` | `{{FALLBACK}}` | `{{VENDOR_OWNER}}` |
 
 Required notes:
 
@@ -41381,7 +41381,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 <a id="requirement-context-267"></a>
 ## appendices/appendix-c-project-master-doc-template.md:912–924
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–735.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–753.
 
 ##### 11.2 Work breakdown structure (WBS)
 
@@ -41389,7 +41389,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 
 | Task ID | Description | Scope (paths) | Contracts touched | Tests/verify | Owner | Status |
 |---|---|---|---|---|---|---|
-| `T-001` | `{{...}}` | `{{PATHS}}` | `{{CONTRACT_IDS}}` | `{{COMMANDS}}` | `{{OWNER}}` | `planned` |
+| `T-001` | `{{TASK_DESCRIPTION}}` | `{{PATHS}}` | `{{CONTRACT_IDS}}` | `{{COMMANDS}}` | `{{TASK_OWNER}}` | `planned` |
 
 **Status vocabulary (recommended):** `planned | in_progress | blocked | partial | done`
 
@@ -41400,20 +41400,20 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 <a id="requirement-context-268"></a>
 ## appendices/appendix-c-project-master-doc-template.md:449–461
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–536.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–566.
 
 ##### 2.4 Domain events, commands, and invariants (DDD → contracts)
 
 > If the system uses events/commands, list the canonical events/commands and their contract IDs.
 > Every event/command that crosses a boundary MUST be a first-class contract (schema + semantics + fixtures + checks).
 
-- Event: `{{EVENT_NAME}}` (`{{SCHEMA_ID}}`)
-  - Producer: `{{COMPONENT}}`
+- Event: `{{EVENT_NAME}}` (`{{EVENT_SCHEMA_ID}}`)
+  - Producer: `{{EVENT_PRODUCER}}`
   - Consumers: `{{COMPONENTS}}`
   - Compatibility window: `{{WINDOW}}`
-- Command: `{{COMMAND_NAME}}` (`{{SCHEMA_ID}}`)
-  - Issuer: `{{COMPONENT}}`
-  - Handler: `{{COMPONENT}}`
+- Command: `{{COMMAND_NAME}}` (`{{COMMAND_SCHEMA_ID}}`)
+  - Issuer: `{{COMMAND_ISSUER}}`
+  - Handler: `{{COMMAND_HANDLER}}`
 
 
 <a id="requirement-context-269"></a>
@@ -41457,7 +41457,7 @@ You SHOULD sync when:
 <a id="requirement-context-270"></a>
 ## appendices/appendix-c-project-master-doc-template.md:852–862
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–335.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–371.
 
 ##### 9.2 Rollout strategy
 
@@ -41468,13 +41468,13 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 ##### 9.3 Compatibility and migration plan (required when breaking changes exist)
 
 - Compatibility window: `{{DATES_OR_VERSIONS}}`
-- Expand/contract steps: `{{...}}`
-- Consumer upgrade plan: `{{...}}`
+- Expand/contract steps: `{{EXPAND_CONTRACT_STEPS}}`
+- Consumer upgrade plan: `{{CONSUMER_UPGRADE_PLAN}}`
 
 <a id="requirement-context-271"></a>
 ## appendices/appendix-c-project-master-doc-template.md:76–105
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–2070.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–2072.
 
 ##### 0.1 Metadata (required)
 
@@ -41487,7 +41487,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 - **Doc ID**: `{{DOC_ID}}` (stable identifier; recommended: `MASTER-{{PROJECT_SLUG}}`)
 - **Supersedes** (optional): `[[PREVIOUS_DOC]]` (previous master doc if this doc replaces another)
 - **Superseded by** (optional): `[[SUCCESSOR_DOC]]` (fill when deprecating this doc)
-- **Migration mapping** (optional): `[[PATH_OR_URL]]` (ID remap table / migration notes)
+- **Migration mapping** (optional): `[[MIGRATION_MAP]]` (ID remap table / migration notes)
 - **Owner**: `{{OWNER}}` (canonical machine-check field)
 - **Governing standard**: `{{ENGINEERING_STANDARD_PATH_OR_URL}}`
 - **Scope**: Canonical Master Doc for `{{PROJECT_NAME}}`, covering product definition, architecture, contracts, verification, and execution plan.
@@ -41510,7 +41510,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 <a id="requirement-context-272"></a>
 ## appendices/appendix-c-project-master-doc-template.md:574–592
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1186.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1201.
 
 - Promotion rule: `{{SAME_ARTIFACT_OR_REBUILD}}`
 - DB migrations: `{{EXPAND_CONTRACT_STRATEGY}}`
@@ -41524,7 +41524,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 
 | Dependency/Vendor | Purpose | Contract surface | Auth | Rate limits | Data policy | SLA/SLO | Fallback / degraded mode | Owner |
 |---|---|---|---|---|---|---|---|---|
-| `{{VENDOR}}` | `{{PURPOSE}}` | `{{API_OR_SCHEMA_OR_WEBHOOK}}` | `{{METHOD}}` | `{{LIMITS}}` | `{{PII_OR_RETENTION}}` | `{{SLA}}` | `{{FALLBACK}}` | `{{TEAM}}` |
+| `{{VENDOR}}` | `{{VENDOR_PURPOSE}}` | `{{API_OR_SCHEMA_OR_WEBHOOK}}` | `{{METHOD}}` | `{{LIMITS}}` | `{{PII_OR_RETENTION}}` | `{{SLA}}` | `{{FALLBACK}}` | `{{VENDOR_OWNER}}` |
 
 Required notes:
 
@@ -41551,7 +41551,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 <a id="requirement-context-274"></a>
 ## appendices/appendix-c-project-master-doc-template.md:552–566
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–745.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–751.
 
 ##### 4.4 Environments & deployment pipeline (required for L1/L2; recommended for L0)
 
@@ -41567,7 +41567,7 @@ Rules:
 
 | Environment | Purpose | Data class allowed | External deps mode | Deployment method | Rollback plan | Notes |
 |---|---|---|---|---|---|---|
-| `local` | developer machine | `synthetic only` | `stubbed` | `docker compose up` | `git reset` | `[[NOTES]]` |
+| `local` | developer machine | `synthetic only` | `stubbed` | `docker compose up` | `git reset` | `[[LOCAL_NOTES]]` |
 
 <a id="requirement-context-275"></a>
 ## appendices/appendix-c-project-master-doc-template.md:886–909
@@ -41622,7 +41622,7 @@ For example, INI `[importlinter:contract:spine]` sections and TOML `[[tool.impor
 <a id="requirement-context-277"></a>
 ## appendices/appendix-c-project-master-doc-template.md:552–578
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1598.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1621.
 
 ##### 4.4 Environments & deployment pipeline (required for L1/L2; recommended for L0)
 
@@ -41638,10 +41638,10 @@ Rules:
 
 | Environment | Purpose | Data class allowed | External deps mode | Deployment method | Rollback plan | Notes |
 |---|---|---|---|---|---|---|
-| `local` | developer machine | `synthetic only` | `stubbed` | `docker compose up` | `git reset` | `[[NOTES]]` |
-| `dev` | feature testing | `masked/synthetic` | `mixed` | `CI deploy` | `redeploy` | `[[NOTES]]` |
-| `staging` | release candidate | `prod-like (masked)` | `prod-like` | `promotion` | `rollback + runbook` | `[[NOTES]]` |
-| `prod` | real users | `production` | `production` | `promotion` | `rollback + incident` | `[[NOTES]]` |
+| `local` | developer machine | `synthetic only` | `stubbed` | `docker compose up` | `git reset` | `[[LOCAL_NOTES]]` |
+| `dev` | feature testing | `masked/synthetic` | `mixed` | `CI deploy` | `redeploy` | `[[DEV_NOTES]]` |
+| `staging` | release candidate | `prod-like (masked)` | `prod-like` | `promotion` | `rollback + runbook` | `[[STAGING_NOTES]]` |
+| `prod` | real users | `production` | `production` | `promotion` | `rollback + incident` | `[[PROD_NOTES]]` |
 
 **Deployment pipeline (required for L1/L2)**
 
@@ -41655,7 +41655,7 @@ Rules:
 <a id="requirement-context-278"></a>
 ## appendices/appendix-c-project-master-doc-template.md:552–569
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1073.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1096.
 
 ##### 4.4 Environments & deployment pipeline (required for L1/L2; recommended for L0)
 
@@ -41671,30 +41671,30 @@ Rules:
 
 | Environment | Purpose | Data class allowed | External deps mode | Deployment method | Rollback plan | Notes |
 |---|---|---|---|---|---|---|
-| `local` | developer machine | `synthetic only` | `stubbed` | `docker compose up` | `git reset` | `[[NOTES]]` |
-| `dev` | feature testing | `masked/synthetic` | `mixed` | `CI deploy` | `redeploy` | `[[NOTES]]` |
-| `staging` | release candidate | `prod-like (masked)` | `prod-like` | `promotion` | `rollback + runbook` | `[[NOTES]]` |
-| `prod` | real users | `production` | `production` | `promotion` | `rollback + incident` | `[[NOTES]]` |
+| `local` | developer machine | `synthetic only` | `stubbed` | `docker compose up` | `git reset` | `[[LOCAL_NOTES]]` |
+| `dev` | feature testing | `masked/synthetic` | `mixed` | `CI deploy` | `redeploy` | `[[DEV_NOTES]]` |
+| `staging` | release candidate | `prod-like (masked)` | `prod-like` | `promotion` | `rollback + runbook` | `[[STAGING_NOTES]]` |
+| `prod` | real users | `production` | `production` | `promotion` | `rollback + incident` | `[[PROD_NOTES]]` |
 
 <a id="requirement-context-279"></a>
 ## appendices/appendix-c-project-master-doc-template.md:718–742
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1004.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1057.
 
 
 - Primary database engine: `{{DB_ENGINE}}` (example: `PostgreSQL`)
 - Primary database version: `{{DB_VERSION}}` (example: `16`)
 - Migration tooling + location: `{{MIGRATION_TOOLING}}` (example: `Prisma migrations at backend/prisma/migrations/`)
 - Migration policy (expand/contract; rollback posture): `{{DB_MIGRATION_POLICY}}` (for transfers, link one mapping, cutover and recovery record per guide §§21–22)
-- Vector database: `[[TYPE]]`
-- Object storage: `[[TYPE]]`
-- Caching: `[[TYPE]]` with key/version policy (cache keys are contracts)
+- Vector database: `[[VECTOR_DB_TYPE]]`
+- Object storage: `[[OBJECT_STORAGE_TYPE]]`
+- Caching: `[[CACHE_TYPE]]` with key/version policy (cache keys are contracts)
 
 ##### 6.3 Deletion and retention
 
 - User deletion flow: `{{WHAT_HAPPENS_TO_DERIVED_DATA}}`
-- Retention windows: `{{...}}`
-- Audit trail: `[[...]]`
+- Retention windows: `{{RETENTION_WINDOWS}}`
+- Audit trail: `[[AUDIT_TRAIL]]`
 
 ##### 6.4 Security baseline (minimum)
 
@@ -41710,14 +41710,14 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 <a id="requirement-context-280"></a>
 ## appendices/appendix-c-project-master-doc-template.md:435–445
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1164.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1191.
 
 ##### 2.3 Bounded contexts & ubiquitous language (DDD)
 
 > Define domain ownership boundaries and the shared vocabulary. A technical-only module can instead record `[[TECHNICAL_MODULE_PURPOSE_PUBLIC_INTERFACES_DEPENDENCIES]]` here without filling a fictitious context. This reduces semantic drift between UI, backend, and contracts.
 
 - **Ubiquitous Language glossary** (recommended; required for non-trivial domains):
-  - Term: `[[TERM]]` — Definition: `[[DEFINITION]]` — Synonyms to avoid: `[[SYNONYMS]]` — Owner: `{{OWNER}}`
+  - Term: `[[TERM]]` — Definition: `[[DOMAIN_DEFINITION]]` — Synonyms to avoid: `[[AVOIDED_SYNONYMS]]` — Owner: `[[DOMAIN_TERM_OWNER]]`
 - **Bounded contexts** (one context may span modules; one repo may contain isolated contexts):
   - Context: `[[CONTEXT_NAME]]` — Owner: `[[CONTEXT_OWNER]]` — Implementing repos/modules: `[[IMPLEMENTATION_MAPPING]]`
     - Owns (data + rules): `[[WHAT_IT_OWNS]]` — System of record / authorized write entry: `[[SYSTEM_OF_RECORD_AND_WRITE_ENTRY]]`
@@ -41727,10 +41727,10 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 <a id="requirement-context-281"></a>
 ## appendices/appendix-c-project-master-doc-template.md:760–777
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–761.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–784.
 
 
-**Pipeline P1: `{{NAME}}`**
+**Pipeline P1: `{{PIPELINE_NAME}}`**
 
 - Determinism tier: `{{tier0|tier1|tier2}}` and why
 - Budgets (declare hard vs soft):
@@ -41740,13 +41740,13 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
   - `max_cost_units`: `{{MAX_COST_UNITS}}` (`hard|soft`)
 - Stages:
   1) `{{stage_id}}`: input `SCHEMA-...`, output `SCHEMA-...`, diagnostics `{{CODES}}`, budget ledger `SCHEMA-BUDGET-...`
-  2) `[[stage_id]]`: ...
+  2) `[[SECOND_STAGE_ID]]`: ...
 
 **Run manifest & replay (required for production-visible outputs)**
 
 - Run manifest schema: `{{SCHEMA_RUN_MANIFEST_ID}}`
 - Must record: version fingerprints, config/profile id, budgets, determinism tier, snapshots, tool/model identifiers.
-- Replay command(s): `{{COMMANDS}}`
+- Replay command(s): `{{REPLAY_COMMANDS}}`
 
 <a id="requirement-context-282"></a>
 ## appendices/appendix-c-project-master-doc-template.md:282–294
@@ -43259,19 +43259,19 @@ Governed verify runs SHOULD emit a machine-readable report that records mode, bu
 <a id="requirement-context-384"></a>
 ## appendices/appendix-c-project-master-doc-template.md:502–523
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1328.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1535.
 
 > Support both multi-repo and monorepo patterns.
 > List repos/modules and what each owns. Include boundary enforcement and canonical `verify` commands.
 
 | Repo/Module | Purpose | Owner | Primary language | Canonical `verify` command |
 |---|---|---|---|---|
-| `{{CONTRACTS_REPO_OR_PKG}}` | Schemas, fixtures, identifiers | `{{TEAM}}` | `{{LANG}}` | `{{CMD}}` |
-| `[[FRONTEND_REPO_OR_PKG]]` | UI/UX (if present) | `[[TEAM]]` | `[[LANG]]` | `[[CMD]]` |
-| `{{BACKEND_REPO_OR_PKG}}` | SoR + orchestrator | `{{TEAM}}` | `{{LANG}}` | `{{CMD}}` |
-| `[[ALGO_REPO_OR_PKG]]` | AI compute | `[[TEAM]]` | `[[LANG]]` | `[[CMD]]` |
-| `[[DATA_EVALS_REPO_OR_PKG]]` | Offline datasets + evals + benchmarks (optional; recommended for AI products) | `[[TEAM]]` | `[[LANG]]` | `[[CMD]]` |
-| `{{INTEGRATION_REPO_OR_PKG}}` | compose + smoke + compat | `{{TEAM}}` | `{{LANG}}` | `{{CMD}}` |
+| `{{CONTRACTS_REPO_OR_PKG}}` | Schemas, fixtures, identifiers | `{{CONTRACTS_TEAM}}` | `{{CONTRACTS_LANG}}` | `{{VERIFY_CMD_CONTRACTS}}` |
+| `[[FRONTEND_REPO_OR_PKG]]` | UI/UX (if present) | `[[FRONTEND_TEAM]]` | `[[FRONTEND_LANG]]` | `[[VERIFY_CMD_FRONTEND]]` |
+| `{{BACKEND_REPO_OR_PKG}}` | SoR + orchestrator | `{{BACKEND_TEAM}}` | `{{BACKEND_LANG}}` | `{{VERIFY_CMD_BACKEND}}` |
+| `[[ALGO_REPO_OR_PKG]]` | AI compute | `[[ALGO_TEAM]]` | `[[ALGO_LANG]]` | `[[VERIFY_CMD_ALGO]]` |
+| `[[DATA_EVALS_REPO_OR_PKG]]` | Offline datasets + evals + benchmarks (optional; recommended for AI products) | `[[DATA_EVALS_TEAM]]` | `[[DATA_EVALS_LANG]]` | `[[VERIFY_CMD_DATA_EVALS]]` |
+| `{{INTEGRATION_REPO_OR_PKG}}` | compose + smoke + compat | `{{INTEGRATION_TEAM}}` | `{{INTEGRATION_LANG}}` | `{{VERIFY_CMD_INTEGRATION}}` |
 
 **Verification rules (required)**
 
@@ -43939,7 +43939,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
 <a id="requirement-context-426"></a>
 ## appendices/appendix-h-ui-design-review-checklist.md:11–38
 
-Normative scope: [appendices/appendix-h-ui-design-review-checklist.md](../appendices/appendix-h-ui-design-review-checklist.md); Unicode offsets 0–6130.
+Normative scope: [appendices/appendix-h-ui-design-review-checklist.md](../appendices/appendix-h-ui-design-review-checklist.md); Unicode offsets 0–6149.
 
 - **P0 (blocker):** MUST fix before merge/release.
 - **P1 (should):** SHOULD fix before release; may defer only with an explicit owner + due date + rationale.
@@ -43955,7 +43955,7 @@ Normative scope: [appendices/appendix-h-ui-design-review-checklist.md](../append
 | Readability / contrast | Text, icons, borders meet contrast baseline; placeholders are visible | Low contrast grey-on-grey; placeholder nearly invisible | P0 | Yes | Token contrast script + axe checks (color contrast) |
 | Accessibility | Keyboard navigation works; focus states visible; modals trap focus; Esc/close behavior; screen reader labels | Focus lost; cannot tab to controls; icon-only buttons without aria-label | P0 | Partial | Playwright/Cypress + axe-core; dedicated keyboard tests |
 | States & feedback | Each critical screen covers Loading/Empty/Error/Permission states with consistent components | “Static screenshot” feeling; missing skeleton/empty state; errors only via toast | P0 | Partial | UI Spec Appendix coverage check + E2E state tests (mocked APIs) |
-| AI-native states & feedback | AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing when a fix is available and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls | Generic spinners; no progress; streaming breaks usability; no recovery path | P0 | Partial | Enforce via UI Spec coverage + E2E state tests; manual review; see §6.7 |
+| AI-native states & feedback | AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing while the system attempts an automatic fix and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls | Generic spinners; no progress; streaming breaks usability; no recovery path | P0 | Partial | Enforce via UI Spec coverage + E2E state tests; manual review; see §6.7 |
 | Citations / references | Citations render consistently and are linkable/previewable per the citation contract (§4.4.9), including `integrity.status` handling | Backend emits `[doc_1]` labels UI cannot resolve; broken links; inaccessible tooltips; raw markers leak | P0 | Partial | Contract tests + UI renderer unit tests/E2E; spec-defined interactions in Appendix D; graceful fallback for `partial/invalid` |
 | Form validation | Required fields are marked; inline errors near fields; clear validation copy | Errors only via toast; required not marked; unclear copy | P1 | Partial | Component-level tests + i18n lint; manual review for copy clarity |
 | Destructive actions | Danger styling; confirmation includes object identity; irreversibility explained | Generic “Confirm”; no object shown; easy mis-click | P0 | Partial | Component pattern + E2E; manual review for copy |
@@ -44037,15 +44037,15 @@ Rules:
 <a id="requirement-context-432"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:143–149
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–922.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–925.
 
 | State ID | Name | When shown | Visual reference | Acceptance notes |
 |---|---|---|---|---|
 | `A0` | Thinking / Working | backend is compute-bound (RAG/tool calls/composition) | ``assets/ui/{{YYYYMMDD}}/UI-001__thinking.png` (example asset path)` | MUST be distinct from simple network loading |
 | `A1` | Streaming | partial output is arriving | ``assets/ui/{{YYYYMMDD}}/UI-001__streaming.png` (example asset path)` | Define append vs replace behavior + scroll anchoring |
-| `A2` | Repairing | system is attempting an automated fix after a recoverable failure | `[[OPTIONAL_IMAGE]]` | Must be cancellable; show what is being fixed |
-| `A3` | Needs confirmation | AI proposes an action that requires user confirmation | `[[OPTIONAL_IMAGE]]` | Must show object identity + impact; safe default is “Cancel” |
-| `A4` | Cancelled | user/system cancelled generation | `[[OPTIONAL_IMAGE]]` | Provide retry/regenerate affordance |
+| `A2` | Repairing | system is attempting an automated fix after a recoverable failure | `[[REPAIR_IMAGE]]` | Must be cancellable; show what is being fixed |
+| `A3` | Needs confirmation | AI proposes an action that requires user confirmation | `[[CONFIRMATION_IMAGE]]` | Must show object identity + impact; safe default is “Cancel” |
+| `A4` | Cancelled | user/system cancelled generation | `[[CANCELLED_IMAGE]]` | Provide retry/regenerate affordance |
 
 <a id="requirement-context-433"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:51–67
@@ -44097,7 +44097,7 @@ If the product renders citations/references:
 <a id="requirement-context-436"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:172–180
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–651.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–666.
 
 **Citations / references (required if the screen renders citations)**
 
@@ -44105,7 +44105,7 @@ Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendi
 - Rendering: `inline markers | footnotes | side panel`
 - Marker syntax / span rules: if marker-based, specify `markers.syntax` (default `[[ref:{refId}]]`); if offset-based, specify `offsetUnit` and rendering behavior for spans.
 - Integrity handling: UI behavior for `integrity.status = ok|partial|invalid`.
-- Interaction: `hover preview | click open panel | click open source`
+- Interaction (if supported): `hover preview | click open panel | click open source`
 - Fallback: behavior when references are missing/malformed
 - Accessibility: keyboard navigation + screen-reader labels for each reference
 
@@ -44219,15 +44219,15 @@ The UI kit is **not** a dumping ground. It is a shared **contract surface**.
 <a id="requirement-context-445"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:192–198
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–195.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–237.
 
 **Responsiveness (required if multi-device)**
-- Breakpoints: `{{...}}`
-- Layout changes: `{{...}}`
+- Breakpoints: `[[BREAKPOINTS]]`
+- Layout changes: `[[LAYOUT_CHANGES]]`
 
 **Copywriting / i18n (if applicable)**
-- String keys: `{{...}}`
-- Localization notes: `{{...}}`
+- String keys: `[[STRING_KEYS]]`
+- Localization notes: `[[LOCALIZATION_NOTES]]`
 
 <a id="requirement-context-446"></a>
 ## SPECIFICATION.md:1122–1135
@@ -44308,37 +44308,37 @@ Optional advanced automation:
 <a id="requirement-context-450"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:186–190
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–202.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–251.
 
 **Accessibility (required)**
-- Keyboard navigation: `{{REQUIREMENTS}}`
-- Screen reader / ARIA: `{{REQUIREMENTS}}`
-- Focus management: `{{REQUIREMENTS}}`
-- Contrast / motion reduction: `{{REQUIREMENTS}}`
+- Keyboard navigation: `{{KEYBOARD_REQUIREMENTS}}`
+- Screen reader / ARIA: `{{SCREEN_READER_REQUIREMENTS}}`
+- Focus management: `{{FOCUS_REQUIREMENTS}}`
+- Contrast / motion reduction: `{{CONTRAST_AND_MOTION_REQUIREMENTS}}`
 
 <a id="requirement-context-451"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:151–169
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–1179.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–1251.
 
 **Controls and interactions (required)** For an optimistic update, use the action’s Notes to describe how to roll back on failure and show a safe error (§6.7.4).
 
 | Element | Stable test selector | Interaction | Validation | System effect | Contracts | Notes |
 |---|---|---|---|---|---|---|
-| `{{BUTTON_NAME}}` | `{{STABLE_SELECTOR}}` | click | `{{RULES}}` | `{{API/JOB/EVT}}` | `API-001` | `{{ACTION_NOTES}}` |
+| `{{BUTTON_NAME}}` | `{{STABLE_SELECTOR}}` | click | `{{CONTROL_VALIDATION}}` | `{{API/JOB/EVT}}` | `API-001` | `{{ACTION_NOTES}}` |
 
 **Client-side validation rules**
 - V1: `{{RULE}}` → user message: `{{COPY}}`
-- V2: `[[RULE]]`
+- V2: `[[SECOND_RULE]]`
 
 **Error mapping (user-visible)**
 - `code: {{ERROR_CODE}}` → `{{UI_BEHAVIOR}}`
-- `code: [[ERROR_CODE]]` → `[[...]]`
+- `code: [[SECOND_ERROR_CODE]]` → `[[SECOND_ERROR_BEHAVIOR]]`
 
 **Loading / progress / cancellation**
-- Loading (network latency) indicator rules: `{{RULES}}`
-- Thinking/AI processing indicator rules: `{{RULES}}` (use progress/stage summaries; distinguish from Loading)
-- Streaming: `{{YES|NO}}`. If yes, specify the `STREAM-###` contract, `append` or `replace`, scroll anchoring and how the user can stop generation (§6.7.2).
+- Loading (network latency) indicator rules: `{{LOADING_RULES}}`
+- Thinking/AI processing indicator rules: `[[THINKING_RULES]]` (use progress/stage summaries; distinguish from Loading)
+- If the AI interaction mode is `streaming`, specify the `STREAM-###` contract, `append` or `replace`, scroll anchoring and how the user can stop generation (§6.7.2).
 - Cancellation of a remote operation: `{{ALLOW|DISALLOW}}` (and why). Stopping generation is required for streams even if the remote operation cannot be cancelled. Do not assume it was undone.
 
 <a id="requirement-context-452"></a>
@@ -44418,7 +44418,7 @@ When a screen renders streamed content (chat, generation, long-form output):
 <a id="requirement-context-456"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:90–98
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–534.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–538.
 
 #### 3. Workflow-to-screen maps (required for workflows that use screens)
 
@@ -44428,7 +44428,7 @@ Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendi
 
 | Step | User intent | Screen ID | UI action | System effect | Contracts | Success UI | Failure UI |
 |---:|---|---|---|---|---|---|---|
-| 1 | `{{INTENT}}` | `UI-001` | `{{CLICK/TYPE/...}}` | `{{API call / job create}}` | `API-001, ID-003` | `{{UI_STATE}}` | `{{UI_STATE}}` |
+| 1 | `{{INTENT}}` | `UI-001` | `{{CLICK/TYPE/...}}` | `{{API call / job create}}` | `API-001, ID-003` | `{{SUCCESS_UI}}` | `{{FAILURE_UI}}` |
 
 <a id="requirement-context-457"></a>
 ## SPECIFICATION.md:1857–1857
@@ -45170,7 +45170,7 @@ Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode of
 
 首次行为/视觉基线由独立有权主体批准；回归比较绑定旧批准基线和当前候选。没有既有基线时按首次验收产生证据，不能自动创建基线后宣称“没有回归”。基线更新、范围缩减和排除项事前独立批准；失败后缩小分母不得自动提高完成率。必需槽位与合法原始证据复用按 S12 判定，`not_run` 保持真实含义，不另建 UI 特有的空通过规则。
 
-**强制验证边界。** UI 断言先证明目标 origin/route、对象、当前业务状态和采集完整；需要正常态的检查不能在登录页、错误壳或空页面上判通过。检查旧错误已消失前应证明对应错误确实被触发，指定坏样例须仍到达受测业务状态。此类前置与健康/坏样例/恢复对照映射到已有 A27，不强制每次普通提交运行全部产品。dasops 按 O11 补模板位置和引用；标准检查器核对 requirement 唯一归属、Appendix D/H 的强度与映射。Cadence C11 消费受保护验收计划、受限 UI runner 的真实断言和必要人工判断；候选不得修改驱动、批准基线或验收分母。行为证据绑定实际构建、环境、测试账户范围、状态数据、设计/token 基线及来源运行。仅有 selector、截图数量、自评得分或页面中的成功文本均不足以满足上述行为义务。
+**强制验证边界。** UI 断言先证明目标 origin/route、对象、当前业务状态和采集完整。指定坏样例须仍到达受测业务状态。需要正常态的检查不能在登录页、错误壳或空页面上判通过。检查旧错误已消失前应证明对应错误确实被触发。此类前置与健康/坏样例/恢复对照映射到已有 A27，不强制每次普通提交运行全部产品。dasops 按 O11 补模板位置和引用；标准检查器核对 requirement 唯一归属、Appendix D/H 的强度与映射。Cadence C11 消费受保护验收计划、受限 UI runner 的真实断言和必要人工判断；候选不得修改驱动、批准基线或验收分母。行为证据绑定实际构建、环境、测试账户范围、状态数据、设计/token 基线及来源运行。仅有 selector、截图数量、自评得分或页面中的成功文本均不足以满足上述行为义务。
 
 <a id="requirement-context-507"></a>
 ## modules/edition-1.5.md:196–226

@@ -355,10 +355,10 @@ These artifacts MAY live inside the Master Doc set or as linked sub-docs, but th
 ```md
 ## Dependency Registry
 
-| Dependency/Vendor | Type | Purpose | Contract surface | Auth | Rate limits | Data policy | SLA/SLO | Fallback | Owner |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| <OpenAI/LLM> | AI API | text generation | <tool spec / API IDs> | API key | <...> | <PII policy> | <...> | <provider switch / degrade> | <team> |
-| <Cloud DB> | managed DB | storage | <schema IDs> | IAM | n/a | <...> | <...> | <backup/restore> | <team> |
+| Dependency/Vendor | Type | Purpose | Contract surface | Auth | Rate limits | Cost model | Data policy | SLA/SLO | Fallback | Owner | Escalation path |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| <OpenAI/LLM> | AI API | text generation | <tool spec / API IDs> | API key | <...> | <usage-based> | <PII policy> | <...> | <provider switch / degrade> | <team> | <on-call contact> |
+| <Cloud DB> | managed DB | storage | <schema IDs> | IAM | n/a | <provisioned capacity> | <...> | <...> | <backup/restore> | <team> | <on-call contact> |
 ```
 
 ### 14.3 Deployment Pipeline (template)
@@ -404,7 +404,7 @@ These artifacts MAY live inside the Master Doc set or as linked sub-docs, but th
 
 - [ ] Environment Matrix updated
 - [ ] Dependency Registry updated
-- [ ] Contract changes classified (additive/breaking) + compat plan
+- [ ] Classify contract changes as additive, behavioral or breaking. For behavioral or breaking changes in Compatibility Mode, document the compatibility plan (B.2).
 - [ ] Migrations reviewed + rollback constraints documented
 - [ ] Alerts and dashboards exist for key SLOs
 - [ ] Runbooks exist (deploy/rollback/key incidents)

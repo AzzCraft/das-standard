@@ -462,7 +462,8 @@ def test_report_pass_needs_a_real_expected_result(outcome):
     report = validator.load("verify_report.example.json")
     check = Draft202012Validator(validator.load("verify_report.schema.json")).validate
     gate = report["gates"][0]
-    observation = dict(gate, gateId="observe", enforcementClass="report_only", outcome=outcome)
+    observation = dict(gate, gateId="observe", enforcementClass="report_only", outcome=outcome,
+                       executed=outcome != "not_run", artifactCount=0)
     report.update(overallOutcome="pass", gates=[observation])
     with pytest.raises(ValidationError):
         check(report)
@@ -641,3 +642,43 @@ def test_blocking_gate_without_required_output_preserves_execution_state(execute
         else:
             with pytest.raises(ValidationError):
                 validator.check_report_registry(report, registry)
+
+
+@pytest.mark.parametrize("executed, outcome", [(False, "pass"), (False, "fail"), (True, "not_run")])
+def test_gate_outcomes_require_consistent_execution(executed, outcome):
+    registry = validator.load("verify_registry.example.json")
+    report = validator.load("verify_report.example.json")
+    for data in (report, registry):
+        data["standardManifestVersion"] = "1.5.0-beta.2"
+        data["gates"] = data["gates"][:1]
+    report["overallOutcome"] = "pass" if outcome == "pass" else "fail"
+    gate = report["gates"][0]
+    gate.update(expected=False, executed=executed, outcome=outcome, artifactCount=0)
+    with pytest.raises(ValidationError):
+        validator.check_report_registry(report, registry)
+    gate.update(expected=outcome == "not_run", executed=not executed)
+    validator.check_report_registry(report, registry)
+
+
+@pytest.mark.parametrize("kind, pin, value", [
+    ("git", "tag", "latest"), ("package", "version", "latest"),
+    ("container_image", "digest", "not-a-digest")])
+def test_repository_lock_requires_fixed_pins(kind, pin, value):
+    closure = validator.load("suite_version_closure.example.json")
+    check = Draft202012Validator(validator.load("suite_version_closure.schema.json")).validate
+    closure["lockRefs"]["repoToolingLock"] = dict(
+        closure["lockRefs"]["suiteToolingLock"], kind=kind, pinType=pin, pinValue=value)
+    with pytest.raises(ValidationError):
+        check(closure)
+
+
+@pytest.mark.parametrize("name", ["suite_lock", "tooling_lock"])
+def test_standalone_locks_reject_trailing_newline(name):
+    lock = validator.load(name + ".example.json")
+    ref = lock["modules"]["das-standard"]["lockedRef"] if name == "suite_lock" else lock["verifyRuntime"]
+    ref.update(kind="git", pinType="commit", pinValue="a" * 40)
+    check = Draft202012Validator(validator.load(name + ".schema.json")).validate
+    check(lock)
+    ref["pinValue"] += "\n"
+    with pytest.raises(ValidationError):
+        check(lock)

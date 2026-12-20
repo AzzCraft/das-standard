@@ -240,6 +240,28 @@ activation facts remain unchanged.
 - `appendices/appendix-d-ui-spec-appendix-template.md` — `af3afed9c0d1391f81ab0f2c5046d2f2c504e78ac66b284771ee52e8b4382c26`
 - `appendices/appendix-m-doc-family-governance-and-module-doc-templates.md` — `99adda2559a80c8985af762570a373a8b0ed1f5a16a9c35981df7228bea4d414`
 
+## 2026-12-20 · Beta2 report and template consistency
+
+The master template separates progress, document links, product surfaces and
+budget values. Screen modes share one input and action notes have their own
+field. Module profiles and conditional fields follow the declared surface.
+Five UI review conditions now match compute, streaming, available repair,
+confirmation and recovery. Compared with Beta1, 30 inherited semantic fields
+differ (12 strengths and 18 activation conditions). This change preserves IDs
+and strengths.
+Job examples separate attempt numbers from retry policy. The context pack,
+deployment checklist and verification guide follow the relevant minimums.
+
+- `DAS_DEPLOYMENT_ADDENDUM.md` — `b36fd1111a25eccbe85a59826bb6431c47c49578f7f190c87e3eecd1bd1fa09c`
+- `DAS_STANDARD_CONTEXT_PACK.md` — `4c7cfcf05bb5c682640fe844b3cc9899e8f6c14ff704fc8d65be0f4ebf5191c6`
+- `SPECIFICATION.md` — `c009bc4d6f94c71abe0fda2079d810a2c0dc0945c3e25f257149628cd198d5ea`
+- `appendices/appendix-c-project-master-doc-template.md` — `69cc22bc30b3eed9543df427379e19c56101a8bc5e7c738952dd86ceb0fc0356`
+- `appendices/appendix-d-ui-spec-appendix-template.md` — `f0506820b8ad7d4f8322f6a74ca05a4cddb3d1389fdca9b679e6c78dca5af1c9`
+- `appendices/appendix-e-multi-repo-contract-driven-standard.md` — `be9d58dc23386074dc42d7fff6c55cdf7c0fb545cc65dd97961ec559ebea0a33`
+- `appendices/appendix-g-ai-product-engineering-principles-addendum.md` — `93f1571329f6b55e471e8924df2cd57c06549854606d645b863c60421436af35`
+- `appendices/appendix-h-ui-design-review-checklist.md` — `9395bfd084083d94a3d2e3cc6d9d61741d6bd6711a80a2ffea3eb47b291dea8a`
+- `appendices/appendix-m-doc-family-governance-and-module-doc-templates.md` — `075d18351f28c537c9f8267ef0d2a6bcf73c1b5d67b21cc3d2e2a6b243a5a0eb`
+
 ## Identity and generation
 
 Historical navigation unit hashes identify original 1.4 carriers. Current requirement fragments, current generated reading views and the content snapshot identify current author bytes. They serve different purposes and must not be substituted for one another. Only declared governing version/date metadata and generated tails are normalized. Current SPECIFICATION and Context Pack prefixes are rendered from the checked current authors; historical bytes do not overwrite them.

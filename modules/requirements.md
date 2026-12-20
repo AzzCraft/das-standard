@@ -5863,7 +5863,7 @@ Activation: `{"key":"component.algorithm","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **algo**: boundary checks (graph enforcement) + unit tests for core transforms + deterministic CI eval suite (pinned DatasetManifest split) + replay verification for Tier 0 pipelines + lint/type checks
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **algo**: boundary checks (graph enforcement) + unit tests for core transforms + deterministic CI eval suite (pinned DatasetManifest split) + replay verification for Tier 0 pipelines + lint/type checks
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -5877,7 +5877,7 @@ Activation: `{"key":"component.algorithm","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **algo**: boundary checks (graph enforcement) + unit tests for core transforms + deterministic CI eval suite (pinned DatasetManifest split) + replay verification for Tier 0 pipelines + lint/type checks
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **algo**: boundary checks (graph enforcement) + unit tests for core transforms + deterministic CI eval suite (pinned DatasetManifest split) + replay verification for Tier 0 pipelines + lint/type checks
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -5891,7 +5891,7 @@ Activation: `{"key":"component.algorithm","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **algo**: boundary checks (graph enforcement) + unit tests for core transforms + deterministic CI eval suite (pinned DatasetManifest split) + replay verification for Tier 0 pipelines + lint/type checks
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **algo**: boundary checks (graph enforcement) + unit tests for core transforms + deterministic CI eval suite (pinned DatasetManifest split) + replay verification for Tier 0 pipelines + lint/type checks
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -5905,7 +5905,7 @@ Activation: `{"args":[{"key":"component.algorithm","op":"fact"},{"key":"reposito
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **algo**: boundary checks (graph enforcement) + unit tests for core transforms + deterministic CI eval suite (pinned DatasetManifest split) + replay verification for Tier 0 pipelines + lint/type checks
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **algo**: boundary checks (graph enforcement) + unit tests for core transforms + deterministic CI eval suite (pinned DatasetManifest split) + replay verification for Tier 0 pipelines + lint/type checks
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -5919,7 +5919,7 @@ Activation: `{"key":"component.algorithm","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **algo**: boundary checks (graph enforcement) + unit tests for core transforms + deterministic CI eval suite (pinned DatasetManifest split) + replay verification for Tier 0 pipelines + lint/type checks
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **algo**: boundary checks (graph enforcement) + unit tests for core transforms + deterministic CI eval suite (pinned DatasetManifest split) + replay verification for Tier 0 pipelines + lint/type checks
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -5933,7 +5933,7 @@ Activation: `{"key":"component.backend","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **backend**: tests + build/package + static analysis where standard
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **backend**: tests + build/package + static analysis where standard
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -5947,7 +5947,7 @@ Activation: `{"args":[{"key":"component.backend","op":"fact"},{"key":"repository
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **backend**: tests + build/package + static analysis where standard
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **backend**: tests + build/package + static analysis where standard
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -5961,7 +5961,7 @@ Activation: `{"key":"component.backend","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **backend**: tests + build/package + static analysis where standard
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **backend**: tests + build/package + static analysis where standard
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -5975,7 +5975,7 @@ Activation: `{"key":"activity.contract_repository","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **contracts**: schema/spec validation + fixture decoding tests + reproducible codegen
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **contracts**: schema/spec validation + fixture decoding tests + reproducible codegen
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -5989,7 +5989,7 @@ Activation: `{"key":"activity.contract_repository","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **contracts**: schema/spec validation + fixture decoding tests + reproducible codegen
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **contracts**: schema/spec validation + fixture decoding tests + reproducible codegen
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -6003,7 +6003,7 @@ Activation: `{"key":"activity.contract_repository","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **contracts**: schema/spec validation + fixture decoding tests + reproducible codegen
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **contracts**: schema/spec validation + fixture decoding tests + reproducible codegen
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -6017,7 +6017,7 @@ Activation: `{"key":"component.data_evals","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **data-evals**: `eval` (small representative set) + deterministic `report`
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **data-evals**: `eval` (small representative set) + deterministic `report`
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -6031,7 +6031,7 @@ Activation: `{"key":"component.data_evals","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **data-evals**: `eval` (small representative set) + deterministic `report`
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **data-evals**: `eval` (small representative set) + deterministic `report`
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -6045,7 +6045,7 @@ Activation: `{"key":"component.frontend","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **frontend**: lint + typecheck + tests + production build (and SHOULD include at least one browser-level `smoke-ui` scenario for critical workflows when a user-facing UI exists)
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **frontend**: lint + typecheck + tests + production build (and SHOULD include at least one browser-level `smoke-ui` scenario for critical workflows when a user-facing UI exists)
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -6059,7 +6059,7 @@ Activation: `{"key":"component.frontend","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **frontend**: lint + typecheck + tests + production build (and SHOULD include at least one browser-level `smoke-ui` scenario for critical workflows when a user-facing UI exists)
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **frontend**: lint + typecheck + tests + production build (and SHOULD include at least one browser-level `smoke-ui` scenario for critical workflows when a user-facing UI exists)
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -6073,7 +6073,7 @@ Activation: `{"key":"component.frontend","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **frontend**: lint + typecheck + tests + production build (and SHOULD include at least one browser-level `smoke-ui` scenario for critical workflows when a user-facing UI exists)
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **frontend**: lint + typecheck + tests + production build (and SHOULD include at least one browser-level `smoke-ui` scenario for critical workflows when a user-facing UI exists)
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -6087,7 +6087,7 @@ Activation: `{"key":"component.frontend","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **frontend**: lint + typecheck + tests + production build (and SHOULD include at least one browser-level `smoke-ui` scenario for critical workflows when a user-facing UI exists)
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **frontend**: lint + typecheck + tests + production build (and SHOULD include at least one browser-level `smoke-ui` scenario for critical workflows when a user-facing UI exists)
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -6101,7 +6101,7 @@ Activation: `{"key":"activity.user_facing_ui","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **frontend**: lint + typecheck + tests + production build (and SHOULD include at least one browser-level `smoke-ui` scenario for critical workflows when a user-facing UI exists)
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **frontend**: lint + typecheck + tests + production build (and SHOULD include at least one browser-level `smoke-ui` scenario for critical workflows when a user-facing UI exists)
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -6115,7 +6115,7 @@ Activation: `{"key":"activity.integration_harness","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **integration**: `up/down` + `smoke` + compatibility runners
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **integration**: `up/down` + `smoke` + compatibility runners
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -6129,7 +6129,7 @@ Activation: `{"key":"activity.integration_harness","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **integration**: `up/down` + `smoke` + compatibility runners
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **integration**: `up/down` + `smoke` + compatibility runners
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -6143,7 +6143,7 @@ Activation: `{"key":"activity.integration_harness","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent): **integration**: `up/down` + `smoke` + compatibility runners
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent: **integration**: `up/down` + `smoke` + compatibility runners
 
 [Normative source](../appendices/appendix-e-multi-repo-contract-driven-standard.md); legacy unit: `legacy-text-165796df-0074`.
 
@@ -6157,7 +6157,7 @@ Activation: `{"key":"activity.repository_workflow","op":"fact"}`.
 
 Context and exceptions: [appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820](#requirement-context-097)
 
-Each repo type SHOULD implement these gates (or a documented equivalent):
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent:
 
 - **contracts**: schema/spec validation + fixture decoding tests + reproducible codegen
 - **frontend**: lint + typecheck + tests + production build (and SHOULD include at least one browser-level `smoke-ui` scenario for critical workflows when a user-facing UI exists)
@@ -12966,7 +12966,7 @@ Context and exceptions: [SPECIFICATION.md:1521–1528](#requirement-context-243)
 
 If the project has a user-facing UI (web/mobile/admin), it MUST maintain a UI Spec Appendix (Appendix D) that defines:
 
-- stable Screen IDs and Route IDs,
+- stable Screen IDs and Route IDs where routing exists (every screen needs a Screen ID),
 - explicit `Loading/Empty/Ready/Error/Permission` states, plus AI-specific `Thinking/Streaming/Repair` states when applicable (see §6.7),
 - workflow-to-screen-to-contract traceability,
 - stable test selectors for critical interactions,
@@ -12999,7 +12999,7 @@ Activation: `{"key":"activity.user_facing_ui","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1521–1528](#requirement-context-243), [appendices/appendix-d-ui-spec-appendix-template.md:45–49](#requirement-context-247), [appendices/appendix-g-ai-product-engineering-principles-addendum.md:923–935](#requirement-context-248)
 
-If the project has a user-facing UI (web/mobile/admin), it MUST maintain a UI Spec Appendix (Appendix D) that defines: stable Screen IDs and Route IDs
+If the project has a user-facing UI (web/mobile/admin), it MUST maintain a UI Spec Appendix (Appendix D) that defines: stable Screen IDs and Route IDs where routing exists (every screen needs a Screen ID)
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0108`.
 
@@ -14304,7 +14304,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:435–445](#requirement-context-280), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Ubiquitous Language glossary** (recommended; required for non-trivial domains): Term: `{{TERM}}` — Definition: `{{DEFINITION}}` — Synonyms to avoid: `{{SYNONYMS}}` — Owner: `{{OWNER}}`
+**Ubiquitous Language glossary** (recommended; required for non-trivial domains): Term: `[[TERM]]` — Definition: `[[DEFINITION]]` — Synonyms to avoid: `[[SYNONYMS]]` — Owner: `{{OWNER}}`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-domain-glossary`.
 
@@ -14318,7 +14318,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:435–445](#requirement-context-280), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Ubiquitous Language glossary** (recommended; required for non-trivial domains): Term: `{{TERM}}` — Definition: `{{DEFINITION}}` — Synonyms to avoid: `{{SYNONYMS}}` — Owner: `{{OWNER}}`
+**Ubiquitous Language glossary** (recommended; required for non-trivial domains): Term: `[[TERM]]` — Definition: `[[DEFINITION]]` — Synonyms to avoid: `[[SYNONYMS]]` — Owner: `{{OWNER}}`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-domain-glossary`.
 
@@ -14332,7 +14332,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:435–445](#requirement-context-280), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Ubiquitous Language glossary** (recommended; required for non-trivial domains): Term: `{{TERM}}` — Definition: `{{DEFINITION}}` — Synonyms to avoid: `{{SYNONYMS}}` — Owner: `{{OWNER}}`
+**Ubiquitous Language glossary** (recommended; required for non-trivial domains): Term: `[[TERM]]` — Definition: `[[DEFINITION]]` — Synonyms to avoid: `[[SYNONYMS]]` — Owner: `{{OWNER}}`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-domain-glossary`.
 
@@ -14346,7 +14346,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:435–445](#requirement-context-280), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Ubiquitous Language glossary** (recommended; required for non-trivial domains): Term: `{{TERM}}` — Definition: `{{DEFINITION}}` — Synonyms to avoid: `{{SYNONYMS}}` — Owner: `{{OWNER}}`
+**Ubiquitous Language glossary** (recommended; required for non-trivial domains): Term: `[[TERM]]` — Definition: `[[DEFINITION]]` — Synonyms to avoid: `[[SYNONYMS]]` — Owner: `{{OWNER}}`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-domain-glossary`.
 
@@ -14808,7 +14808,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:891–906](#requirement-context-284), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-Required verification (MUST list exact commands): frontend: `{{VERIFY_CMD_FRONTEND}}`
+Required verification (MUST list exact commands): frontend (if present): `[[VERIFY_CMD_FRONTEND]]`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0033`.
 
@@ -22098,11 +22098,11 @@ Owner: `das.interaction.standard-ui`; parent: `A-H`; strength: **MUST**; criteri
 
 Applicability: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"args":[{"key":"activity.ui_design_review","op":"fact"},{"key":"activity.ai_ui_flow","op":"fact"}],"op":"all"}],"op":"all"}`.
+Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"args":[{"key":"activity.ui_design_review","op":"fact"},{"key":"activity.ai_ui_flow","op":"fact"},{"key":"ui.meaningful_failure_recovery","op":"fact"}],"op":"all"}],"op":"all"}`.
 
 Context and exceptions: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking, cover Streaming/Repairing/Needs-confirmation, and provide cancel/retry
+**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing when a fix is available and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls
 
 [Normative source](../appendices/appendix-h-ui-design-review-checklist.md); legacy unit: `legacy-guide-4d6c4f21-checklist`.
 
@@ -22112,11 +22112,11 @@ Owner: `das.interaction.standard-ui`; parent: `A-H`; strength: **MUST**; criteri
 
 Applicability: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"args":[{"key":"activity.ui_design_review","op":"fact"},{"key":"activity.ai_ui_flow","op":"fact"}],"op":"all"}],"op":"all"}`.
+Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"args":[{"key":"activity.ui_design_review","op":"fact"},{"key":"activity.ai_ui_flow","op":"fact"},{"key":"ui.confirmation_required","op":"fact"}],"op":"all"}],"op":"all"}`.
 
 Context and exceptions: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking, cover Streaming/Repairing/Needs-confirmation, and provide cancel/retry
+**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing when a fix is available and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls
 
 [Normative source](../appendices/appendix-h-ui-design-review-checklist.md); legacy unit: `legacy-guide-4d6c4f21-checklist`.
 
@@ -22126,11 +22126,11 @@ Owner: `das.interaction.standard-ui`; parent: `A-H`; strength: **MUST**; criteri
 
 Applicability: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"args":[{"key":"activity.ui_design_review","op":"fact"},{"key":"activity.ai_ui_flow","op":"fact"}],"op":"all"}],"op":"all"}`.
+Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"args":[{"key":"activity.ui_design_review","op":"fact"},{"key":"activity.ai_ui_flow","op":"fact"},{"key":"pipeline.compute_bound","op":"fact"}],"op":"all"}],"op":"all"}`.
 
 Context and exceptions: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking, cover Streaming/Repairing/Needs-confirmation, and provide cancel/retry
+**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing when a fix is available and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls
 
 [Normative source](../appendices/appendix-h-ui-design-review-checklist.md); legacy unit: `legacy-guide-4d6c4f21-checklist`.
 
@@ -22140,11 +22140,11 @@ Owner: `das.interaction.standard-ui`; parent: `A-H`; strength: **MUST**; criteri
 
 Applicability: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"args":[{"key":"activity.ui_design_review","op":"fact"},{"key":"activity.ai_ui_flow","op":"fact"}],"op":"all"}],"op":"all"}`.
+Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"args":[{"key":"activity.ui_design_review","op":"fact"},{"key":"activity.ai_ui_flow","op":"fact"},{"key":"ui.minimal_fix_available","op":"fact"}],"op":"all"}],"op":"all"}`.
 
 Context and exceptions: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking, cover Streaming/Repairing/Needs-confirmation, and provide cancel/retry
+**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing when a fix is available and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls
 
 [Normative source](../appendices/appendix-h-ui-design-review-checklist.md); legacy unit: `legacy-guide-4d6c4f21-checklist`.
 
@@ -22154,11 +22154,11 @@ Owner: `das.interaction.standard-ui`; parent: `A-H`; strength: **MUST**; criteri
 
 Applicability: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"args":[{"key":"activity.ui_design_review","op":"fact"},{"key":"activity.ai_ui_flow","op":"fact"}],"op":"all"}],"op":"all"}`.
+Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"args":[{"key":"activity.ui_design_review","op":"fact"},{"key":"activity.ai_ui_flow","op":"fact"},{"key":"activity.ui_stream_screen","op":"fact"}],"op":"all"}],"op":"all"}`.
 
 Context and exceptions: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking, cover Streaming/Repairing/Needs-confirmation, and provide cancel/retry
+**P0 (blocker):** MUST fix before merge/release. AI-native states & feedback · Check — AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing when a fix is available and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls
 
 [Normative source](../appendices/appendix-h-ui-design-review-checklist.md); legacy unit: `legacy-guide-4d6c4f21-checklist`.
 
@@ -22298,7 +22298,7 @@ Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.
 
 Context and exceptions: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-**P0 (blocker):** MUST fix before merge/release. Testability hooks · Check — Critical interactions have stable `data-testid` selectors
+**P0 (blocker):** MUST fix before merge/release. Testability hooks · Check — Critical interactions have stable test selectors (for example, `data-testid`)
 
 [Normative source](../appendices/appendix-h-ui-design-review-checklist.md); legacy unit: `legacy-guide-4d6c4f21-checklist`.
 
@@ -23446,7 +23446,7 @@ Activation: `{"key":"activity.frontend_feature_module","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1145–1148](#requirement-context-441)
 
-Each feature module SHOULD: define stable test selectors for critical UI interactions.
+Each feature module SHOULD: list the stable test selectors required for critical UI interactions (§9.3).
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0071`.
 
@@ -23852,7 +23852,7 @@ Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:151–169](#requirement-context-451)
 
-**Controls and interactions (required)** For an optimistic update, use the action’s Notes to describe how to roll back on failure and show a safe error (§6.7.4). Element | Selector (test id) | Interaction | Validation | System effect | Contracts | Notes
+**Controls and interactions (required)** For an optimistic update, use the action’s Notes to describe how to roll back on failure and show a safe error (§6.7.4). Element | Stable test selector | Interaction | Validation | System effect | Contracts | Notes
 
 [Normative source](../appendices/appendix-d-ui-spec-appendix-template.md); legacy unit: `legacy-guide-d-controls-record`.
 
@@ -37146,7 +37146,7 @@ Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addend
 <a id="requirement-context-037"></a>
 ## appendices/appendix-g-ai-product-engineering-principles-addendum.md:201–218
 
-Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addendum.md](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); Unicode offsets 0–1620.
+Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addendum.md](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); Unicode offsets 0–1617.
 
 **B8 — Use explicit job envelopes and state machines**
 - **MUST:** Long-running operations MUST be modeled as explicit jobs with a stable job envelope that includes at least:
@@ -37156,7 +37156,7 @@ Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addend
   - `status` (stable enum)
   - `createdAt` / `updatedAt`
   - attempt counters and retry/backoff metadata
-  - `profileId` / `configId` (or equivalent) identifying the runtime configuration bundle used for this job (for reproducibility and rollback)
+  - `profileId` and at least one of `configId` or `configHash`, plus `sideEffectsMode` and a `runs[].manifestRef` for each attempt (§4.4.6)
   - declared budgets and a budget consumption summary (at least the limiting budget and whether it was hard/soft)
   - references to primary input/output artifacts (IDs/URIs) rather than embedding raw sensitive content in the envelope
   - typed error/diagnostics representation (stable codes + structured fields)
@@ -38163,11 +38163,11 @@ Normative scope: [appendices/appendix-e-multi-repo-contract-driven-standard.md](
 <a id="requirement-context-097"></a>
 ## appendices/appendix-e-multi-repo-contract-driven-standard.md:809–820
 
-Normative scope: [appendices/appendix-e-multi-repo-contract-driven-standard.md](../appendices/appendix-e-multi-repo-contract-driven-standard.md); Unicode offsets 0–872.
+Normative scope: [appendices/appendix-e-multi-repo-contract-driven-standard.md](../appendices/appendix-e-multi-repo-contract-driven-standard.md); Unicode offsets 0–1056.
 
 ##### 15.2 Minimal gates by repo type
 
-Each repo type SHOULD implement these gates (or a documented equivalent):
+Apply the minimum gates in §10.2, including critical frontend workflows and backend job retry and idempotency tests. Tier 0 and Tier 1 pipelines require replay in CI (§7.3). Each repo type SHOULD implement these additional checks or a documented equivalent:
 
 - **contracts**: schema/spec validation + fixture decoding tests + reproducible codegen
 - **frontend**: lint + typecheck + tests + production build (and SHOULD include at least one browser-level `smoke-ui` scenario for critical workflows when a user-facing UI exists)
@@ -38658,7 +38658,7 @@ Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–53
 <a id="requirement-context-126"></a>
 ## DAS_STANDARD_CONTEXT_PACK.md:24–35
 
-Normative scope: [DAS_STANDARD_CONTEXT_PACK.md](../DAS_STANDARD_CONTEXT_PACK.md); Unicode offsets 0–1011.
+Normative scope: [DAS_STANDARD_CONTEXT_PACK.md](../DAS_STANDARD_CONTEXT_PACK.md); Unicode offsets 0–1135.
 
 - **Release snapshot**: the machine-readable digest inventory for a governed release bundle.
 
@@ -38666,7 +38666,7 @@ Normative scope: [DAS_STANDARD_CONTEXT_PACK.md](../DAS_STANDARD_CONTEXT_PACK.md)
 
 - **MUST:** Declare exactly one conformance profile (`L0|L1|L2`) and one interaction profile in the canonical Master Doc.
 - **MUST:** Maintain a canonical, versioned Master Doc with contract inventory, traceability, `verify` commands, and an execution plan.
-- **MUST:** Treat cross-boundary and persisted interfaces as Compatibility Mode unless atomic cutover can be proven and enforced.
+- **MUST:** Use Compatibility Mode for persisted data, including cached records and queued messages. For cross-boundary interfaces, only an internal, non-persisted interface with a provable, enforceable atomic cutover qualifies for the exception (§3.3).
 - **MUST:** For each governed contract surface, provide schema + semantics + fixtures + executable checks.
 - **MUST:** Provide exactly one canonical `verify` entrypoint per repo.
 - **MUST:** Keep machine-readable release artifacts aligned with the prose standard and shipped templates.
@@ -39327,7 +39327,7 @@ Rules:
 <a id="requirement-context-158"></a>
 ## SPECIFICATION.md:690–772
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–3388.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–3651.
 
 #### 4.4.6 JobEnvelope (orchestrator-level; long-running jobs)
 
@@ -39340,7 +39340,7 @@ A JobEnvelope is the canonical state/reporting object for long-running AI jobs o
 - **MUST:** A JobEnvelope MUST represent **multiple runs** when retries/fallbacks occur (`runs[]`), even if the common case is 1:1.
 - **SHOULD:** A JobEnvelope SHOULD expose overall `startedAt`/`finishedAt` as job-level timestamps (first attempt start; final attempt finish).
 
-Illustrative shape:
+This example uses abbreviated values. In [Cadence protocol v1](https://github.com/AzzCraft/cadence-oss/blob/main/cadence-protocol/examples/job_envelope.example.json), `runs[].attempt` is the attempt number. Record retry limits and backoff in the configuration identified by `profileId` and `configId` or `configHash`.
 
 ```
 {
@@ -39356,9 +39356,9 @@ Illustrative shape:
   "profileId": "prod@4",
   "configId": "cfg_01HZ…",
   "configHash": "sha256:…",
-  "attempt": { "count": 1, "max": 5 },
 
-  "correlation": { "requestId": "req_abc", "traceId": "trace_xyz" },
+  "correlation": {
+    "requestId": "req_abc", "traceId": "trace_xyz" },
 
   "sideEffectsMode": "dryRun",
 
@@ -40641,7 +40641,7 @@ Every project MUST maintain a canonical Master Doc that is versioned with code a
 <a id="requirement-context-231"></a>
 ## appendices/appendix-c-project-master-doc-template.md:76–119
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–2890.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–2887.
 
 ##### 0.1 Metadata (required)
 
@@ -40652,8 +40652,8 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 - **Context Pack path** (recommended): `[[CONTEXT_PACK_PATH]]` (recommended: `docs/context-pack.md`)
 - **Doc set / sub-doc registry path** (optional): `[[DOC_SET_REGISTRY_PATH]]` (recommended: `docs/docs_index.md`)
 - **Doc ID**: `{{DOC_ID}}` (stable identifier; recommended: `MASTER-{{PROJECT_SLUG}}`)
-- **Supersedes** (optional): `[[DOC_ID@VERSION]]` (previous master doc if this doc replaces another)
-- **Superseded by** (optional): `[[DOC_ID@VERSION]]` (fill when deprecating this doc)
+- **Supersedes** (optional): `[[PREVIOUS_DOC]]` (previous master doc if this doc replaces another)
+- **Superseded by** (optional): `[[SUCCESSOR_DOC]]` (fill when deprecating this doc)
 - **Migration mapping** (optional): `[[PATH_OR_URL]]` (ID remap table / migration notes)
 - **Owner**: `{{OWNER}}` (canonical machine-check field)
 - **Governing standard**: `{{ENGINEERING_STANDARD_PATH_OR_URL}}`
@@ -40913,11 +40913,11 @@ Manual traceability tables rot quickly unless the maintenance cost is near-zero.
 <a id="requirement-context-243"></a>
 ## SPECIFICATION.md:1521–1528
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–781.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–835.
 
 If the project has a user-facing UI (web/mobile/admin), it MUST maintain a UI Spec Appendix (Appendix D) that defines:
 
-- stable Screen IDs and Route IDs,
+- stable Screen IDs and Route IDs where routing exists (every screen needs a Screen ID),
 - explicit `Loading/Empty/Ready/Error/Permission` states, plus AI-specific `Thinking/Streaming/Repair` states when applicable (see §6.7),
 - workflow-to-screen-to-contract traceability,
 - stable test selectors for critical interactions,
@@ -40948,11 +40948,11 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 
 ##### 1.8 UX/UI requirements and design assets
 
-- **Design source of truth**: `{{DESIGN_LINK}}` (approved, version-pinned design file or alternative baseline; identify the page, frame, section or other stable location)
-- **Prototype link (recommended)**: `{{PROTOTYPE_LINK}}` (for click-through flows / interactions)
+- **Design source of truth**: `[[DESIGN_LINK]]` (approved, version-pinned design file or alternative baseline; identify the page, frame, section or other stable location)
+- **Prototype link (recommended)**: `[[PROTOTYPE_LINK]]` (for click-through flows / interactions)
 - **Design system / tokens**: `[[DESIGN_SYSTEM_LINK_OR_PATH]]`
 - **Key screens / frames** (pin to a stable location in the approved design baseline):
-  - `{{SCREEN_NAME}}`: `[[LINK]]`
+  - `[[SCREEN_NAME]]`: `[[LINK]]`
 
 - **UI Spec Appendix** (required for every applicable UI surface; a simple UI may use a short form): `[[UI_SPEC_APPENDIX_PATH_OR_URL]]` (use Appendix D template)
 
@@ -40985,7 +40985,7 @@ When behavior is better expressed visually (gestures, motion, transitions, compl
 <a id="requirement-context-246"></a>
 ## appendices/appendix-c-project-master-doc-template.md:1099–1116
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1267.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1303.
 
 #### Annex D — UI Spec Appendix (reference)
 
@@ -40993,12 +40993,12 @@ This Master Doc template is designed to be copied into a repo as a standalone `M
 
 If the project has user-facing UI, you MUST maintain a UI Spec Appendix using the template in **Docs as Software (DAS) Standard — Unified {{ENGINEERING_STANDARD_VERSION}}, Appendix D**.
 
-- Repo-local UI Spec Appendix path (standalone file only): `{{UI_SPEC_APPENDIX_PATH}}` (recommended: `docs/ui_spec_appendix.md`)
+- For projects with a user-facing UI, repo-local UI Spec Appendix path (standalone file only): `[[UI_SPEC_APPENDIX_PATH]]` (recommended: `docs/ui_spec_appendix.md`)
 - Standard reference (fill in): `{{ENGINEERING_STANDARD_PATH_OR_URL}}#appendix-d-ui-spec-appendix-template-v1`
   - If your doc host does not support anchors, search within the standard for `appendix-d-ui-spec-appendix-template-v1` or for the heading `Appendix D — UI Spec Appendix Template (v1)`.
 
 For a standalone UI spec (required by DASOps `create`), follow these steps. For an inline spec supported by other tooling, see §1.8.
-1) Create `{{UI_SPEC_APPENDIX_PATH}}` in the repo.
+1) Create `[[UI_SPEC_APPENDIX_PATH]]` in the repo.
 2) Copy the template from the standard’s Appendix D into that file.
 3) Link the file from §1.8. For DASOps, pass the same file with `--ui-spec`.
 
@@ -41020,7 +41020,7 @@ Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendi
 <a id="requirement-context-248"></a>
 ## appendices/appendix-g-ai-product-engineering-principles-addendum.md:923–935
 
-Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addendum.md](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); Unicode offsets 0–1036.
+Normative scope: [appendices/appendix-g-ai-product-engineering-principles-addendum.md](../appendices/appendix-g-ai-product-engineering-principles-addendum.md); Unicode offsets 0–1107.
 
 ##### E3. UI Spec Appendix (pointer)
 If the product ships a user-facing UI, maintain a UI spec artifact that makes workflows implementable and testable.
@@ -41032,22 +41032,22 @@ Recommended options:
 Minimum required content:
 - approved, version-pinned design source of truth reference (prototype, or the approved UI Spec / alternative design baseline allowed by S16), with a stable locator and change record; do not invent prototype/frame IDs when that source is unavailable
 - screen inventory with stable Screen IDs (`UI-###`) and route IDs (if applicable)
-- workflow→screen maps for canonical workflows (`W#`)
+- workflow→screen maps for canonical workflows that use screens. For other workflows, document the entrypoint and contracts.
 - per-screen state coverage for critical screens (loading/empty/error/permission)
 - test mapping: which `smoke-ui` / E2E scenarios cover which workflows/screens, and where CI artifacts (screenshots/traces) are stored
 
 <a id="requirement-context-249"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:128–136
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–665.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–685.
 
 **Primary states (required)**
 
 | State ID | Name | When shown | Visual reference | Acceptance notes |
 |---|---|---|---|---|
-| `S0` | Loading | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__loading.png` (example asset path)` | `{{NOTES}}` |
-| `S1` | Empty | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__empty.png` (example asset path)` | `{{NOTES}}` |
-| `S2` | Ready | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__ready.png` (example asset path)` | `{{NOTES}}` |
+| `S0` | Loading | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__loading.png` (example asset path)` | `{{LOADING_NOTES}}` |
+| `S1` | Empty | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__empty.png` (example asset path)` | `{{EMPTY_NOTES}}` |
+| `S2` | Ready | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__ready.png` (example asset path)` | `{{READY_NOTES}}` |
 | `S3` | Error | `{{...}}` | ``assets/ui/{{YYYYMMDD}}/UI-001__error.png` (example asset path)` | `{{ERROR_CODE/MSG_RULES}}` |
 | `S4` | Permission denied | `{{...}}` | `[[OPTIONAL_IMAGE]]` | `{{POLICY}}` |
 
@@ -41286,7 +41286,7 @@ If a conflict is found:
 <a id="requirement-context-263"></a>
 ## appendices/appendix-c-project-master-doc-template.md:202–226
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–736.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–770.
 
 ##### 0.9 Branch progress tracking (required; branch-aware)
 
@@ -41304,11 +41304,11 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 **Plan execution status (this branch)**
 
 - Completed:
-  - [ ] `[[ITEM]]`
+  - [ ] `[[COMPLETED_ITEM]]`
 - In progress:
-  - [ ] `[[ITEM]]`
+  - [ ] `[[IN_PROGRESS_ITEM]]`
 - Not started:
-  - [ ] `[[ITEM]]`
+  - [ ] `[[NOT_STARTED_ITEM]]`
 
 **Known drift vs baseline (MUST list all)**
 
@@ -41474,7 +41474,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 <a id="requirement-context-271"></a>
 ## appendices/appendix-c-project-master-doc-template.md:76–105
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–2073.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–2070.
 
 ##### 0.1 Metadata (required)
 
@@ -41485,8 +41485,8 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 - **Context Pack path** (recommended): `[[CONTEXT_PACK_PATH]]` (recommended: `docs/context-pack.md`)
 - **Doc set / sub-doc registry path** (optional): `[[DOC_SET_REGISTRY_PATH]]` (recommended: `docs/docs_index.md`)
 - **Doc ID**: `{{DOC_ID}}` (stable identifier; recommended: `MASTER-{{PROJECT_SLUG}}`)
-- **Supersedes** (optional): `[[DOC_ID@VERSION]]` (previous master doc if this doc replaces another)
-- **Superseded by** (optional): `[[DOC_ID@VERSION]]` (fill when deprecating this doc)
+- **Supersedes** (optional): `[[PREVIOUS_DOC]]` (previous master doc if this doc replaces another)
+- **Superseded by** (optional): `[[SUCCESSOR_DOC]]` (fill when deprecating this doc)
 - **Migration mapping** (optional): `[[PATH_OR_URL]]` (ID remap table / migration notes)
 - **Owner**: `{{OWNER}}` (canonical machine-check field)
 - **Governing standard**: `{{ENGINEERING_STANDARD_PATH_OR_URL}}`
@@ -41572,7 +41572,7 @@ Rules:
 <a id="requirement-context-275"></a>
 ## appendices/appendix-c-project-master-doc-template.md:886–909
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1039.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1052.
 
 #### 11. AI Execution Plan (No-code, unambiguous)
 
@@ -41591,7 +41591,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 
 - Required verification (MUST list exact commands):
   - contracts: `{{VERIFY_CMD_CONTRACTS}}`
-  - frontend: `{{VERIFY_CMD_FRONTEND}}`
+  - frontend (if present): `[[VERIFY_CMD_FRONTEND]]`
   - backend: `{{VERIFY_CMD_BACKEND}}`
   - algo: `[[VERIFY_CMD_ALGO]]`
   - integration: `{{VERIFY_CMD_INTEGRATION}}` (plus `smoke`/`compat` if separate)
@@ -41714,30 +41714,30 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 
 ##### 2.3 Bounded contexts & ubiquitous language (DDD)
 
-> Define domain ownership boundaries and the shared vocabulary. A technical-only module can instead record `{{TECHNICAL_MODULE_PURPOSE_PUBLIC_INTERFACES_DEPENDENCIES}}` here without filling a fictitious context. This reduces semantic drift between UI, backend, and contracts.
+> Define domain ownership boundaries and the shared vocabulary. A technical-only module can instead record `[[TECHNICAL_MODULE_PURPOSE_PUBLIC_INTERFACES_DEPENDENCIES]]` here without filling a fictitious context. This reduces semantic drift between UI, backend, and contracts.
 
 - **Ubiquitous Language glossary** (recommended; required for non-trivial domains):
-  - Term: `{{TERM}}` — Definition: `{{DEFINITION}}` — Synonyms to avoid: `{{SYNONYMS}}` — Owner: `{{OWNER}}`
+  - Term: `[[TERM]]` — Definition: `[[DEFINITION]]` — Synonyms to avoid: `[[SYNONYMS]]` — Owner: `{{OWNER}}`
 - **Bounded contexts** (one context may span modules; one repo may contain isolated contexts):
-  - Context: `{{CONTEXT_NAME}}` — Owner: `{{CONTEXT_OWNER}}` — Implementing repos/modules: `{{IMPLEMENTATION_MAPPING}}`
-    - Owns (data + rules): `{{WHAT_IT_OWNS}}` — System of record / authorized write entry: `{{SYSTEM_OF_RECORD_AND_WRITE_ENTRY}}`
-    - Public contracts (APIs/events/schemas): `{{CONTRACT_IDS_OR_LINKS}}`; retain SDMM isolation, acyclic dependencies and no backdoor data writes.
-    - Upstream/downstream: `{{CONTEXT_MAP_RELATIONSHIP}}`; agreed Shared Kernel, if any: `{{SHARED_SCOPE_JOINT_OWNERS_CHANGE_AND_COMPATIBILITY}}`
+  - Context: `[[CONTEXT_NAME]]` — Owner: `[[CONTEXT_OWNER]]` — Implementing repos/modules: `[[IMPLEMENTATION_MAPPING]]`
+    - Owns (data + rules): `[[WHAT_IT_OWNS]]` — System of record / authorized write entry: `[[SYSTEM_OF_RECORD_AND_WRITE_ENTRY]]`
+    - Public contracts (APIs/events/schemas): `[[CONTRACT_IDS_OR_LINKS]]`; retain SDMM isolation, acyclic dependencies and no backdoor data writes.
+    - Upstream/downstream: `[[CONTEXT_MAP_RELATIONSHIP]]`; agreed Shared Kernel, if any: `[[SHARED_SCOPE_JOINT_OWNERS_CHANGE_AND_COMPATIBILITY]]`
 
 <a id="requirement-context-281"></a>
 ## appendices/appendix-c-project-master-doc-template.md:760–777
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–732.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–761.
 
 
 **Pipeline P1: `{{NAME}}`**
 
 - Determinism tier: `{{tier0|tier1|tier2}}` and why
 - Budgets (declare hard vs soft):
-  - `time_ms`: `{{VALUE}}` (`hard|soft`)
-  - `max_external_calls`: `{{VALUE}}` (`hard|soft`)
-  - `max_tokens`: `{{VALUE}}` (`hard|soft`)
-  - `max_cost_units`: `{{VALUE}}` (`hard|soft`)
+  - `time_ms`: `{{TIME_MS}}` (`hard|soft`)
+  - `max_external_calls`: `{{MAX_EXTERNAL_CALLS}}` (`hard|soft`)
+  - `max_tokens`: `{{MAX_TOKENS}}` (`hard|soft`)
+  - `max_cost_units`: `{{MAX_COST_UNITS}}` (`hard|soft`)
 - Stages:
   1) `{{stage_id}}`: input `SCHEMA-...`, output `SCHEMA-...`, diagnostics `{{CODES}}`, budget ledger `SCHEMA-BUDGET-...`
   2) `[[stage_id]]`: ...
@@ -41790,7 +41790,7 @@ Optional traceability table:
 <a id="requirement-context-284"></a>
 ## appendices/appendix-c-project-master-doc-template.md:891–906
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–728.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–741.
 
 ##### 11.1 AI rules of engagement (copy/paste into AI tasks)
 
@@ -41804,7 +41804,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 
 - Required verification (MUST list exact commands):
   - contracts: `{{VERIFY_CMD_CONTRACTS}}`
-  - frontend: `{{VERIFY_CMD_FRONTEND}}`
+  - frontend (if present): `[[VERIFY_CMD_FRONTEND]]`
   - backend: `{{VERIFY_CMD_BACKEND}}`
   - algo: `[[VERIFY_CMD_ALGO]]`
   - integration: `{{VERIFY_CMD_INTEGRATION}}` (plus `smoke`/`compat` if separate)
@@ -43259,7 +43259,7 @@ Governed verify runs SHOULD emit a machine-readable report that records mode, bu
 <a id="requirement-context-384"></a>
 ## appendices/appendix-c-project-master-doc-template.md:502–523
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1315.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1328.
 
 > Support both multi-repo and monorepo patterns.
 > List repos/modules and what each owns. Include boundary enforcement and canonical `verify` commands.
@@ -43267,7 +43267,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 | Repo/Module | Purpose | Owner | Primary language | Canonical `verify` command |
 |---|---|---|---|---|
 | `{{CONTRACTS_REPO_OR_PKG}}` | Schemas, fixtures, identifiers | `{{TEAM}}` | `{{LANG}}` | `{{CMD}}` |
-| `{{FRONTEND_REPO_OR_PKG}}` | UI/UX | `{{TEAM}}` | `{{LANG}}` | `{{CMD}}` |
+| `[[FRONTEND_REPO_OR_PKG]]` | UI/UX (if present) | `[[TEAM]]` | `[[LANG]]` | `[[CMD]]` |
 | `{{BACKEND_REPO_OR_PKG}}` | SoR + orchestrator | `{{TEAM}}` | `{{LANG}}` | `{{CMD}}` |
 | `[[ALGO_REPO_OR_PKG]]` | AI compute | `[[TEAM]]` | `[[LANG]]` | `[[CMD]]` |
 | `[[DATA_EVALS_REPO_OR_PKG]]` | Offline datasets + evals + benchmarks (optional; recommended for AI products) | `[[TEAM]]` | `[[LANG]]` | `[[CMD]]` |
@@ -43939,7 +43939,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
 <a id="requirement-context-426"></a>
 ## appendices/appendix-h-ui-design-review-checklist.md:11–38
 
-Normative scope: [appendices/appendix-h-ui-design-review-checklist.md](../appendices/appendix-h-ui-design-review-checklist.md); Unicode offsets 0–5974.
+Normative scope: [appendices/appendix-h-ui-design-review-checklist.md](../appendices/appendix-h-ui-design-review-checklist.md); Unicode offsets 0–6130.
 
 - **P0 (blocker):** MUST fix before merge/release.
 - **P1 (should):** SHOULD fix before release; may defer only with an explicit owner + due date + rationale.
@@ -43955,7 +43955,7 @@ Normative scope: [appendices/appendix-h-ui-design-review-checklist.md](../append
 | Readability / contrast | Text, icons, borders meet contrast baseline; placeholders are visible | Low contrast grey-on-grey; placeholder nearly invisible | P0 | Yes | Token contrast script + axe checks (color contrast) |
 | Accessibility | Keyboard navigation works; focus states visible; modals trap focus; Esc/close behavior; screen reader labels | Focus lost; cannot tab to controls; icon-only buttons without aria-label | P0 | Partial | Playwright/Cypress + axe-core; dedicated keyboard tests |
 | States & feedback | Each critical screen covers Loading/Empty/Error/Permission states with consistent components | “Static screenshot” feeling; missing skeleton/empty state; errors only via toast | P0 | Partial | UI Spec Appendix coverage check + E2E state tests (mocked APIs) |
-| AI-native states & feedback | AI screens distinguish Loading vs Thinking, cover Streaming/Repairing/Needs-confirmation, and provide cancel/retry | Generic spinners; no progress; streaming breaks usability; no recovery path | P0 | Partial | Enforce via UI Spec coverage + E2E state tests; manual review; see §6.7 |
+| AI-native states & feedback | AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing when a fix is available and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls | Generic spinners; no progress; streaming breaks usability; no recovery path | P0 | Partial | Enforce via UI Spec coverage + E2E state tests; manual review; see §6.7 |
 | Citations / references | Citations render consistently and are linkable/previewable per the citation contract (§4.4.9), including `integrity.status` handling | Backend emits `[doc_1]` labels UI cannot resolve; broken links; inaccessible tooltips; raw markers leak | P0 | Partial | Contract tests + UI renderer unit tests/E2E; spec-defined interactions in Appendix D; graceful fallback for `partial/invalid` |
 | Form validation | Required fields are marked; inline errors near fields; clear validation copy | Errors only via toast; required not marked; unclear copy | P1 | Partial | Component-level tests + i18n lint; manual review for copy clarity |
 | Destructive actions | Danger styling; confirmation includes object identity; irreversibility explained | Generic “Confirm”; no object shown; easy mis-click | P0 | Partial | Component pattern + E2E; manual review for copy |
@@ -43965,7 +43965,7 @@ Normative scope: [appendices/appendix-h-ui-design-review-checklist.md](../append
 | Discoverability | Icon-only controls have tooltips/labels; click targets meet minimum size | Small unlabeled icons; unclear click targets | P1 | Partial | E2E hover checks; a11y label enforcement; manual review for UX |
 | Data credibility (dashboards) | Units, definitions, time window, and totals are correct and non-misleading | KPI shown as percent when should be count; pie chart ≠ 100% | P0 | Partial | Unit tests for data transforms; manual review for semantics |
 | Review artifacts | Design/fixtures use synthetic data and cover edge cases | Repeated sample rows cause “duplicate data bug” confusion | P1 | Partial | Fixture lints; manual review checklist |
-| Testability hooks | Critical interactions have stable `data-testid` selectors | Unstable selectors; missing hooks for E2E | P0 | Yes | Lint/check in UI Spec + E2E test harness |
+| Testability hooks | Critical interactions have stable test selectors (for example, `data-testid`) | Unstable selectors; missing hooks for E2E | P0 | Yes | Lint/check in UI Spec + E2E test harness |
 | Design-to-code traceability | Screen IDs (`UI-###`) map to named frames or stable locations in an approved, version-pinned alternative design baseline (S16) | Design links or locators drift; designs change without code noticing | P1 | Yes (advanced) | `scripts/verify/design` checks the approved source revision and locators referenced in Appendix D; a design API is optional |
 | Visual contract (atomic components) | UI kit component states defined in the spec exist as stories and are snapshotted in CI | “Should” becomes “never”; subtle component regressions ship unnoticed | P0 | Yes | Storybook (or equivalent) + snapshot baselines; run on PR when UI kit changes, otherwise in `verify --full`/nightly |
 | Visual regression | Critical screens have baseline screenshots and are protected from accidental drift | Unreviewed UI drift; spacing changes unnoticed; flakiness causes gate fatigue | P1 | Yes | Visual regression tool (Playwright snapshot/Percy/etc.); prefer `verify --full` + path-based triggers to control cost |
@@ -44174,12 +44174,12 @@ On failure, tests SHOULD capture:
 <a id="requirement-context-441"></a>
 ## SPECIFICATION.md:1145–1148
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–175.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–193.
 
 Each feature module SHOULD:
 
 - include a feature “contract map” that lists backend routes/job types it depends on,
-- define stable test selectors for critical UI interactions.
+- list the stable test selectors required for critical UI interactions (§9.3).
 
 <a id="requirement-context-442"></a>
 ## SPECIFICATION.md:1139–1143
@@ -44319,13 +44319,13 @@ Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendi
 <a id="requirement-context-451"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:151–169
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–1166.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–1179.
 
 **Controls and interactions (required)** For an optimistic update, use the action’s Notes to describe how to roll back on failure and show a safe error (§6.7.4).
 
-| Element | Selector (test id) | Interaction | Validation | System effect | Contracts | Notes |
+| Element | Stable test selector | Interaction | Validation | System effect | Contracts | Notes |
 |---|---|---|---|---|---|---|
-| `{{BUTTON_NAME}}` | `{{data-testid}}` | click | `{{RULES}}` | `{{API/JOB/EVT}}` | `API-001` | `{{NOTES}}` |
+| `{{BUTTON_NAME}}` | `{{STABLE_SELECTOR}}` | click | `{{RULES}}` | `{{API/JOB/EVT}}` | `API-001` | `{{ACTION_NOTES}}` |
 
 **Client-side validation rules**
 - V1: `{{RULE}}` → user message: `{{COPY}}`
@@ -44344,13 +44344,13 @@ Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendi
 <a id="requirement-context-452"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:77–86
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–1079.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–1103.
 
 #### 2. Screen inventory (required)
 
 | Screen ID | Name | Surface | AI interaction mode | Route ID | Primary workflow(s) | Feature ID(s) | Design link | Notes |
 |---|---|---|---|---|---|---|---|---|
-| `UI-001` | `{{SCREEN_NAME}}` | `web\|h5\|admin\|mobile` | `static` | `{{ROUTE_ID}}` | `W1, W3` | `F-001` | `[[APPROVED_DESIGN_LOCATION]]` | `{{NOTES}}` |
+| `UI-001` | `{{SCREEN_NAME}}` | `web\|h5\|admin\|mobile` | `{{AI_INTERACTION_MODE}}` | `[[ROUTE_ID]]` | `W1, W3` | `F-001` | `[[APPROVED_DESIGN_LOCATION]]` | `{{SCREEN_NOTES}}` |
 
 Notes:
 - **MUST:** Every Screen ID (`UI-###`) MUST correspond to a named Frame or a stable location in an approved, version-pinned alternative design baseline. Record its version/digest and locator; for example an approved UI Spec revision plus `#screen-orders`, rather than a fabricated frame ID (S16).

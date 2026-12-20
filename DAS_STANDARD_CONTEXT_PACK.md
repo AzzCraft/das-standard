@@ -27,7 +27,7 @@ DAS is a unified engineering methodology for AI-enabled products. It treats docs
 
 - **MUST:** Declare exactly one conformance profile (`L0|L1|L2`) and one interaction profile in the canonical Master Doc.
 - **MUST:** Maintain a canonical, versioned Master Doc with contract inventory, traceability, `verify` commands, and an execution plan.
-- **MUST:** Treat cross-boundary and persisted interfaces as Compatibility Mode unless atomic cutover can be proven and enforced.
+- **MUST:** Use Compatibility Mode for persisted data, including cached records and queued messages. For cross-boundary interfaces, only an internal, non-persisted interface with a provable, enforceable atomic cutover qualifies for the exception (§3.3).
 - **MUST:** For each governed contract surface, provide schema + semantics + fixtures + executable checks.
 - **MUST:** Provide exactly one canonical `verify` entrypoint per repo.
 - **MUST:** Keep machine-readable release artifacts aligned with the prose standard and shipped templates.

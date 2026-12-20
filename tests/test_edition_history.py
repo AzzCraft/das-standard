@@ -15,10 +15,27 @@ spec = importlib.util.spec_from_file_location('history_validator', ROOT / 'tools
 validator = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(validator)
 
-# Reviewed Q03, DEC05 and mixed-project corrections. These literal before/after pairs are independent
+# Reviewed Q03, DEC05, mixed-project and UI applicability corrections. These literal before/after pairs are independent
 # of both current catalogs and generated diffs; every other semantic field stays
 # frozen to the immutable Beta1 candidate, including IDs, ownership and scope.
+def ai_review_condition(*capabilities):
+    return {'op': 'all', 'args': [
+        {'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]},
+        {'op': 'all', 'args': [{'op': 'fact', 'key': key}
+                              for key in ('activity.ui_design_review', 'activity.ai_ui_flow', *capabilities)]}]}
+
+
 BETA2_REVIEWED_SEMANTIC_REVISIONS = {
+    **{
+        ('das.interaction.standard-ui.review.' + criterion, 'activation'):
+            (ai_review_condition(), ai_review_condition(fact))
+        for criterion, fact in (
+            ('ai-loading-thinking', 'pipeline.compute_bound'),
+            ('ai-streaming-state', 'activity.ui_stream_screen'),
+            ('ai-repairing-state', 'ui.minimal_fix_available'),
+            ('ai-confirmation-state', 'ui.confirmation_required'),
+            ('ai-cancel-retry', 'ui.meaningful_failure_recovery'))
+    },
     **{
         ('das.core.profile.headless-' + surface, 'activation'): (
             {'op': 'fact', 'key': 'profile.headless'},
@@ -309,9 +326,9 @@ def test_current_clarification_and_historical_candidate_keep_distinct_meanings()
     semantic_fields = ('id', 'ownerModule', 'parentClause', 'legacyUnitId', 'strength',
                        'applicability', 'criterion', 'activation')
     assert [leaf['id'] for leaf in old['requirements']] == [leaf['id'] for leaf in new['requirements']]
-    assert len(BETA2_REVIEWED_SEMANTIC_REVISIONS) == 25
+    assert len(BETA2_REVIEWED_SEMANTIC_REVISIONS) == 30
     assert sum(field == 'strength' for _, field in BETA2_REVIEWED_SEMANTIC_REVISIONS) == 12
-    assert sum(field == 'activation' for _, field in BETA2_REVIEWED_SEMANTIC_REVISIONS) == 13
+    assert sum(field == 'activation' for _, field in BETA2_REVIEWED_SEMANTIC_REVISIONS) == 18
     checked_revisions = set()
     for historical_leaf, current_leaf in zip(old['requirements'], new['requirements'], strict=True):
         for field in semantic_fields:
@@ -500,7 +517,8 @@ def test_screen_maps_and_ai_modes_follow_the_actual_interaction():
     assert 'per canonical workflow' not in maps and 'required for W1..Wn' not in maps
     for part in (spec.split('### 9.3 ')[1].split('### 9.4 ')[0], ui.split('#### 2. ')[1].split('#### 3. ')[0]):
         assert 'synchronous AI' in part and 'static' in part and 'Notes' in part
-    assert '`{{static|streaming|async_job}}`' in ui and 'Synchronous AI summary' in ui
+    assert ui.count('`{{AI_INTERACTION_MODE}}`') == 2 and 'Synchronous AI summary' in ui
+    assert 'use `streaming`' in ui.lower() and '`async_job`' in ui
     states, controls = ui.split('**Controls and interactions (required)**')
     assert 'optimistic' not in states.lower()
     assert 'optimistic' in controls and 'roll back' in controls
@@ -540,3 +558,31 @@ def test_failure_policy_distinguishes_missing_run_from_missing_output():
     policy = (ROOT / 'SPECIFICATION.md').read_text().split('### 10.4 ')[1].split('### 10.5 ')[0]
     assert '`not_run` or `error`' in policy and '`fail` or `error`' in policy
     assert 'failureOnNoResults' in policy and '§13.12' in policy
+
+
+def test_job_examples_keep_retry_policy_out_of_the_wire_format():
+    spec = (ROOT / 'SPECIFICATION.md').read_text().split('#### 4.4.6 ')[1].split('#### 4.4.7 ')[0]
+    guide = next((ROOT / 'appendices').glob('appendix-g-*.md')).read_text()
+    for example in (spec, guide.split('##### E2. Job envelope')[1]):
+        job = json.loads(example.split('```')[1].removeprefix('json'))
+        assert 'attempt' not in job and job['runs'][0]['attempt'] == 1
+        assert 'sideEffectsMode' in job and job['runs'][0]['manifestRef']['runId']
+    assert 'retry limits and backoff' in spec
+    minimum = guide.split('**B8 ')[1].split('**B9 ')[0]
+    for key in ('profileId', 'configId', 'configHash', 'sideEffectsMode', 'runs[].manifestRef'):
+        assert key in minimum
+
+
+def test_checklists_retain_the_applicable_minimums():
+    context = (ROOT / 'DAS_STANDARD_CONTEXT_PACK.md').read_text()
+    assert 'internal, non-persisted interface' in context and 'queued messages' in context
+    deployment = (ROOT / 'DAS_DEPLOYMENT_ADDENDUM.md').read_text()
+    rows = [row.split('|') for row in deployment.split('## Dependency Registry\n')[-1].splitlines()
+            if row.startswith('|')][:4]
+    assert ' Cost model ' in rows[0] and ' Escalation path ' in rows[0]
+    assert len(rows) == 4 and all(len(row) == len(rows[0]) for row in rows)
+    assert 'behavioral' in deployment.split('### 14.5 ')[1].split('```')[1]
+    checklist = (ROOT / H).read_text()
+    assert 'stable test selectors (for example, `data-testid`)' in checklist
+    gates = next((ROOT / 'appendices').glob('appendix-e-*.md')).read_text().split('##### 15.2 ')[1]
+    assert '§10.2' in gates and 'Tier 0 and Tier 1' in gates

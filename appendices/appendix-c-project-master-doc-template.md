@@ -127,7 +127,7 @@ The keywords **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT**, **MAY** indicat
 - **PMs** own Sections **1**, **9**, **10**; co-own Sections **2**, **6**, **8** (requirements must be testable/measurable).
 - **Architects/Tech Leads** own Sections **3–8**, **11**; ensure boundaries/contracts are complete and enforceable.
 - **AI agents** execute **§11**. If required information is missing, record it in **§10.2 Open Questions** and do not guess.
-- **Everyone**: a code change that modifies requirements, behavior, contract surfaces, data handling, security posture, or user flows without updating this Master Doc (or explicitly marking “no doc change required”) is incomplete.
+- **Everyone** updates this Master Doc in the same PR for material changes under §9.1 of the standard, including changes to requirements, behavior, contracts, data handling, security or workflows. Deferral requires a documented waiver with an owner and expiry. A pure refactor that changes none of these may omit a doc edit.
 
 ##### 0.5 Source inputs and referenced standards (append-only)
 
@@ -365,11 +365,11 @@ _Add FRs below:_
 
 - **UI Spec Appendix** (required for every applicable UI surface; a simple UI may use a short form): `[[UI_SPEC_APPENDIX_PATH_OR_URL]]` (use Appendix D template)
 
-**If the project has an applicable UI surface**, you MUST either:
-1) fill out **Appendix D** in this Master Doc, or
-2) maintain a standalone UI spec doc based on Appendix D and link it above.
+**If the project has an applicable UI surface**, use the Appendix D template. For DASOps `create`, supply a standalone file via `--ui-spec` and link its repository path above.
+For manual documentation, either link a standalone file or complete Appendix D here if the project’s tooling supports it.
+Keep one authoritative copy of the UI spec.
 
-Each Workflow `W#` in §1.4 SHOULD map to at least one Screen ID `UI-###` in the UI Spec Appendix.
+Each workflow in §1.4 that uses a screen MUST map to at least one Screen ID `UI-###`. For a CLI-only or background workflow, link the actual entrypoint and applicable contracts instead.
 
 **Embedding images in this doc**
 
@@ -647,7 +647,7 @@ Casing examples (serialized):
 - **Job envelope contract ID**: `{{JOB_ENVELOPE_ID}}` (example: `JOB-001`)
 - **Job envelope schema**: `{{SCHEMA_REF}}`
 
-**Required fields** (MUST match casing policy in §5.1)
+**Required fields** (MUST match casing policy in §5.1). Apply the minimum in the standard’s §4.4.6, including `profileId`, either `configId` or `configHash`, `sideEffectsMode` and a `runs[].manifestRef` for each attempt. Keep each retry’s own reference.
 
 - schema version field: `schemaVersion`
 - job id field: `jobId`
@@ -931,7 +931,7 @@ Casing examples (serialized):
 - [ ] Integration smoke tests pass
 - [ ] No unapproved scope creep
 - [ ] Release notes / change log updated
-- [ ] Master Doc updated **if required** (requirements/workflows/contracts/topology/gates changed), or explicitly marked as “no doc change required”.
+- [ ] For changes covered by §9.1 of the standard, this PR updates the Master Doc or records a waiver with an owner and expiry. Only a pure refactor with no such impact needs neither.
 
 ---
 
@@ -1102,14 +1102,14 @@ This Master Doc template is designed to be copied into a repo as a standalone `M
 
 If the project has user-facing UI, you MUST maintain a UI Spec Appendix using the template in **Docs as Software (DAS) Standard — Unified {{ENGINEERING_STANDARD_VERSION}}, Appendix D**.
 
-- Repo-local UI Spec Appendix path (fill in): `{{UI_SPEC_APPENDIX_PATH}}` (recommended: `docs/ui_spec_appendix.md`)
+- Repo-local UI Spec Appendix path (standalone file only): `{{UI_SPEC_APPENDIX_PATH}}` (recommended: `docs/ui_spec_appendix.md`)
 - Standard reference (fill in): `{{ENGINEERING_STANDARD_PATH_OR_URL}}#appendix-d-ui-spec-appendix-template-v1`
   - If your doc host does not support anchors, search within the standard for `appendix-d-ui-spec-appendix-template-v1` or for the heading `Appendix D — UI Spec Appendix Template (v1)`.
 
-Minimal procedure:
+For a standalone UI spec (required by DASOps `create`), follow these steps. For an inline spec supported by other tooling, see §1.8.
 1) Create `{{UI_SPEC_APPENDIX_PATH}}` in the repo.
 2) Copy the template from the standard’s Appendix D into that file.
-3) Link to it from §1.8 (UI screen inventory & workflows).
+3) Link the file from §1.8. For DASOps, pass the same file with `--ui-spec`.
 
 ---
 

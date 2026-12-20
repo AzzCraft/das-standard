@@ -488,6 +488,15 @@
                       }
                     },
                     {
+                      "not": {
+                        "properties": {
+                          "enforcementClass": { "const": "blocking" },
+                          "executed": { "const": true },
+                          "outcome": { "enum": ["fail", "error"] }
+                        }
+                      }
+                    },
+                    {
                       "not": { "$ref": "#/$defs/missingRequiredArtifacts" }
                     }
                   ]

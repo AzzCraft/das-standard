@@ -437,3 +437,56 @@ def test_cancellation_does_not_create_or_complete_a_missing_result():
     mapping = appendix.split('**Terminal status mapping (recommended)**')[1].split('**Error and diagnostics')[0]
     assert 'before any attempt started' in mapping and 'incomplete evidence' in mapping
     assert 'even if the last run result is absent' not in mapping
+
+
+def test_registry_count_does_not_define_action_requirements():
+    spec = (ROOT / 'SPECIFICATION.md').read_text()
+    registry = spec.split('### 10.3.1 ')[1].split('### 10.3.2 ')[0]
+    report = spec.split('### 10.3.2 ')[1].split('### 10.4 ')[0]
+    assert '`expectedArtifactCount` is a forecast' in registry and 'approved plan (§13.12)' in registry
+    assert '`expected=false`' in report and 'optional log cannot substitute' in report
+
+
+def test_master_and_interface_templates_cover_actual_surfaces():
+    master = next((ROOT / 'appendices').glob('appendix-c-*.md')).read_text()
+    ui = next((ROOT / 'appendices').glob('appendix-d-*.md')).read_text()
+    job = master.split('##### 5.4 ')[1].split('##### 5.5 ')[0]
+    for field in ('§4.4.6', 'profileId', 'configId', 'configHash', 'sideEffectsMode', 'runs[].manifestRef'):
+        assert field in job
+    inventory = master.split('##### 1.8 ')[1].split('**Embedding images')[0]
+    assert 'docs/ui_spec' not in inventory  # Only the project can supply a concrete UI file path here.
+    annex = master.split('#### Annex D')[1]
+    for part in (inventory, annex):
+        assert 'DASOps' in part and '--ui-spec' in part and 'standalone' in part and 'link' in part.lower()
+    workflows = ui.split('##### 1.3 ')[1].split('#### 2. ')[0]
+    for part in (inventory, workflows):
+        assert 'CLI-only' in part and 'uses a screen MUST map' in part and 'Screen ID' in part
+    for part in (master.split('##### 0.4 ')[1].split('##### 0.5 ')[0],
+                 master.split('##### 11.3 ')[1].split('---')[0]):
+        assert '§9.1' in part and 'waiver with an owner and expiry' in part and 'pure refactor' in part
+        assert 'no doc change required' not in part
+
+
+def test_cross_repo_changes_protect_existing_readers():
+    spec = (ROOT / 'SPECIFICATION.md').read_text()
+    baseline = spec.split('### 3.3 ')[1].split('### 3.4 ')[0]
+    assert 'atomic cutover for an internal, non-persisted interface' in baseline
+    assert 'Cached records and queued messages' in baseline
+    sequence = spec.split('### 11.2 ')[1].split('## 12. ')[0]
+    assert sequence.index('fixtures') < sequence.index('every affected reader') < sequence.index('Enable writers')
+    checklist = spec.split('### B.4 ')[1].split('---')[0]
+    assert 'server readiness for new requests and client readiness for new responses' in checklist
+    appendix = next((ROOT / 'appendices').glob('appendix-e-*.md')).read_text()
+    direction = appendix.split('##### 9.4 ')[1].split('##### 9.5 ')[0]
+    assert direction.index('existing clients accept') < direction.index('enable the server to emit')
+    assert direction.index('deploy server support') < direction.index('enable clients to send')
+
+
+def test_acceptance_preserves_exceptions_and_failure_modes():
+    edition = (ROOT / 'modules/edition-1.5.md').read_text()
+    assert '封闭对象未声明后者时必须拒绝' in edition
+    cases = {line.split('|')[1].strip(): line for line in
+             (ROOT / 'modules/acceptance-1.5.md').read_text().splitlines() if line.startswith('| A')}
+    assert all(term in cases['A01.2'] for term in ('仓库外纯分析', '不改共享状态', '事前批准免集成'))
+    assert all(term in cases['A04.3'] for term in ('事实未知时保留 unknown', '记录求值失败', '合法 false'))
+    assert '拒绝跨阶段使用' in cases['A16.3'] and '重新裁定或按受保护的等价规则确认' in cases['A16.3']

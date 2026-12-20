@@ -539,25 +539,25 @@ Every contract change MUST be labeled as one of:
 Use these patterns to avoid deadlocks:
 
 - **Be liberal in what you accept (read), conservative in what you emit (write)**
-- **Extend producer first** to accept both old and new forms
-- **Update consumers** to send/use the new form
+- **Prepare readers first** for both old and new forms, in each direction
+- **Enable writers** only when the affected readers accept the new form
 - **Remove old behavior** only after a measurable adoption window
 
 ##### 9.4 Ordering depends on direction
 
 **Correction:** “Contract‑first” is a design discipline, not a mandate to publish a new stable contract version before any implementation exists.
 
-Recommended practical ordering (Compatibility Mode):
+Prepare the draft contract and fixtures first (§11.2). Check each direction independently. An optional field can still break a strict reader.
 
 - **Additive response fields (producer → consumer):**
-  1) producer starts emitting the field (optional),
-  2) contract/fixtures updated and released,
-  3) consumers start using it.
+  1) verify that existing clients accept the field and update incompatible clients first,
+  2) publish the tested contract and fixtures,
+  3) enable the server to emit the field, then let clients use it.
 
 - **Additive request fields (consumer → producer):**
-  1) producer becomes tolerant and/or implements new behavior behind a feature flag,
-  2) contract/fixtures updated and released,
-  3) consumers start sending the field.
+  1) deploy server support for both old and new requests,
+  2) publish the tested contract and fixtures,
+  3) enable clients to send the field.
 
 - **New endpoint/topic:**
   1) producer implements and deploys,

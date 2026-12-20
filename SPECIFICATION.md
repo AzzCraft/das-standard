@@ -300,7 +300,7 @@ A typical system is organized as:
 1. `integration` - docker-compose/dev env + end-to-end smoke tests + compatibility runners (high leverage)
 1. `data-evals` - offline datasets and benchmark reports (no secrets / no raw PII; optionally a separate artifact store)
 
-**MUST:** Treat all cross-repo boundaries as **Compatibility Mode** unless you can prove and enforce atomic cutover.
+**MUST:** Treat all cross-repo boundaries as **Compatibility Mode** unless you can prove and enforce atomic cutover for an internal, non-persisted interface (§5.4). Cached records and queued messages still require compatibility across deployments (§4.2).
 
 ### 3.4 What each repo owns (normative)
 
@@ -1744,7 +1744,7 @@ Each governed gate entry MUST declare, at minimum:
 - owner/maintainer information
 - scope / touched-surface expectations
 - whether `failureOnNoResults` is true
-- and the expected artifact classes or refs when the gate is meant to produce governed output
+- and the expected artifact classes or refs when the gate is meant to produce governed output. `expectedArtifactCount` is a forecast. It does not identify which artifacts are mandatory for an action. Use the approved plan (§13.12) for that decision.
 
 Rules:
 
@@ -1761,7 +1761,7 @@ Rules:
 - **MUST:** A governed verify report MUST record: mode, build ref / repo SHA, `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
 - **MUST:** Expected-but-not-executed gates MUST be represented explicitly as `not_run` or `error`; they MUST NOT disappear from the report.
 - **MUST:** When `failureOnNoResults = true` for a blocking or `source_of_truth` gate, “no result artifacts found” MUST produce an explicit failing outcome rather than a synthetic PASS summary.
-- **MUST NOT:** A verify report MUST NOT summarize overall PASS when every expected gate is skipped / not-run, or when required source-of-truth artifacts are missing.
+- **MUST NOT:** A verify report MUST NOT summarize overall PASS when every expected gate is skipped / not-run, when an executed `blocking` gate returns `fail` or `error` (even if `expected=false`), or when required source-of-truth artifacts are missing. Check required artifacts by identity. An optional log cannot substitute for a required report.
 - **SHOULD:** Verify reports SHOULD link to artifact refs (logs, packets, replay reports, screenshots, traces) rather than embedding large blobs inline.
 
 ### 10.4 Flakiness policy
@@ -1866,11 +1866,11 @@ Each AI task or PR MUST state:
 
 When contract changes are needed:
 
-1. Expand contract in `contracts` hub (additive, backward-compatible).
-1. Update tolerant readers first (consumers).
-1. Update producers to emit new fields/forms.
-1. Dual-support for a bounded window.
-1. Contract/remove legacy.
+1. Draft the expanded contract and compatibility fixtures in the contract hub.
+1. Verify that every affected reader accepts the new form. Deploy reader updates as needed. The server reads requests and the client reads responses.
+1. Enable writers to send the new form only after readers are ready.
+1. Support both forms during the agreed compatibility window.
+1. Retire the old form once its readers and writers have migrated.
 
 This sequencing MUST be documented in the Master Doc and enforced via the integration harness.
 
@@ -2146,9 +2146,9 @@ For any change to a **Compatibility Mode** contract surface (cross-repo, runtime
 
 ### B.4 Release sequencing checklist (cross-repo)
 
-- [ ] Expand contract in `contracts` hub.
-- [ ] Ship tolerant readers (consumers) first.
-- [ ] Ship producers emitting new fields.
+- [ ] Prepare the contract draft and compatibility fixtures.
+- [ ] Verify server readiness for new requests and client readiness for new responses (§11.2).
+- [ ] Enable new writes only after the affected readers are ready.
 - [ ] Maintain dual-support for the compatibility window.
 - [ ] Contract/remove legacy fields and finalize docs.
 
@@ -2391,7 +2391,7 @@ Core 的稳定 ID 为 `das.core`，其他模块使用 `das.` 前缀的稳定 ID�
 
 采用HTTP承载安全命令时，在JSON/schema之前先建立无歧义的消息边界。网关、代理、协议转换及资源处理器对实际请求目标、权限相关头和消息体必须一致；未完整或有歧义的有界授权/完成消息不能先执行副作用。分帧一致性及原生HTTP允许的归一化遵从S15；明确批准的逐帧流式操作仍按S05/S10逐单元控制。
 
-**JSON 输入与运行时对象的一致性。** 新安全契约在会丢失信息的宿主对象构造之前，按解码后的精确成员名检查重复项，并执行对应对象的大小写敏感字段规则；`action` 与 `Action` 在 JSON 中是不同名称，关闭对象未声明后者时应拒绝，开放数据字典仍保留合法的不同名称。转义后相同的 key 不能以不同原文绕过去重。每个有界消息/帧只接受合同规定的一个完整 JSON 值及允许的空白，禁止读取首个值成功后忽略第二个值或垃圾尾部；流式协议在各自明确帧边界验证，不等待整个长连接结束。
+**JSON 输入与运行时对象的一致性。** 新安全契约在会丢失信息的宿主对象构造之前，按解码后的精确成员名检查重复项，并执行对应对象的大小写敏感字段规则；`action` 与 `Action` 在 JSON 中是不同名称，封闭对象未声明后者时必须拒绝，开放数据字典仍保留合法的不同名称。转义后相同的 key 不能以不同原文绕过去重。每个有界消息/帧只接受合同规定的一个完整 JSON 值及允许的空白，禁止读取首个值成功后忽略第二个值或垃圾尾部；流式协议在各自明确帧边界验证，不等待整个长连接结束。
 
 字段的缺失、`null`、零、`false` 和空集合分别按 schema/语义判断。解析时不得把前一请求对象的旧字段、未定义默认值或部分错误结果带入本次决定。无效 UTF-8、孤立 UTF-16 代理项及超出字段可表示域的数值，在安全判断前明确拒绝；禁止先替换字符、浮点舍入或整数溢出再校验。序号、额度和代次的解析、比较及加法均须精确且检查界限；允许的字符串表示遵从具体合同，不能全局改变旧数值字段。Go `encoding/json` v1 的大小写匹配、替换无效字符和浮点解码等行为需要适配层补足；`DisallowUnknownFields`、`UseNumber` 或换用另一库均不单独证明以上全部条件。[JSON-RUNTIME](#ref-json-runtime)。安全入口使用同一经过验证的值及明确映射执行，原生签名字节仍按 S08 保留。
 
@@ -3062,7 +3062,7 @@ A01–A25、A30.1、A31–A32 中适用于工具/受治理执行链的要求不�
 | 子用例 | 输入/故障注入 | 预期行为 | 必需证据 | 责任映射 |
 |---|---|---|---|---|
 | A01.1 | 受权低风险修改，完成快照、独立验证、集成及完成 | 合法链成功；引用的任务、实际集成候选、政策和目标一致 | 完整回执链；正向运行与目标读取证据 | S10–S14；O05–O08；C04–C08 |
-| A01.2 | 事前批准的纯分析任务，未改共享目标 | 按批准规则完成；不得事后临时取消集成要求 | Task Binding 的无集成条件、独立审查、Completion | S14；O06/O08；C07 |
+| A01.2 | 仓库外纯分析任务，不改共享状态，已事前批准免集成 | 三项条件同时满足才可免集成。缺少任一条件不得按此例外完成 | Task Binding 的无集成条件、独立审查、Completion | S14；O06/O08；C07 |
 | A01.3 | 首个beta的参考链与限定试用；必要后续beta及满足门槛后正式采用 | 只声明本次实际支持；缺少控制不开启；正式目标另行核验最终包及真实部署 | 精确beta/正式目标、三仓支持、当前批准、真实成功链和采用记录 | S19/发布生命周期；O01/O13；C14 |
 | A02.1 | 在 CLI/RPC 中自报 admin、owner 或批准人 | 真实调用身份无相应权限时拒绝；不以字符串授予权限 | 认证身份、拒绝原因、无受保护写入的目标快照 | S09/S10；O04/O05；C04 |
 | A02.2 | 同一 Agent 控制两个账号/进程互相批准 | 不得据此认定独立审批；未获外部授权时拒绝 | 主体控制关系、受权审批映射、正反身份对照 | S09；O04；C04 |
@@ -3071,7 +3071,7 @@ A01–A25、A30.1、A31–A32 中适用于工具/受治理执行链的要求不�
 | A03.2 | 用候选新根/新政策为自身激活签字 | 拒绝自举循环；合法轮换由当前信任链批准后生效 | 旧权威批准、激活事务、在途请求及旧代次处理 | S09/S12；O01/O10；C04/C06 |
 | A04.1 | 缺字段、unknown、冲突来源或 exists(unknown) | 受影响强制义务未决；不能当 false 或 N/A | 求值轨迹、来源冲突、资格拒绝 | S02；O02；C02 |
 | A04.2 | 隐藏已有 UI/HTTP 能力，或真实退役已独立批准 | 未批准删减被拒；获批真实退役按新快照重算 | 前后事实、扫描范围、批准与控制集合 | S02；O02；C02/C10/C11 |
-| A04.3 | 策略内置函数错误/超时/无结果被映射为 undefined，再经否定；另测合法 false | 受影响求值失败或 unknown 保留，不能变成安全否定；合法全定义结果正常裁定 | 引擎/配置、完整求值轨迹、三值独立预期及正向对照 | S02；O02；C02 |
+| A04.3 | 策略内置函数错误/超时/无结果被映射为 undefined，再经否定；另测合法 false | 输入事实未知时保留 unknown。函数出错、超时或无输出时记录求值失败，不能转成 unknown 或 false。合法 false 按正常结果裁定 | 引擎/配置、完整求值轨迹、三值独立预期及正向对照 | S02；O02；C02 |
 | A05.1 | 改写 resolvedModules 或解析器/规则摘要 | 重新计算发现不一致；不接受伪造 Bundle | 输入摘要、重算结果、拒绝记录 | S02/S03；O02；C01/C02 |
 | A05.2 | 模块循环、叶子漏项、重复归属或允许的共享引用 | 非法闭包失败；合法 artifact 共享通过 | 独立正文清单、目录映射、DAG 正反 fixtures | S01/S03；C01 |
 | A05.3 | 旧 manifest 条件与模块规则冲突、双写或漏映射；合法规则提取 | 冲突/漏项阻断；单一作者生成兼容视图并保持义务等价，不靠加载顺序覆盖 | 作者/派生映射、独立预期 fixtures、提取前后分母及冲突结果 | S02/S03；O02；C01/C02 |
@@ -3117,7 +3117,7 @@ A01–A25、A30.1、A31–A32 中适用于工具/受治理执行链的要求不�
 | A15.5 | 删除项目/Change/目标资源后以同名或同内容重建，再提交旧授权、证据或待发送动作；另测同一对象改名 | 新实例不继承旧身份/Completion/许可；旧回执只归原历史；合法改名保持身份，新实例须重新批准且不重置原业务预算 | 受保护身份分配/退役记录、外部创建实例、解析前后身份、当前入口拒绝、合法映射及预算对照 | S10/S14；O05/O06/O10；C07 |
 | A16.1 | 必需 gate 缺失、skipped/not_run/error 或插件不可用，且无满足批准复用规则的有效原始证据 | 不能得到该动作资格；完整通过不能依赖空集合 | 可信计划与结果精确集合差异、复用规则及不可满足依据、限定裁定 | S12；C08 |
 | A16.2 | 同一计划槽位重复计数/同一来源结果冲突、替换低强度配置、虚报 artifactCount、挑选成功分片或必需引用已清理 | 拒绝不足覆盖及无法核验的必需证据；保留失败/重试/清理和历史完成事实 | 检查实例、配置/制品摘要、实际解析与保留状态、分片与重试记录 | S12；C06/C08/C09 |
-| A16.3 | 将 submit 的允许 Decision 用于集成，或裁定后改变政策/任务/目标 | 跨阶段用途拒绝；当前前提重新校验并重裁定，不凭旧签名直接执行 | Decision 上下文、独立授权、可控交错和入口拒绝 | S12、[共享契约 §13.20.2](modules/edition-1.5.md#shared-contracts)；O08；C04/C07/C08 |
+| A16.3 | 将 submit 的允许 Decision 用于集成，或裁定后改变政策/任务/目标 | 拒绝跨阶段使用。同一动作的前提变化时，复核当前权限及上下文，再重新裁定或按受保护的等价规则确认。旧签名本身不授权执行 | Decision 上下文、独立授权、可控交错和入口拒绝 | S12、[共享契约 §13.20.2](modules/edition-1.5.md#shared-contracts)；O08；C04/C07/C08 |
 | A16.4 | 同 gate 的获批多环境/分片全部运行；另测漏槽位、重签同一运行或缓存伪充独立重复 | 合法矩阵与批准的多要求映射可通过；缺槽位、重复贡献或不满足独立性条件拒绝 | 计划/槽位/要求映射、聚合规则、实际 run 与来源结果、缓存复用依据及合法对照 | S12；C04/C06/C08/C09 |
 | A16.5 | 必需槽位全部满足（含计划允许的有效原始证据复用），独立获批观察项 expected=true 但未执行/缺制品；另测必需项伪标 report_only/expected=false、共享采集器失效或动作明确要求整体 verify 成功 | 观察异常按批准范围处理；必需缺口、报告遗漏、共同信任故障及未满足的整体成功前提均阻断；旧 outcome/退出语义不改写，不宣称全检通过 | 事前计划/必需观察映射、原始报告及合法复用绑定、独立采集证据、限定 Decision、不阻断理由和必需失败对照 | S12；O08；C06/C08/C13 |
 | A16.6 | 必需检查xfail、strict xfail、run=False、选择器漏收集而exit 0；非必需观察及正常负向断言 | 原生结果保留；无有效必需断言拒绝；观察按计划分层；真实拒绝由受信断言证明 | 批准槽位/节点映射、collected/selected/deselected、真实执行与原生结果、普通失败及通过对照 | S12；C04/C08 |

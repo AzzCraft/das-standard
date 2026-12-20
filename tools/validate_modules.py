@@ -51,13 +51,13 @@ REVIEWED_CURRENT_BODIES = {
     'DAS_GOVERNANCE_COLLABORATION.md':
         '2b80175929e71586f3a0c46a139a383e7b3bdb93c1f27f1e3a1f3e977b09431b',
     'SPECIFICATION.md':
-        '7226b6f76a207b26a19641d23a9b8d5c453eff2b614b8e294ae727a2805bd357',
+        'b5422037cf5a40a7f236f08504300f4906b7e4df8814d6d8d31ed8f824edc800',
     'appendices/appendix-c-project-master-doc-template.md':
-        '179a66a900fb62cec10c79bc9fd9f4c3fd8263542fa45c44bf8e4bf4d3393185',
+        '6ba4c6be74db1a5329e6686e2ad9dc319b366ef783c9b3964adac33355cecf81',
     'appendices/appendix-d-ui-spec-appendix-template.md':
-        'e959ee7699787d3d288cdeb7f98c5dd83f97913007b64c041a2ae12fa5e9dd5e',
+        'af904980156133e31d3b49e5833bee1fefc38e5b67028e84fde5d532b023e955',
     'appendices/appendix-e-multi-repo-contract-driven-standard.md':
-        '569cf301b69273ef75255185e64c97fc28e3d00e3675262b62fea35e72924673',
+        '69eb7f9c746d22690d1c955babdd0c54b8628d4c9d8370fd03d7235ae4d1666c',
     'appendices/appendix-g-ai-product-engineering-principles-addendum.md':
         '9f899035fe57afb6917cebfe56172ae1e6cf67e3f40170d9316d31977fbde426',
     'appendices/appendix-h-ui-design-review-checklist.md':
@@ -3596,7 +3596,7 @@ EDITION_COMPLETION_GROUPS += (
         ["trusted-receiver-limits-watermarks-end-evidence", 121, "在可信接收/物化入口核对累计限额、原子水位和应用结束证据", 121, "在可信接收/物化入口核对累计限额、原子水位和应用结束证据", "MUST", ["activity.text_delta_transport"], [109, 121]],
     )),
     dict(owner=EDITION_OWNERS[6], section=6, scope=[126, 148],
-         sha256="032eb72c07bc2375fff61be553534cc4b9f6b326f572976ffdaa72e6ed17b406", rows=(
+         sha256="033ea4fd7122ff7fd9bc78a0d32eab4a9e27486a2160fd3497ffd82edcf3a331", rows=(
         ["open-noncritical-fields-known-validation", 126, "仍执行已知字段校验", 126, "仍执行已知字段校验", "MUST", ["activity.security_input"], [126, 148]],
         ["security-commands-policy-default-closed", 126, "命令、授权、policy、部署控制配置与影响安全判断的报告 envelope 默认关闭", 126, "命令、授权、policy、部署控制配置与影响安全判断的报告 envelope 默认关闭", "MUST", ["activity.security_input"], [126, 148]],
         ["namespaced-extension-no-implicit-authority", 126, "扩展只能进入显式命名空间且不能自动获得安全语义", 126, "只能", "MUST", ["activity.security_input"], [126, 148]],

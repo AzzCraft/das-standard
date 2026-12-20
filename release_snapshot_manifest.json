@@ -14,7 +14,7 @@
     "floating": false
   },
   "bundleDigestAlgorithm": "sha256",
-  "bundleDigest": "57f2f332cb1dc8e8a632af83cade8ef2f26094fb6321fd30f6a27441973728d8",
+  "bundleDigest": "1b63d329eb74c054ac464e4b10602d788d3a05e1915722279e007952d8a2ff25",
   "artifacts": [
     {
       "path": ".github/workflows/release.yml",
@@ -114,7 +114,7 @@
     },
     {
       "path": "SPECIFICATION.md",
-      "sha256": "7ffbfb2f14ed05f08081be9485ccc58b5ca9553a4e1dbfb754ebbcd24e95398b",
+      "sha256": "fe2160072e780d45b718ce6e0916eaed5a6502c1eff6673cf255395a8ecf0ff0",
       "artifactClass": "normative",
       "required": true
     },
@@ -126,13 +126,13 @@
     },
     {
       "path": "appendices/appendix-c-project-master-doc-template.md",
-      "sha256": "6ba4c6be74db1a5329e6686e2ad9dc319b366ef783c9b3964adac33355cecf81",
+      "sha256": "586d0e23cad8d9ef104dc3505836d8083aa80478eeeb0d2cede81097f583a06e",
       "artifactClass": "normative",
       "required": true
     },
     {
       "path": "appendices/appendix-d-ui-spec-appendix-template.md",
-      "sha256": "af904980156133e31d3b49e5833bee1fefc38e5b67028e84fde5d532b023e955",
+      "sha256": "af3afed9c0d1391f81ab0f2c5046d2f2c504e78ac66b284771ee52e8b4382c26",
       "artifactClass": "normative",
       "required": true
     },
@@ -186,7 +186,7 @@
     },
     {
       "path": "appendices/appendix-m-doc-family-governance-and-module-doc-templates.md",
-      "sha256": "57a29653bb7bf854bd74ba600d38e21758a81dc999975f1db8e55347b1219fbc",
+      "sha256": "1c8fb2c7e3c9e3573952daed960bba3cd2de516ea4e717781530982e78a9419b",
       "artifactClass": "normative",
       "required": true
     },
@@ -504,7 +504,7 @@
     },
     {
       "path": "migration/author-history.md",
-      "sha256": "faa7037b565b73bba59c090ba1e16dc83f9130f76f5bfdc1276f8a5266be61f0",
+      "sha256": "c81cee183c0ac5a77a27e5a407d0ad396c155ff669c8b7de8ce6b71d1e3f992d",
       "artifactClass": "supporting",
       "required": true
     },
@@ -642,7 +642,7 @@
     },
     {
       "path": "modules/requirements.md",
-      "sha256": "dee7360f2f431890345fae301f78c24692fdf5b5976dcf83cae72b7e463a482c",
+      "sha256": "0bb7aecfcca6c94ceaa4fdf77299dd103aaf3714903b380aa273b16de1c47330",
       "artifactClass": "normative",
       "required": true
     },
@@ -714,7 +714,7 @@
     },
     {
       "path": "standard_requirements.json",
-      "sha256": "b9f7760547c0d6e3c562e4bf8c423d8b591293fff193ba7db90e4b910fee7fea",
+      "sha256": "edc1fe3947fd453428c35a3528bb33e1fb5fb390cb9f2829b5aa533968308fc1",
       "artifactClass": "supporting",
       "required": true
     },
@@ -744,7 +744,7 @@
     },
     {
       "path": "suite_version_closure.schema.json",
-      "sha256": "1a22493f0fb100749ee89a9fbcf93bda465276e7eaab2814378bf98cdb0e9e22",
+      "sha256": "7f5ecaf5c2e0883ee38e13c89133b86cc6ffb8082e11bd82e65fd31e0ea44d7f",
       "artifactClass": "schema",
       "required": true
     },
@@ -864,7 +864,7 @@
     },
     {
       "path": "tools/validate_modules.py",
-      "sha256": "28c03095a937f9b3a8584956fd12d702e2be0107e8bb6a48630be54db63c4b31",
+      "sha256": "72e0389bfdb407873a8856d3e1e0549407faf2588d40dc94f38ab90f92d1affd",
       "artifactClass": "supporting",
       "required": true
     },

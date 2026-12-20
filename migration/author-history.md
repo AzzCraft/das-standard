@@ -223,6 +223,23 @@ strengths and applicability remain unchanged.
 - `appendices/appendix-e-multi-repo-contract-driven-standard.md` — `69eb7f9c746d22690d1c955babdd0c54b8628d4c9d8370fd03d7235ae4d1666c`
 - `modules/edition-1.5.md` (S06, lines 126–148) — `033ea4fd7122ff7fd9bc78a0d32eab4a9e27486a2160fd3497ffd82edcf3a331`
 
+## 2026-12-20 · Beta2 tooling lock and template follow-up
+
+Commit pins have an exact length. Screen maps cover workflows with screens.
+Synchronous AI replies use the existing Notes field. Streaming controls,
+remote cancellation and rollback have distinct instructions. The contract
+inventory records compatibility windows and the project template points to
+the SDMM core chapter. Module guidance preserves the product UI exception
+and the obligation to document backend surfaces. The verification policy
+distinguishes a check that did not run from one that ran without results.
+Task and PR templates include behavioral changes. IDs, strengths and
+activation facts remain unchanged.
+
+- `SPECIFICATION.md` — `1abdc619a71c19992c7fbf700d1ad904937458b2576510ba4b781138aa631ec3`
+- `appendices/appendix-c-project-master-doc-template.md` — `586d0e23cad8d9ef104dc3505836d8083aa80478eeeb0d2cede81097f583a06e`
+- `appendices/appendix-d-ui-spec-appendix-template.md` — `af3afed9c0d1391f81ab0f2c5046d2f2c504e78ac66b284771ee52e8b4382c26`
+- `appendices/appendix-m-doc-family-governance-and-module-doc-templates.md` — `99adda2559a80c8985af762570a373a8b0ed1f5a16a9c35981df7228bea4d414`
+
 ## Identity and generation
 
 Historical navigation unit hashes identify original 1.4 carriers. Current requirement fragments, current generated reading views and the content snapshot identify current author bytes. They serve different purposes and must not be substituted for one another. Only declared governing version/date metadata and generated tails are normalized. Current SPECIFICATION and Context Pack prefixes are rendered from the checked current authors; historical bytes do not overwrite them.

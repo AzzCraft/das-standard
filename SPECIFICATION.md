@@ -1524,7 +1524,7 @@ If the project has a user-facing UI (web/mobile/admin), it MUST maintain a UI Sp
 - explicit `Loading/Empty/Ready/Error/Permission` states, plus AI-specific `Thinking/Streaming/Repair` states when applicable (see §6.7),
 - workflow-to-screen-to-contract traceability,
 - stable test selectors for critical interactions,
-- AI interaction mode per screen (static/streaming/async_job) and the referenced contracts when applicable (citations §4.4.9; streaming §4.4.10),
+- AI interaction mode per screen (`static`, `streaming` or `async_job`) and the referenced contracts when applicable (citations §4.4.9, streaming §4.4.10). For a synchronous AI response returned in one piece, use `static`, identify the AI action in Notes and specify the applicable AI states (§6.7).
 - design system contract references (tokens/components) for shared UI surfaces (see §4.5).
 
 Headless exception:
@@ -1552,8 +1552,8 @@ Rules:
 - **MUST:** Module docs MUST declare a `Module kind` using the normative machine-readable enum (`package|library|worker|service|infra_module|tooling_module|generator|policy_pack|other`).
 - **MUST:** Module docs MUST declare `Doc family role = module_doc` explicitly.
 - **MUST:** A worker or service module doc MUST declare an explicit `Interaction profile`.
-- **MUST:** If a worker or service module has no primary end-user UI, its module-doc interaction profile MUST be `headless` and the doc MUST describe its operator/API/job/runtime surfaces.
-- **MAY:** If a worker or service module participates in a UI-bearing product surface, the module doc MAY declare the applicable project interaction profile (`standard_ui` or `hfvi_canvas_webgl_game`) instead of `headless`.
+- **MUST:** For a worker or service without its own primary end-user UI, the module doc MUST use `headless` unless the module participates in a product UI and adopts that product’s applicable profile. In either case the doc MUST describe its operator/API/job/runtime surfaces.
+- **MAY:** A worker or service that participates in a product UI MAY use the corresponding `standard_ui` or `hfvi_canvas_webgl_game` profile.
 - **MUST NOT:** Pure package/library/tooling modules MUST NOT be forced to invent a fake interaction profile; if interaction profile is not applicable, the doc MUST say so explicitly outside the project-level interaction-profile enum.
 - **MUST:** Module docs MUST declare whether determinism is applicable.
 - **MUST:** A `Determinism` section is required when the module contains:
@@ -1768,7 +1768,7 @@ Rules:
 
 - **MUST:** Tests that gate merges MUST be stable. Flaky tests MUST be quarantined with an owner and a plan (do not “retry forever”).
 - **SHOULD:** Prefer deterministic substitutes (record/replay, contract fixtures, stubs) over live external dependencies in CI.
-- **MUST:** “No results found” or “suite did not run” MUST be treated as an explicit failure for gates that are expected to produce governed output.
+- **MUST:** Record an expected check that did not run as `not_run` or `error`. If a `blocking` or `source_of_truth` check ran with `failureOnNoResults=true` but produced no results, record `fail` or `error` (§10.3.2). Apply the approved plan (§13.12) to decide whether the action may proceed. Preserve the original outcome of independent observations.
 
 ### 10.5 Tooling reproducibility, enforcement classes, and source-of-truth rules
 
@@ -1857,7 +1857,7 @@ See Appendix L plus the machine-readable schemas shipped with this version of th
 Each AI task or PR MUST state:
 
 - **Scope**: which repo(s), which module(s), which contract surfaces.
-- **Contract impact**: none/additive/breaking (with compatibility plan if breaking).
+- **Contract impact**: none/additive/behavioral/breaking. Include a compatibility plan if breaking. For behavioral changes, document and test the new behavior even when the schema is unchanged. Follow B.2 for Compatibility Mode.
 - **Determinism & replay**: declared tier; whether replay is expected.
 - **Budgets**: what budgets are enforced/changed.
 - **Verification**: exact `verify` commands and expected outcomes.
@@ -2139,7 +2139,7 @@ For any change to a **Compatibility Mode** contract surface (cross-repo, runtime
 
 - [ ] Scope is small and stated (files/modules/repos).
 - [ ] Boundary rules respected (no deep imports, no new cycles).
-- [ ] Contract impact classified (none/additive/breaking + plan).
+- [ ] Contract impact classified (none/additive/behavioral/breaking). Document and test behavioral changes. Include a plan for breaking changes and apply B.2 in Compatibility Mode.
 - [ ] Determinism tier declared and tested.
 - [ ] Budgets enforced and recorded (RunManifest/PipelineResult when applicable).
 - [ ] `verify` commands provided and executed.

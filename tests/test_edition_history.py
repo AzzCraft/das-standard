@@ -490,3 +490,53 @@ def test_acceptance_preserves_exceptions_and_failure_modes():
     assert all(term in cases['A01.2'] for term in ('仓库外纯分析', '不改共享状态', '事前批准免集成'))
     assert all(term in cases['A04.3'] for term in ('事实未知时保留 unknown', '记录求值失败', '合法 false'))
     assert '拒绝跨阶段使用' in cases['A16.3'] and '重新裁定或按受保护的等价规则确认' in cases['A16.3']
+
+
+def test_screen_maps_and_ai_modes_follow_the_actual_interaction():
+    ui = next((ROOT / 'appendices').glob('appendix-d-*.md')).read_text()
+    spec = (ROOT / 'SPECIFICATION.md').read_text()
+    maps = ui.split('#### 3. ')[1].split('##### W1')[0]
+    assert 'workflows that use screens' in maps and '§1.3' in maps
+    assert 'per canonical workflow' not in maps and 'required for W1..Wn' not in maps
+    for part in (spec.split('### 9.3 ')[1].split('### 9.4 ')[0], ui.split('#### 2. ')[1].split('#### 3. ')[0]):
+        assert 'synchronous AI' in part and 'static' in part and 'Notes' in part
+    assert '`{{static|streaming|async_job}}`' in ui and 'Synchronous AI summary' in ui
+    states, controls = ui.split('**Controls and interactions (required)**')
+    assert 'optimistic' not in states.lower()
+    assert 'optimistic' in controls and 'roll back' in controls
+    assert 'stop generation' in controls and 'remote operation' in controls
+
+
+def test_master_contract_inventory_and_task_impact_match_the_standard():
+    master = next((ROOT / 'appendices').glob('appendix-c-*.md')).read_text()
+    assert 'SDMM principles: §5' in master
+    inventory = master.split('##### 5.2 ')[1].split('##### 5.3 ')[0]
+    table = [row.split('|') for row in inventory.splitlines() if row.startswith('|')][:3]
+    column = table[0].index(' Compatibility window ')
+    assert len(table[0]) == len(table[1]) == len(table[2]) and 'WINDOW' in table[2][column]
+    spec = (ROOT / 'SPECIFICATION.md').read_text()
+    for part in (spec.split('### 11.1 ')[1].split('### 11.2 ')[0],
+                 spec.split('### B.3 ')[1].split('### B.4 ')[0]):
+        assert 'none/additive/behavioral/breaking' in part and 'B.2' in part
+
+
+def test_service_profile_exception_keeps_backend_documentation():
+    spec = (ROOT / 'SPECIFICATION.md').read_text()
+    module = next((ROOT / 'appendices').glob('appendix-m-*.md')).read_text()
+    for part in (spec.split('### 9.4 ')[1].split('### 9.5 ')[0], module.split('**Module kind:**')[1]):
+        assert 'headless' in part and 'participates in' in part and 'product UI' in part
+        assert 'operator/API/job/runtime surfaces' in part
+    catalog = json.loads((ROOT / 'standard_requirements.json').read_text())
+    rows = {row['criterion']: row for row in catalog['requirements']}
+    for key in ('worker-service-headless', 'worker-service-surfaces'):
+        assert rows[key]['activation'] == {'op': 'all', 'args': [
+            {'op': 'fact', 'key': 'activity.worker_or_service_doc'},
+            {'op': 'fact', 'key': 'module.no_primary_end_user_ui'}]}
+    ref = rows['worker-service-headless']['bodyRefs'][0]
+    assert 'unless' in validator.source_fragment(ROOT, ref)
+
+
+def test_failure_policy_distinguishes_missing_run_from_missing_output():
+    policy = (ROOT / 'SPECIFICATION.md').read_text().split('### 10.4 ')[1].split('### 10.5 ')[0]
+    assert '`not_run` or `error`' in policy and '`fail` or `error`' in policy
+    assert 'failureOnNoResults' in policy and '§13.12' in policy

@@ -12936,7 +12936,7 @@ Activation: `{"args":[{"key":"activity.user_facing_ui","op":"fact"},{"key":"ui.a
 
 Context and exceptions: [SPECIFICATION.md:1521–1528](#requirement-context-243)
 
-If the project has a user-facing UI (web/mobile/admin), it MUST maintain a UI Spec Appendix (Appendix D) that defines: AI interaction mode per screen (static/streaming/async_job) and the referenced contracts when applicable (citations §4.4.9; streaming §4.4.10)
+If the project has a user-facing UI (web/mobile/admin), it MUST maintain a UI Spec Appendix (Appendix D) that defines: AI interaction mode per screen (`static`, `streaming` or `async_job`) and the referenced contracts when applicable (citations §4.4.9, streaming §4.4.10). For a synchronous AI response returned in one piece, use `static`, identify the AI action in Notes and specify the applicable AI states (§6.7).
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0108`.
 
@@ -12970,7 +12970,7 @@ If the project has a user-facing UI (web/mobile/admin), it MUST maintain a UI Sp
 - explicit `Loading/Empty/Ready/Error/Permission` states, plus AI-specific `Thinking/Streaming/Repair` states when applicable (see §6.7),
 - workflow-to-screen-to-contract traceability,
 - stable test selectors for critical interactions,
-- AI interaction mode per screen (static/streaming/async_job) and the referenced contracts when applicable (citations §4.4.9; streaming §4.4.10),
+- AI interaction mode per screen (`static`, `streaming` or `async_job`) and the referenced contracts when applicable (citations §4.4.9, streaming §4.4.10). For a synchronous AI response returned in one piece, use `static`, identify the AI action in Notes and specify the applicable AI states (§6.7).
 - design system contract references (tokens/components) for shared UI surfaces (see §4.5).
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0108`.
@@ -12985,7 +12985,7 @@ Activation: `{"key":"activity.user_facing_ui","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1521–1528](#requirement-context-243)
 
-If the project has a user-facing UI (web/mobile/admin), it MUST maintain a UI Spec Appendix (Appendix D) that defines: AI interaction mode per screen (static/streaming/async_job) and the referenced contracts when applicable (citations §4.4.9; streaming §4.4.10)
+If the project has a user-facing UI (web/mobile/admin), it MUST maintain a UI Spec Appendix (Appendix D) that defines: AI interaction mode per screen (`static`, `streaming` or `async_job`) and the referenced contracts when applicable (citations §4.4.9, streaming §4.4.10). For a synchronous AI response returned in one piece, use `static`, identify the AI action in Notes and specify the applicable AI states (§6.7).
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0108`.
 
@@ -13069,7 +13069,7 @@ Activation: `{"args":[{"key":"activity.worker_or_service_doc","op":"fact"},{"key
 
 Context and exceptions: [SPECIFICATION.md:1547–1568](#requirement-context-237)
 
-**MUST:** If a worker or service module has no primary end-user UI, its module-doc interaction profile MUST be `headless` and the doc MUST describe its operator/API/job/runtime surfaces.
+**MUST:** For a worker or service without its own primary end-user UI, the module doc MUST use `headless` unless the module participates in a product UI and adopts that product’s applicable profile. In either case the doc MUST describe its operator/API/job/runtime surfaces.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0112`.
 
@@ -13097,7 +13097,7 @@ Activation: `{"args":[{"key":"activity.worker_or_service_doc","op":"fact"},{"key
 
 Context and exceptions: [SPECIFICATION.md:1547–1568](#requirement-context-237)
 
-**MUST:** If a worker or service module has no primary end-user UI, its module-doc interaction profile MUST be `headless` and the doc MUST describe its operator/API/job/runtime surfaces.
+**MUST:** For a worker or service without its own primary end-user UI, the module doc MUST use `headless` unless the module participates in a product UI and adopts that product’s applicable profile. In either case the doc MUST describe its operator/API/job/runtime surfaces.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0112`.
 
@@ -19923,7 +19923,7 @@ Activation: `{"key":"activity.governed_output_gate","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1767–1771](#requirement-context-380)
 
-**MUST:** “No results found” or “suite did not run” MUST be treated as an explicit failure for gates that are expected to produce governed output.
+**MUST:** Record an expected check that did not run as `not_run` or `error`. If a `blocking` or `source_of_truth` check ran with `failureOnNoResults=true` but produced no results, record `fail` or `error` (§10.3.2). Apply the approved plan (§13.12) to decide whether the action may proceed. Preserve the original outcome of independent observations.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0138`.
 
@@ -23852,7 +23852,7 @@ Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:151–169](#requirement-context-451)
 
-**Controls and interactions (required)** Element | Selector (test id) | Interaction | Validation | System effect | Contracts | Notes
+**Controls and interactions (required)** For an optimistic update, use the action’s Notes to describe how to roll back on failure and show a safe error (§6.7.4). Element | Selector (test id) | Interaction | Validation | System effect | Contracts | Notes
 
 [Normative source](../appendices/appendix-d-ui-spec-appendix-template.md); legacy unit: `legacy-guide-d-controls-record`.
 
@@ -24146,7 +24146,7 @@ Activation: `{"args":[{"key":"activity.ai_task_or_pr","op":"fact"},{"key":"chang
 
 Context and exceptions: [SPECIFICATION.md:1860–1860](#requirement-context-459)
 
-Each AI task or PR MUST state: **Contract impact**: none/additive/breaking (with compatibility plan if breaking).
+Each AI task or PR MUST state: **Contract impact**: none/additive/behavioral/breaking. Include a compatibility plan if breaking. For behavioral changes, document and test the new behavior even when the schema is unchanged. Follow B.2 for Compatibility Mode.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0144`.
 
@@ -24174,7 +24174,7 @@ Activation: `{"key":"activity.ai_task_or_pr","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1860–1860](#requirement-context-459)
 
-Each AI task or PR MUST state: **Contract impact**: none/additive/breaking (with compatibility plan if breaking).
+Each AI task or PR MUST state: **Contract impact**: none/additive/behavioral/breaking. Include a compatibility plan if breaking. For behavioral changes, document and test the new behavior even when the schema is unchanged. Follow B.2 for Compatibility Mode.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0144`.
 
@@ -40691,13 +40691,13 @@ A branch copy of this Master Doc **MUST NOT** be marked `active` unless:
 <a id="requirement-context-232"></a>
 ## appendices/appendix-c-project-master-doc-template.md:621–625
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–292.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–351.
 
 ##### 5.2 Contract inventory index (required)
 
-| Contract ID | Type | Purpose | Owner | Schema ref | Semantics ref | Fixtures ref | Checks ref |
-|---|---|---|---|---|---|---|---|
-| `API-001` | API | `{{...}}` | `{{TEAM}}` | `{{PATH_OR_ID}}` | `{{PATH}}` | `{{PATH}}` | `{{COMMAND_OR_PATH}}` |
+| Contract ID | Type | Purpose | Owner | Schema ref | Semantics ref | Fixtures ref | Checks ref | Compatibility window |
+|---|---|---|---|---|---|---|---|---|
+| `API-001` | API | `{{...}}` | `{{TEAM}}` | `{{PATH_OR_ID}}` | `{{PATH}}` | `{{PATH}}` | `{{COMMAND_OR_PATH}}` | `{{WINDOW_OR_REGISTRY_LINK}}` |
 
 <a id="requirement-context-233"></a>
 ## SPECIFICATION.md:1473–1473
@@ -40759,7 +40759,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 <a id="requirement-context-237"></a>
 ## SPECIFICATION.md:1547–1568
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–2176.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–2182.
 
 - **MUST:** A package/library/module MUST have its own module-level MASTER_DOC (or an equivalent doc-family member) if it is:
   - published outside its local module boundary,
@@ -40769,8 +40769,8 @@ Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–21
 - **MUST:** Module docs MUST declare a `Module kind` using the normative machine-readable enum (`package|library|worker|service|infra_module|tooling_module|generator|policy_pack|other`).
 - **MUST:** Module docs MUST declare `Doc family role = module_doc` explicitly.
 - **MUST:** A worker or service module doc MUST declare an explicit `Interaction profile`.
-- **MUST:** If a worker or service module has no primary end-user UI, its module-doc interaction profile MUST be `headless` and the doc MUST describe its operator/API/job/runtime surfaces.
-- **MAY:** If a worker or service module participates in a UI-bearing product surface, the module doc MAY declare the applicable project interaction profile (`standard_ui` or `hfvi_canvas_webgl_game`) instead of `headless`.
+- **MUST:** For a worker or service without its own primary end-user UI, the module doc MUST use `headless` unless the module participates in a product UI and adopts that product’s applicable profile. In either case the doc MUST describe its operator/API/job/runtime surfaces.
+- **MAY:** A worker or service that participates in a product UI MAY use the corresponding `standard_ui` or `hfvi_canvas_webgl_game` profile.
 - **MUST NOT:** Pure package/library/tooling modules MUST NOT be forced to invent a fake interaction profile; if interaction profile is not applicable, the doc MUST say so explicitly outside the project-level interaction-profile enum.
 - **MUST:** Module docs MUST declare whether determinism is applicable.
 - **MUST:** A `Determinism` section is required when the module contains:
@@ -40787,7 +40787,7 @@ Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–21
 <a id="requirement-context-238"></a>
 ## SPECIFICATION.md:1543–1576
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–2890.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–2896.
 
 Monorepos and hybrid repos often contain more than deployable apps: packages, SDKs, workers, shared generators, policy packs, and infra modules. The standard MUST say when these modules need docs and when they need determinism metadata.
 
@@ -40801,8 +40801,8 @@ Rules:
 - **MUST:** Module docs MUST declare a `Module kind` using the normative machine-readable enum (`package|library|worker|service|infra_module|tooling_module|generator|policy_pack|other`).
 - **MUST:** Module docs MUST declare `Doc family role = module_doc` explicitly.
 - **MUST:** A worker or service module doc MUST declare an explicit `Interaction profile`.
-- **MUST:** If a worker or service module has no primary end-user UI, its module-doc interaction profile MUST be `headless` and the doc MUST describe its operator/API/job/runtime surfaces.
-- **MAY:** If a worker or service module participates in a UI-bearing product surface, the module doc MAY declare the applicable project interaction profile (`standard_ui` or `hfvi_canvas_webgl_game`) instead of `headless`.
+- **MUST:** For a worker or service without its own primary end-user UI, the module doc MUST use `headless` unless the module participates in a product UI and adopts that product’s applicable profile. In either case the doc MUST describe its operator/API/job/runtime surfaces.
+- **MAY:** A worker or service that participates in a product UI MAY use the corresponding `standard_ui` or `hfvi_canvas_webgl_game` profile.
 - **MUST NOT:** Pure package/library/tooling modules MUST NOT be forced to invent a fake interaction profile; if interaction profile is not applicable, the doc MUST say so explicitly outside the project-level interaction-profile enum.
 - **MUST:** Module docs MUST declare whether determinism is applicable.
 - **MUST:** A `Determinism` section is required when the module contains:
@@ -40913,7 +40913,7 @@ Manual traceability tables rot quickly unless the maintenance cost is near-zero.
 <a id="requirement-context-243"></a>
 ## SPECIFICATION.md:1521–1528
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–627.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–781.
 
 If the project has a user-facing UI (web/mobile/admin), it MUST maintain a UI Spec Appendix (Appendix D) that defines:
 
@@ -40921,17 +40921,17 @@ If the project has a user-facing UI (web/mobile/admin), it MUST maintain a UI Sp
 - explicit `Loading/Empty/Ready/Error/Permission` states, plus AI-specific `Thinking/Streaming/Repair` states when applicable (see §6.7),
 - workflow-to-screen-to-contract traceability,
 - stable test selectors for critical interactions,
-- AI interaction mode per screen (static/streaming/async_job) and the referenced contracts when applicable (citations §4.4.9; streaming §4.4.10),
+- AI interaction mode per screen (`static`, `streaming` or `async_job`) and the referenced contracts when applicable (citations §4.4.9, streaming §4.4.10). For a synchronous AI response returned in one piece, use `static`, identify the AI action in Notes and specify the applicable AI states (§6.7).
 - design system contract references (tokens/components) for shared UI surfaces (see §4.5).
 
 <a id="requirement-context-244"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:139–149
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–1135.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–1129.
 
 **AI-native states (required if this screen includes AI interaction)**
 
-> Use these when the screen’s AI interaction mode is `streaming` / `async_job` / `optimistic`, or when AI-generated content is user-facing.
+> Document the states that apply to the AI action, including synchronous replies. A local UI update alone does not require AI states.
 
 | State ID | Name | When shown | Visual reference | Acceptance notes |
 |---|---|---|---|---|
@@ -43202,13 +43202,13 @@ To control cost while keeping discipline, `verify` MUST support **two standard m
 <a id="requirement-context-380"></a>
 ## SPECIFICATION.md:1767–1771
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–437.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–640.
 
 ### 10.4 Flakiness policy
 
 - **MUST:** Tests that gate merges MUST be stable. Flaky tests MUST be quarantined with an owner and a plan (do not “retry forever”).
 - **SHOULD:** Prefer deterministic substitutes (record/replay, contract fixtures, stubs) over live external dependencies in CI.
-- **MUST:** “No results found” or “suite did not run” MUST be treated as an explicit failure for gates that are expected to produce governed output.
+- **MUST:** Record an expected check that did not run as `not_run` or `error`. If a `blocking` or `source_of_truth` check ran with `failureOnNoResults=true` but produced no results, record `fail` or `error` (§10.3.2). Apply the approved plan (§13.12) to decide whether the action may proceed. Preserve the original outcome of independent observations.
 
 <a id="requirement-context-381"></a>
 ## SPECIFICATION.md:1773–1790
@@ -44145,11 +44145,11 @@ Optional advanced automation:
 <a id="requirement-context-439"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:83–86
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–635.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–723.
 
 Notes:
 - **MUST:** Every Screen ID (`UI-###`) MUST correspond to a named Frame or a stable location in an approved, version-pinned alternative design baseline. Record its version/digest and locator; for example an approved UI Spec revision plus `#screen-orders`, rather than a fabricated frame ID (S16).
-- **AI interaction mode values:** `static` (no user-facing AI), `streaming` (incremental output), `async_job` (long-running job/poll), `optimistic` (optimistic local updates with rollback).
+- Use `static` for screens without AI or with a synchronous AI response. For the latter, name the AI action in Notes (for example, “Synchronous AI summary”) and specify its applicable AI states in §4. Use `streaming` for incremental output and `async_job` for a background job.
 - **SHOULD (advanced):** Automate this via the design-to-code traceability check described in §6.6 (detect orphaned specs and rotting links).
 
 <a id="requirement-context-440"></a>
@@ -44319,9 +44319,9 @@ Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendi
 <a id="requirement-context-451"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:151–169
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–863.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–1166.
 
-**Controls and interactions (required)**
+**Controls and interactions (required)** For an optimistic update, use the action’s Notes to describe how to roll back on failure and show a safe error (§6.7.4).
 
 | Element | Selector (test id) | Interaction | Validation | System effect | Contracts | Notes |
 |---|---|---|---|---|---|---|
@@ -44338,23 +44338,23 @@ Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendi
 **Loading / progress / cancellation**
 - Loading (network latency) indicator rules: `{{RULES}}`
 - Thinking/AI processing indicator rules: `{{RULES}}` (use progress/stage summaries; distinguish from Loading)
-- Streaming: `{{YES|NO}}` (if YES: contract `STREAM-###`, mode `append|replace`, scroll anchoring policy, stop/pause UX)
-- Cancellation: `{{ALLOW|DISALLOW}}` (and why)
+- Streaming: `{{YES|NO}}`. If yes, specify the `STREAM-###` contract, `append` or `replace`, scroll anchoring and how the user can stop generation (§6.7.2).
+- Cancellation of a remote operation: `{{ALLOW|DISALLOW}}` (and why). Stopping generation is required for streams even if the remote operation cannot be cancelled. Do not assume it was undone.
 
 <a id="requirement-context-452"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:77–86
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–1019.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–1079.
 
 #### 2. Screen inventory (required)
 
 | Screen ID | Name | Surface | AI interaction mode | Route ID | Primary workflow(s) | Feature ID(s) | Design link | Notes |
 |---|---|---|---|---|---|---|---|---|
-| `UI-001` | `{{SCREEN_NAME}}` | `web|h5|admin|mobile` | `static|streaming|async_job|optimistic` | `{{ROUTE_ID}}` | `W1, W3` | `F-001` | `[[APPROVED_DESIGN_LOCATION]]` | `{{NOTES}}` |
+| `UI-001` | `{{SCREEN_NAME}}` | `web\|h5\|admin\|mobile` | `static` | `{{ROUTE_ID}}` | `W1, W3` | `F-001` | `[[APPROVED_DESIGN_LOCATION]]` | `{{NOTES}}` |
 
 Notes:
 - **MUST:** Every Screen ID (`UI-###`) MUST correspond to a named Frame or a stable location in an approved, version-pinned alternative design baseline. Record its version/digest and locator; for example an approved UI Spec revision plus `#screen-orders`, rather than a fabricated frame ID (S16).
-- **AI interaction mode values:** `static` (no user-facing AI), `streaming` (incremental output), `async_job` (long-running job/poll), `optimistic` (optimistic local updates with rollback).
+- Use `static` for screens without AI or with a synchronous AI response. For the latter, name the AI action in Notes (for example, “Synchronous AI summary”) and specify its applicable AI states in §4. Use `streaming` for incremental output and `async_job` for a background job.
 - **SHOULD (advanced):** Automate this via the design-to-code traceability check described in §6.6 (detect orphaned specs and rotting links).
 
 <a id="requirement-context-453"></a>
@@ -44418,11 +44418,11 @@ When a screen renders streamed content (chat, generation, long-form output):
 <a id="requirement-context-456"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:90–98
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–431.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–534.
 
-#### 3. Workflow-to-screen maps (required for W1..Wn)
+#### 3. Workflow-to-screen maps (required for workflows that use screens)
 
-> Provide at least one map per canonical workflow in the Master Doc.
+> Provide a map for each workflow that uses a screen. For a workflow without screens, record the entrypoint and contracts under §1.3 and omit this map.
 
 ##### W1 — `{{WORKFLOW_NAME}}`
 
@@ -44440,16 +44440,16 @@ Each AI task or PR MUST state:
 <a id="requirement-context-458"></a>
 ## SPECIFICATION.md:1860–1860
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 71–82.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 87–98.
 
 if breaking
 
 <a id="requirement-context-459"></a>
 ## SPECIFICATION.md:1860–1860
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–84.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–228.
 
-- **Contract impact**: none/additive/breaking (with compatibility plan if breaking).
+- **Contract impact**: none/additive/behavioral/breaking. Include a compatibility plan if breaking. For behavioral changes, document and test the new behavior even when the schema is unchanged. Follow B.2 for Compatibility Mode.
 
 <a id="requirement-context-460"></a>
 ## SPECIFICATION.md:1862–1862

@@ -42,7 +42,7 @@ BETA1_CONTENT_SHA256 = '7cd12a2d23ba3003fc6ac2692ccbd5363e174861077d13b0bf7ecad9
 ORIGINAL_GAME_SHA256 = '76f8033130bf0d8ec4a8782640aca97438f30a461ffe5a72e048fe25f294b362'
 REVIEWED_CURRENT_BODIES = {
     'appendices/appendix-m-doc-family-governance-and-module-doc-templates.md':
-        '3c63c9b126f6661d6637f198dcf47f89ce7c6bfe0320a20addb70cbed03134ae',
+        '99adda2559a80c8985af762570a373a8b0ed1f5a16a9c35981df7228bea4d414',
     'appendices/appendix-i-ddd-playbook.md':
         '249011de85d41f1d45345dbb77063187132bd976689a4f46ac2c0abacaab546d',
     # Explicit Beta2 revisions reviewed in migration/author-history.md; frozen history is unchanged.
@@ -51,11 +51,11 @@ REVIEWED_CURRENT_BODIES = {
     'DAS_GOVERNANCE_COLLABORATION.md':
         '2b80175929e71586f3a0c46a139a383e7b3bdb93c1f27f1e3a1f3e977b09431b',
     'SPECIFICATION.md':
-        'b5422037cf5a40a7f236f08504300f4906b7e4df8814d6d8d31ed8f824edc800',
+        '1abdc619a71c19992c7fbf700d1ad904937458b2576510ba4b781138aa631ec3',
     'appendices/appendix-c-project-master-doc-template.md':
-        '6ba4c6be74db1a5329e6686e2ad9dc319b366ef783c9b3964adac33355cecf81',
+        '586d0e23cad8d9ef104dc3505836d8083aa80478eeeb0d2cede81097f583a06e',
     'appendices/appendix-d-ui-spec-appendix-template.md':
-        'af904980156133e31d3b49e5833bee1fefc38e5b67028e84fde5d532b023e955',
+        'af3afed9c0d1391f81ab0f2c5046d2f2c504e78ac66b284771ee52e8b4382c26',
     'appendices/appendix-e-multi-repo-contract-driven-standard.md':
         '69eb7f9c746d22690d1c955babdd0c54b8628d4c9d8370fd03d7235ae4d1666c',
     'appendices/appendix-g-ai-product-engineering-principles-addendum.md':
@@ -197,7 +197,7 @@ LEGACY_LEAVES = (
     ('repo-scope', 1859, 'which repo(s)'),
     ('module-scope', 1859, 'which module(s)'),
     ('contract-surface-scope', 1859, 'which contract surfaces'),
-    ('contract-impact', 1860, 'none/additive/breaking'),
+    ('contract-impact', 1860, 'none/additive/behavioral/breaking'),
     ('breaking-compatibility-plan', 1860, 'compatibility plan'),
     ('determinism-tier', 1861, 'declared tier'),
     ('replay-expectation', 1861, 'whether replay is expected'),
@@ -692,7 +692,7 @@ DOCUMENTATION_LEAVES += (
     ('module-kind', '0112', 1552, 'Module kind', 'MUST', ('activity.module_doc',)),
     ('module-doc-role', '0112', 1553, 'module_doc', 'MUST', ('activity.module_doc',)),
     ('worker-service-interaction', '0112', 1554, 'explicit `Interaction profile`', 'MUST', ('activity.worker_or_service_doc',)),
-    ('worker-service-headless', '0112', 1555, 'MUST be `headless`', 'MUST', ('activity.worker_or_service_doc', 'module.no_primary_end_user_ui')),
+    ('worker-service-headless', '0112', 1555, 'MUST use `headless` unless the module participates in a product UI and adopts that product’s applicable profile', 'MUST', ('activity.worker_or_service_doc', 'module.no_primary_end_user_ui')),
     ('worker-service-surfaces', '0112', 1555, 'operator/API/job/runtime surfaces', 'MUST', ('activity.worker_or_service_doc', 'module.no_primary_end_user_ui')),
     ('package-no-fake-profile', '0112', 1557, 'MUST NOT be forced to invent a fake interaction profile', 'MUST', ('activity.pure_package_library_tooling_doc',)),
     ('package-na-profile-explicit', '0112', 1557, 'say so explicitly outside the project-level interaction-profile enum', 'MUST', ('activity.pure_package_library_tooling_doc', 'module.interaction_not_applicable')),
@@ -937,7 +937,7 @@ VERIFICATION_LEAVES = (
     ('merge-test-stability', '0138', 1769, 'Tests that gate merges MUST be stable', 'MUST', ('activity.merge_gating_test',)),
     ('flaky-quarantine', '0138', 1769, 'quarantined with an owner and a plan', 'MUST', ('activity.merge_gating_test', 'test.flaky')),
     ('deterministic-substitutes', '0138', 1770, 'deterministic substitutes', 'SHOULD', ('activity.ci_verification',)),
-    ('expected-output-not-run-fails', '0138', 1771, 'explicit failure for gates that are expected to produce governed output', 'MUST', ('activity.governed_output_gate',)),
+    ('expected-output-not-run-fails', '0138', 1771, 'Record an expected check that did not run as `not_run` or `error`', 'MUST', ('activity.governed_output_gate',)),
     ('hermetic-pinned-environment', '0139', 1779, 'hermetic environment (container or equivalent) that pins tool versions', 'MUST', ('activity.repository_verification',)),
     ('reproducible-tooling-lock', '0139', 1780, 'reproduce the exact toolchain used by CI', 'MUST', ('activity.repository_verification',)),
     ('standalone-tooling-lock-schema', '0139', 1781, 'validate against `tooling_lock.schema.json`', 'SHOULD', ('activity.standalone_tooling_lock',)),

@@ -603,9 +603,10 @@ def test_tooling_lock_commit_pin(key):
     check(closure)
     ref.update(kind="git", uri="https://example.org/tools.git", pinType="commit", pinValue="a" * 40)
     check(closure)
-    ref["pinValue"] = "HEAD"
-    with pytest.raises(ValidationError):
-        check(closure)
+    for invalid in ("a" * 40 + "\n", "HEAD"):
+        ref["pinValue"] = invalid
+        with pytest.raises(ValidationError):
+            check(closure)
     closure["standardManifestVersion"] = "1.4.0"
     check(closure)
 
@@ -625,3 +626,18 @@ def test_executed_blocking_failure_prevents_overall_pass(outcome):
     gate["enforcementClass"] = registry["gates"][1]["enforcementClass"] = "blocking"
     gate.update(executed=False, outcome="not_run", artifactCount=0)
     validator.check_report_registry(report, registry)
+
+
+@pytest.mark.parametrize("executed,allowed", [(False, {"not_run", "error"}), (True, {"fail", "error"})])
+def test_blocking_gate_without_required_output_preserves_execution_state(executed, allowed):
+    registry = validator.load("verify_registry.example.json")
+    report = validator.load("verify_report.example.json")
+    gate = report["gates"][1]
+    gate.update(expected=True, executed=executed, artifactCount=0)
+    for outcome in ("pass", "fail", "error", "not_run", "skipped"):
+        gate["outcome"] = outcome
+        if outcome in allowed:
+            validator.check_report_registry(report, registry)
+        else:
+            with pytest.raises(ValidationError):
+                validator.check_report_registry(report, registry)

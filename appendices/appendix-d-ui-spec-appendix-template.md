@@ -29,7 +29,7 @@ It is the canonical reference for:
 
 - **screens** and their **states** (loading/empty/error/permission/degraded),
 - **user interactions** (click/keyboard/gesture), validation, and side effects,
-- mapping **Workflows (W1..Wn)** → **Screens (UI-###)** → **Contracts (API/JOB/EVT/ID)**,
+- mapping workflows that use screens to **Screens (UI-###)** and the applicable **Contracts (API/JOB/EVT/ID)**,
 - visual/interaction **fixtures** for testing and for AI agents (exported images, short recordings).
 
 Non-goals:
@@ -78,18 +78,18 @@ Recommended file naming:
 
 | Screen ID | Name | Surface | AI interaction mode | Route ID | Primary workflow(s) | Feature ID(s) | Design link | Notes |
 |---|---|---|---|---|---|---|---|---|
-| `UI-001` | `{{SCREEN_NAME}}` | `web|h5|admin|mobile` | `static|streaming|async_job|optimistic` | `{{ROUTE_ID}}` | `W1, W3` | `F-001` | `[[APPROVED_DESIGN_LOCATION]]` | `{{NOTES}}` |
+| `UI-001` | `{{SCREEN_NAME}}` | `web\|h5\|admin\|mobile` | `static` | `{{ROUTE_ID}}` | `W1, W3` | `F-001` | `[[APPROVED_DESIGN_LOCATION]]` | `{{NOTES}}` |
 
 Notes:
 - **MUST:** Every Screen ID (`UI-###`) MUST correspond to a named Frame or a stable location in an approved, version-pinned alternative design baseline. Record its version/digest and locator; for example an approved UI Spec revision plus `#screen-orders`, rather than a fabricated frame ID (S16).
-- **AI interaction mode values:** `static` (no user-facing AI), `streaming` (incremental output), `async_job` (long-running job/poll), `optimistic` (optimistic local updates with rollback).
+- Use `static` for screens without AI or with a synchronous AI response. For the latter, name the AI action in Notes (for example, “Synchronous AI summary”) and specify its applicable AI states in §4. Use `streaming` for incremental output and `async_job` for a background job.
 - **SHOULD (advanced):** Automate this via the design-to-code traceability check described in §6.6 (detect orphaned specs and rotting links).
 
 ---
 
-#### 3. Workflow-to-screen maps (required for W1..Wn)
+#### 3. Workflow-to-screen maps (required for workflows that use screens)
 
-> Provide at least one map per canonical workflow in the Master Doc.
+> Provide a map for each workflow that uses a screen. For a workflow without screens, record the entrypoint and contracts under §1.3 and omit this map.
 
 ##### W1 — `{{WORKFLOW_NAME}}`
 
@@ -117,7 +117,7 @@ flowchart TD
 
 For a screen with an HFVI surface, reference the relevant VIS Scene IDs from Appendix K (§6.8.2).
 **AI interaction mode**  
-`{{static|streaming|async_job|optimistic}}`
+`{{static|streaming|async_job}}`
 - Streaming contract (if applicable): `STREAM-###`
 - Citation contract (if applicable): `CIT-###` / `AnnotatedContent`
 
@@ -138,7 +138,7 @@ For a screen with an HFVI surface, reference the relevant VIS Scene IDs from App
 
 **AI-native states (required if this screen includes AI interaction)**
 
-> Use these when the screen’s AI interaction mode is `streaming` / `async_job` / `optimistic`, or when AI-generated content is user-facing.
+> Document the states that apply to the AI action, including synchronous replies. A local UI update alone does not require AI states.
 
 | State ID | Name | When shown | Visual reference | Acceptance notes |
 |---|---|---|---|---|
@@ -148,7 +148,7 @@ For a screen with an HFVI surface, reference the relevant VIS Scene IDs from App
 | `A3` | Needs confirmation | AI proposes an action that requires user confirmation | `[[OPTIONAL_IMAGE]]` | Must show object identity + impact; safe default is “Cancel” |
 | `A4` | Cancelled | user/system cancelled generation | `[[OPTIONAL_IMAGE]]` | Provide retry/regenerate affordance |
 
-**Controls and interactions (required)**
+**Controls and interactions (required)** For an optimistic update, use the action’s Notes to describe how to roll back on failure and show a safe error (§6.7.4).
 
 | Element | Selector (test id) | Interaction | Validation | System effect | Contracts | Notes |
 |---|---|---|---|---|---|---|
@@ -165,8 +165,8 @@ For a screen with an HFVI surface, reference the relevant VIS Scene IDs from App
 **Loading / progress / cancellation**
 - Loading (network latency) indicator rules: `{{RULES}}`
 - Thinking/AI processing indicator rules: `{{RULES}}` (use progress/stage summaries; distinguish from Loading)
-- Streaming: `{{YES|NO}}` (if YES: contract `STREAM-###`, mode `append|replace`, scroll anchoring policy, stop/pause UX)
-- Cancellation: `{{ALLOW|DISALLOW}}` (and why)
+- Streaming: `{{YES|NO}}`. If yes, specify the `STREAM-###` contract, `append` or `replace`, scroll anchoring and how the user can stop generation (§6.7.2).
+- Cancellation of a remote operation: `{{ALLOW|DISALLOW}}` (and why). Stopping generation is required for streams even if the remote operation cannot be cancelled. Do not assume it was undone.
 
 
 **Citations / references (required if the screen renders citations)**

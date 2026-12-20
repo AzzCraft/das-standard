@@ -153,7 +153,7 @@ The keywords **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT**, **MAY** indicat
 **Engineering standards (higher precedence than this doc)**
 
 - Docs as Software (DAS) Standard `{{ENGINEERING_STANDARD_VERSION}}`: `{{ENGINEERING_STANDARD_PATH_OR_URL}}`
-  - SDMM principles: §6 of the unified standard
+  - SDMM principles: §5 of the unified standard
   - Algorithm principles: §7 of the unified standard
 - `[[SECURITY_STANDARD_PATH]]`
 
@@ -620,9 +620,9 @@ Casing examples (serialized):
 ```
 ##### 5.2 Contract inventory index (required)
 
-| Contract ID | Type | Purpose | Owner | Schema ref | Semantics ref | Fixtures ref | Checks ref |
-|---|---|---|---|---|---|---|---|
-| `API-001` | API | `{{...}}` | `{{TEAM}}` | `{{PATH_OR_ID}}` | `{{PATH}}` | `{{PATH}}` | `{{COMMAND_OR_PATH}}` |
+| Contract ID | Type | Purpose | Owner | Schema ref | Semantics ref | Fixtures ref | Checks ref | Compatibility window |
+|---|---|---|---|---|---|---|---|---|
+| `API-001` | API | `{{...}}` | `{{TEAM}}` | `{{PATH_OR_ID}}` | `{{PATH}}` | `{{PATH}}` | `{{COMMAND_OR_PATH}}` | `{{WINDOW_OR_REGISTRY_LINK}}` |
 
 **Semantics ref guidance (recommended):** Use a stable pointer.
 

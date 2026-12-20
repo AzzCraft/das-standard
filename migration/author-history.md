@@ -207,6 +207,22 @@ checks executed outside the plan. Normalized source digests follow.
 - `appendices/appendix-g-ai-product-engineering-principles-addendum.md` — `9f899035fe57afb6917cebfe56172ae1e6cf67e3f40170d9316d31977fbde426`
 - `appendices/appendix-m-doc-family-governance-and-module-doc-templates.md` — `3c63c9b126f6661d6637f198dcf47f89ce7c6bfe0320a20addb70cbed03134ae`
 
+## 2026-12-20 · Beta2 validation and adoption guidance
+
+A failed executed blocking gate prevents an overall pass. The approved plan
+identifies required evidence independently of the forecast count. Tooling
+locks check commit pins. The templates clarify job records, UI files,
+screenless workflows and documentation waivers. Cross-repository examples
+put reader readiness before new writes. S06 and cases A01.2, A04.3 and A16.3
+now preserve the existing rules and exceptions. Requirement identities,
+strengths and applicability remain unchanged.
+
+- `SPECIFICATION.md` — `b5422037cf5a40a7f236f08504300f4906b7e4df8814d6d8d31ed8f824edc800`
+- `appendices/appendix-c-project-master-doc-template.md` — `6ba4c6be74db1a5329e6686e2ad9dc319b366ef783c9b3964adac33355cecf81`
+- `appendices/appendix-d-ui-spec-appendix-template.md` — `af904980156133e31d3b49e5833bee1fefc38e5b67028e84fde5d532b023e955`
+- `appendices/appendix-e-multi-repo-contract-driven-standard.md` — `69eb7f9c746d22690d1c955babdd0c54b8628d4c9d8370fd03d7235ae4d1666c`
+- `modules/edition-1.5.md` (S06, lines 126–148) — `033ea4fd7122ff7fd9bc78a0d32eab4a9e27486a2160fd3497ffd82edcf3a331`
+
 ## Identity and generation
 
 Historical navigation unit hashes identify original 1.4 carriers. Current requirement fragments, current generated reading views and the content snapshot identify current author bytes. They serve different purposes and must not be substituted for one another. Only declared governing version/date metadata and generated tails are normalized. Current SPECIFICATION and Context Pack prefixes are rendered from the checked current authors; historical bytes do not overwrite them.

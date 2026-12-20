@@ -6939,7 +6939,7 @@ Activation: `{"key":"activity.cross_repo_boundary","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:303–303](#requirement-context-128), [appendices/appendix-e-multi-repo-contract-driven-standard.md:40–53](#requirement-context-129), [appendices/appendix-e-multi-repo-contract-driven-standard.md:517–525](#requirement-context-092)
 
-**MUST:** Treat all cross-repo boundaries as **Compatibility Mode** unless you can prove and enforce atomic cutover.
+**MUST:** Treat all cross-repo boundaries as **Compatibility Mode** unless you can prove and enforce atomic cutover for an internal, non-persisted interface (§5.4). Cached records and queued messages still require compatibility across deployments (§4.2).
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0018`.
 
@@ -13366,7 +13366,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:643–665](#requirement-context-264), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Required fields** (MUST match casing policy in §5.1) correlation IDs (as applicable): `requestId`, `traceId`, `runId`
+**Required fields** (MUST match casing policy in §5.1). Apply the minimum in the standard’s §4.4.6, including `profileId`, either `configId` or `configHash`, `sideEffectsMode` and a `runs[].manifestRef` for each attempt. Keep each retry’s own reference. correlation IDs (as applicable): `requestId`, `traceId`, `runId`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0028`.
 
@@ -13380,7 +13380,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:643–665](#requirement-context-264), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Required fields** (MUST match casing policy in §5.1) attempt counters + retry/backoff metadata
+**Required fields** (MUST match casing policy in §5.1). Apply the minimum in the standard’s §4.4.6, including `profileId`, either `configId` or `configHash`, `sideEffectsMode` and a `runs[].manifestRef` for each attempt. Keep each retry’s own reference. attempt counters + retry/backoff metadata
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0028`.
 
@@ -13394,7 +13394,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:643–665](#requirement-context-264), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Required fields** (MUST match casing policy in §5.1) timestamps: `createdAt` and `updatedAt` (and optionally `startedAt`/`finishedAt`)
+**Required fields** (MUST match casing policy in §5.1). Apply the minimum in the standard’s §4.4.6, including `profileId`, either `configId` or `configHash`, `sideEffectsMode` and a `runs[].manifestRef` for each attempt. Keep each retry’s own reference. timestamps: `createdAt` and `updatedAt` (and optionally `startedAt`/`finishedAt`)
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0028`.
 
@@ -13408,7 +13408,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:643–665](#requirement-context-264), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Required fields** (MUST match casing policy in §5.1) diagnostics: stable codes + structured fields (avoid raw sensitive payload by default)
+**Required fields** (MUST match casing policy in §5.1). Apply the minimum in the standard’s §4.4.6, including `profileId`, either `configId` or `configHash`, `sideEffectsMode` and a `runs[].manifestRef` for each attempt. Keep each retry’s own reference. diagnostics: stable codes + structured fields (avoid raw sensitive payload by default)
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0028`.
 
@@ -13422,7 +13422,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:643–665](#requirement-context-264), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Required fields** (MUST match casing policy in §5.1) job id field: `jobId`
+**Required fields** (MUST match casing policy in §5.1). Apply the minimum in the standard’s §4.4.6, including `profileId`, either `configId` or `configHash`, `sideEffectsMode` and a `runs[].manifestRef` for each attempt. Keep each retry’s own reference. job id field: `jobId`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0028`.
 
@@ -13436,7 +13436,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:643–665](#requirement-context-264), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Required fields** (MUST match casing policy in §5.1) job type field: `jobType` (stable enum; see §5.7)
+**Required fields** (MUST match casing policy in §5.1). Apply the minimum in the standard’s §4.4.6, including `profileId`, either `configId` or `configHash`, `sideEffectsMode` and a `runs[].manifestRef` for each attempt. Keep each retry’s own reference. job type field: `jobType` (stable enum; see §5.7)
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0028`.
 
@@ -13450,7 +13450,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:643–665](#requirement-context-264), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Required fields** (MUST match casing policy in §5.1) schema version field: `schemaVersion`
+**Required fields** (MUST match casing policy in §5.1). Apply the minimum in the standard’s §4.4.6, including `profileId`, either `configId` or `configHash`, `sideEffectsMode` and a `runs[].manifestRef` for each attempt. Keep each retry’s own reference. schema version field: `schemaVersion`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0028`.
 
@@ -13464,7 +13464,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:643–665](#requirement-context-264), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Required fields** (MUST match casing policy in §5.1) status field: `status`
+**Required fields** (MUST match casing policy in §5.1). Apply the minimum in the standard’s §4.4.6, including `profileId`, either `configId` or `configHash`, `sideEffectsMode` and a `runs[].manifestRef` for each attempt. Keep each retry’s own reference. status field: `status`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0028`.
 
@@ -13478,7 +13478,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:643–665](#requirement-context-264), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Required fields** (MUST match casing policy in §5.1) timestamps: `createdAt` and `updatedAt` (and optionally `startedAt`/`finishedAt`)
+**Required fields** (MUST match casing policy in §5.1). Apply the minimum in the standard’s §4.4.6, including `profileId`, either `configId` or `configHash`, `sideEffectsMode` and a `runs[].manifestRef` for each attempt. Keep each retry’s own reference. timestamps: `createdAt` and `updatedAt` (and optionally `startedAt`/`finishedAt`)
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0028`.
 
@@ -20535,7 +20535,7 @@ Activation: `{"args":[{"key":"activity.governed_gate_entry","op":"fact"},{"key":
 
 Context and exceptions: [SPECIFICATION.md:1735–1753](#requirement-context-396), [appendices/appendix-l-tooling-standard.md:88–96](#requirement-context-397)
 
-Each governed gate entry MUST declare, at minimum: the expected artifact classes or refs when the gate is meant to produce governed output
+Each governed gate entry MUST declare, at minimum: the expected artifact classes or refs when the gate is meant to produce governed output. `expectedArtifactCount` is a forecast. It does not identify which artifacts are mandatory for an action. Use the approved plan (§13.12) for that decision.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0134`.
 
@@ -20773,7 +20773,7 @@ Activation: `{"key":"activity.governed_verify_report","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1759–1765](#requirement-context-399)
 
-**MUST NOT:** A verify report MUST NOT summarize overall PASS when every expected gate is skipped / not-run, or when required source-of-truth artifacts are missing.
+**MUST NOT:** A verify report MUST NOT summarize overall PASS when every expected gate is skipped / not-run, when an executed `blocking` gate returns `fail` or `error` (even if `expected=false`), or when required source-of-truth artifacts are missing. Check required artifacts by identity. An optional log cannot substitute for a required report.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0137`.
 
@@ -22956,7 +22956,7 @@ Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:69–73](#requirement-context-434)
 
-**MUST:** Every Workflow `W#` referenced in the Master Doc MUST map to: at least one Contract ID (`API-### / JOB-### / EVT-### / ID-###`) if the step crosses a boundary.
+**MUST:** For CLI-only and background workflows without screens, record the actual entrypoint and applicable contracts. Each workflow in the Master Doc that uses a screen MUST map to at least one Contract ID (`API-### / JOB-### / EVT-### / ID-###`) if the step crosses a boundary.
 
 [Normative source](../appendices/appendix-d-ui-spec-appendix-template.md); legacy unit: `legacy-text-8d48152b-0003`.
 
@@ -24132,7 +24132,7 @@ Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:69–73](#requirement-context-434), [appendices/appendix-d-ui-spec-appendix-template.md:90–98](#requirement-context-456), [appendices/appendix-g-ai-product-engineering-principles-addendum.md:923–935](#requirement-context-248)
 
-**MUST:** Every Workflow `W#` referenced in the Master Doc MUST map to: at least one Screen ID `UI-###`
+**MUST:** For CLI-only and background workflows without screens, record the actual entrypoint and applicable contracts. Each workflow in the Master Doc that uses a screen MUST map to at least one Screen ID `UI-###`
 
 [Normative source](../appendices/appendix-d-ui-spec-appendix-template.md); legacy unit: `legacy-text-8d48152b-0003`.
 
@@ -26460,7 +26460,7 @@ Owner: `das.contracts-compatibility`; parent: `cl-13.6`; control: `S06`; strengt
 
 Activation: `{"key":"activity.security_input","op":"fact"}`.
 
-Criterion: 新安全契约在会丢失信息的宿主对象构造之前，按解码后的精确成员名检查重复项，并执行对应对象的大小写敏感字段规则；`action` 与 `Action` 在 JSON 中是不同名称，关闭对象未声明后者时应拒绝，开放数据字典仍保留合法的不同名称。
+Criterion: 新安全契约在会丢失信息的宿主对象构造之前，按解码后的精确成员名检查重复项，并执行对应对象的大小写敏感字段规则；`action` 与 `Action` 在 JSON 中是不同名称，封闭对象未声明后者时必须拒绝，开放数据字典仍保留合法的不同名称。
 
 Context and exceptions: [modules/edition-1.5.md:126–148](#requirement-context-484), [modules/edition-1.5.md:334–334](#requirement-context-480)
 
@@ -38686,9 +38686,9 @@ Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–20
 <a id="requirement-context-128"></a>
 ## SPECIFICATION.md:303–303
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–116.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–254.
 
-**MUST:** Treat all cross-repo boundaries as **Compatibility Mode** unless you can prove and enforce atomic cutover.
+**MUST:** Treat all cross-repo boundaries as **Compatibility Mode** unless you can prove and enforce atomic cutover for an internal, non-persisted interface (§5.4). Cached records and queued messages still require compatibility across deployments (§4.2).
 
 <a id="requirement-context-129"></a>
 ## appendices/appendix-e-multi-repo-contract-driven-standard.md:40–53
@@ -38931,23 +38931,23 @@ Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–49
 <a id="requirement-context-146"></a>
 ## appendices/appendix-e-multi-repo-contract-driven-standard.md:546–582
 
-Normative scope: [appendices/appendix-e-multi-repo-contract-driven-standard.md](../appendices/appendix-e-multi-repo-contract-driven-standard.md); Unicode offsets 0–1304.
+Normative scope: [appendices/appendix-e-multi-repo-contract-driven-standard.md](../appendices/appendix-e-multi-repo-contract-driven-standard.md); Unicode offsets 0–1443.
 
 ##### 9.4 Ordering depends on direction
 
 **Correction:** “Contract‑first” is a design discipline, not a mandate to publish a new stable contract version before any implementation exists.
 
-Recommended practical ordering (Compatibility Mode):
+Prepare the draft contract and fixtures first (§11.2). Check each direction independently. An optional field can still break a strict reader.
 
 - **Additive response fields (producer → consumer):**
-  1) producer starts emitting the field (optional),
-  2) contract/fixtures updated and released,
-  3) consumers start using it.
+  1) verify that existing clients accept the field and update incompatible clients first,
+  2) publish the tested contract and fixtures,
+  3) enable the server to emit the field, then let clients use it.
 
 - **Additive request fields (consumer → producer):**
-  1) producer becomes tolerant and/or implements new behavior behind a feature flag,
-  2) contract/fixtures updated and released,
-  3) consumers start sending the field.
+  1) deploy server support for both old and new requests,
+  2) publish the tested contract and fixtures,
+  3) enable clients to send the field.
 
 - **New endpoint/topic:**
   1) producer implements and deploys,
@@ -40944,7 +40944,7 @@ Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendi
 <a id="requirement-context-245"></a>
 ## appendices/appendix-c-project-master-doc-template.md:358–392
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1839.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–2077.
 
 ##### 1.8 UX/UI requirements and design assets
 
@@ -40956,11 +40956,11 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 
 - **UI Spec Appendix** (required for every applicable UI surface; a simple UI may use a short form): `[[UI_SPEC_APPENDIX_PATH_OR_URL]]` (use Appendix D template)
 
-**If the project has an applicable UI surface**, you MUST either:
-1) fill out **Appendix D** in this Master Doc, or
-2) maintain a standalone UI spec doc based on Appendix D and link it above.
+**If the project has an applicable UI surface**, use the Appendix D template. For DASOps `create`, supply a standalone file via `--ui-spec` and link its repository path above.
+For manual documentation, either link a standalone file or complete Appendix D here if the project’s tooling supports it.
+Keep one authoritative copy of the UI spec.
 
-Each Workflow `W#` in §1.4 SHOULD map to at least one Screen ID `UI-###` in the UI Spec Appendix.
+Each workflow in §1.4 that uses a screen MUST map to at least one Screen ID `UI-###`. For a CLI-only or background workflow, link the actual entrypoint and applicable contracts instead.
 
 **Embedding images in this doc**
 
@@ -40985,7 +40985,7 @@ When behavior is better expressed visually (gestures, motion, transitions, compl
 <a id="requirement-context-246"></a>
 ## appendices/appendix-c-project-master-doc-template.md:1099–1116
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1122.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1267.
 
 #### Annex D — UI Spec Appendix (reference)
 
@@ -40993,14 +40993,14 @@ This Master Doc template is designed to be copied into a repo as a standalone `M
 
 If the project has user-facing UI, you MUST maintain a UI Spec Appendix using the template in **Docs as Software (DAS) Standard — Unified {{ENGINEERING_STANDARD_VERSION}}, Appendix D**.
 
-- Repo-local UI Spec Appendix path (fill in): `{{UI_SPEC_APPENDIX_PATH}}` (recommended: `docs/ui_spec_appendix.md`)
+- Repo-local UI Spec Appendix path (standalone file only): `{{UI_SPEC_APPENDIX_PATH}}` (recommended: `docs/ui_spec_appendix.md`)
 - Standard reference (fill in): `{{ENGINEERING_STANDARD_PATH_OR_URL}}#appendix-d-ui-spec-appendix-template-v1`
   - If your doc host does not support anchors, search within the standard for `appendix-d-ui-spec-appendix-template-v1` or for the heading `Appendix D — UI Spec Appendix Template (v1)`.
 
-Minimal procedure:
+For a standalone UI spec (required by DASOps `create`), follow these steps. For an inline spec supported by other tooling, see §1.8.
 1) Create `{{UI_SPEC_APPENDIX_PATH}}` in the repo.
 2) Copy the template from the standard’s Appendix D into that file.
-3) Link to it from §1.8 (UI screen inventory & workflows).
+3) Link the file from §1.8. For DASOps, pass the same file with `--ui-spec`.
 
 ---
 
@@ -41054,9 +41054,9 @@ Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendi
 <a id="requirement-context-250"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:71–73
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–212.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–323.
 
-- **MUST:** Every Workflow `W#` referenced in the Master Doc MUST map to:
+- **MUST:** For CLI-only and background workflows without screens, record the actual entrypoint and applicable contracts. Each workflow in the Master Doc that uses a screen MUST map to
   - at least one Screen ID `UI-###`,
   - at least one Contract ID (`API-### / JOB-### / EVT-### / ID-###`) if the step crosses a boundary.
 
@@ -41317,7 +41317,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 <a id="requirement-context-264"></a>
 ## appendices/appendix-c-project-master-doc-template.md:643–665
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–944.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1143.
 
 ##### 5.4 Async/job contracts
 
@@ -41326,7 +41326,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 - **Job envelope contract ID**: `{{JOB_ENVELOPE_ID}}` (example: `JOB-001`)
 - **Job envelope schema**: `{{SCHEMA_REF}}`
 
-**Required fields** (MUST match casing policy in §5.1)
+**Required fields** (MUST match casing policy in §5.1). Apply the minimum in the standard’s §4.4.6, including `profileId`, either `configId` or `configHash`, `sideEffectsMode` and a `runs[].manifestRef` for each attempt. Keep each retry’s own reference.
 
 - schema version field: `schemaVersion`
 - job id field: `jobId`
@@ -43237,7 +43237,7 @@ Rules:
 <a id="requirement-context-382"></a>
 ## SPECIFICATION.md:1757–1765
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–940.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–1122.
 
 Governed verify runs SHOULD emit a machine-readable **verify report** validated against `verify_report.schema.json`.
 
@@ -43246,7 +43246,7 @@ Rules:
 - **MUST:** A governed verify report MUST record: mode, build ref / repo SHA, `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
 - **MUST:** Expected-but-not-executed gates MUST be represented explicitly as `not_run` or `error`; they MUST NOT disappear from the report.
 - **MUST:** When `failureOnNoResults = true` for a blocking or `source_of_truth` gate, “no result artifacts found” MUST produce an explicit failing outcome rather than a synthetic PASS summary.
-- **MUST NOT:** A verify report MUST NOT summarize overall PASS when every expected gate is skipped / not-run, or when required source-of-truth artifacts are missing.
+- **MUST NOT:** A verify report MUST NOT summarize overall PASS when every expected gate is skipped / not-run, when an executed `blocking` gate returns `fail` or `error` (even if `expected=false`), or when required source-of-truth artifacts are missing. Check required artifacts by identity. An optional log cannot substitute for a required report.
 - **SHOULD:** Verify reports SHOULD link to artifact refs (logs, packets, replay reports, screenshots, traces) rather than embedding large blobs inline.
 
 <a id="requirement-context-383"></a>
@@ -43424,7 +43424,7 @@ Pre-release flows SHOULD validate both artifacts together.
 <a id="requirement-context-396"></a>
 ## SPECIFICATION.md:1735–1753
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–1011.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–1167.
 
 A repo with more than one governed gate, or with gates that differ by cadence, enforcement class, or artifact expectations, MUST publish a machine-readable **verify registry** validated against `verify_registry.schema.json`.
 
@@ -43438,7 +43438,7 @@ Each governed gate entry MUST declare, at minimum:
 - owner/maintainer information
 - scope / touched-surface expectations
 - whether `failureOnNoResults` is true
-- and the expected artifact classes or refs when the gate is meant to produce governed output
+- and the expected artifact classes or refs when the gate is meant to produce governed output. `expectedArtifactCount` is a forecast. It does not identify which artifacts are mandatory for an action. Use the approved plan (§13.12) for that decision.
 
 Rules:
 
@@ -43471,14 +43471,14 @@ A repo with more than one governed gate, or gates differing in cadence, enforcem
 <a id="requirement-context-399"></a>
 ## SPECIFICATION.md:1759–1765
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–822.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–1004.
 
 Rules:
 
 - **MUST:** A governed verify report MUST record: mode, build ref / repo SHA, `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
 - **MUST:** Expected-but-not-executed gates MUST be represented explicitly as `not_run` or `error`; they MUST NOT disappear from the report.
 - **MUST:** When `failureOnNoResults = true` for a blocking or `source_of_truth` gate, “no result artifacts found” MUST produce an explicit failing outcome rather than a synthetic PASS summary.
-- **MUST NOT:** A verify report MUST NOT summarize overall PASS when every expected gate is skipped / not-run, or when required source-of-truth artifacts are missing.
+- **MUST NOT:** A verify report MUST NOT summarize overall PASS when every expected gate is skipped / not-run, when an executed `blocking` gate returns `fail` or `error` (even if `expected=false`), or when required source-of-truth artifacts are missing. Check required artifacts by identity. An optional log cannot substitute for a required report.
 - **SHOULD:** Verify reports SHOULD link to artifact refs (logs, packets, replay reports, screenshots, traces) rather than embedding large blobs inline.
 
 <a id="requirement-context-400"></a>
@@ -44073,11 +44073,11 @@ Recommended file naming:
 <a id="requirement-context-434"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:69–73
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–241.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–352.
 
 ##### 1.3 Traceability rule
 
-- **MUST:** Every Workflow `W#` referenced in the Master Doc MUST map to:
+- **MUST:** For CLI-only and background workflows without screens, record the actual entrypoint and applicable contracts. Each workflow in the Master Doc that uses a screen MUST map to
   - at least one Screen ID `UI-###`,
   - at least one Contract ID (`API-### / JOB-### / EVT-### / ID-###`) if the step crosses a boundary.
 
@@ -44489,13 +44489,13 @@ When contract changes are needed:
 <a id="requirement-context-465"></a>
 ## SPECIFICATION.md:1869–1873
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–227.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–426.
 
-1. Expand contract in `contracts` hub (additive, backward-compatible).
-1. Update tolerant readers first (consumers).
-1. Update producers to emit new fields/forms.
-1. Dual-support for a bounded window.
-1. Contract/remove legacy.
+1. Draft the expanded contract and compatibility fixtures in the contract hub.
+1. Verify that every affected reader accepts the new form. Deploy reader updates as needed. The server reads requests and the client reads responses.
+1. Enable writers to send the new form only after readers are ready.
+1. Support both forms during the agreed compatibility window.
+1. Retire the old form once its readers and writers have migrated.
 
 <a id="requirement-context-466"></a>
 ## appendices/appendix-g-ai-product-engineering-principles-addendum.md:697–704
@@ -44740,7 +44740,7 @@ Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode of
 <a id="requirement-context-484"></a>
 ## modules/edition-1.5.md:126–148
 
-Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–2632.
+Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–2633.
 
  开放的响应、事件和扩展型输出允许忽略未知非关键字段，但仍执行已知字段校验。命令、授权、policy、部署控制配置与影响安全判断的报告 envelope 默认关闭，扩展只能进入显式命名空间且不能自动获得安全语义。已声明 closed 的对象依其契约拒绝未知字段；需要新的关键语义时使用能力协商或明确 critical-extension 规则，旧消费者不理解即拒绝该动作。
 
@@ -44756,7 +44756,7 @@ Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode of
 
 采用HTTP承载安全命令时，在JSON/schema之前先建立无歧义的消息边界。网关、代理、协议转换及资源处理器对实际请求目标、权限相关头和消息体必须一致；未完整或有歧义的有界授权/完成消息不能先执行副作用。分帧一致性及原生HTTP允许的归一化遵从S15；明确批准的逐帧流式操作仍按S05/S10逐单元控制。
 
-**JSON 输入与运行时对象的一致性。** 新安全契约在会丢失信息的宿主对象构造之前，按解码后的精确成员名检查重复项，并执行对应对象的大小写敏感字段规则；`action` 与 `Action` 在 JSON 中是不同名称，关闭对象未声明后者时应拒绝，开放数据字典仍保留合法的不同名称。转义后相同的 key 不能以不同原文绕过去重。每个有界消息/帧只接受合同规定的一个完整 JSON 值及允许的空白，禁止读取首个值成功后忽略第二个值或垃圾尾部；流式协议在各自明确帧边界验证，不等待整个长连接结束。
+**JSON 输入与运行时对象的一致性。** 新安全契约在会丢失信息的宿主对象构造之前，按解码后的精确成员名检查重复项，并执行对应对象的大小写敏感字段规则；`action` 与 `Action` 在 JSON 中是不同名称，封闭对象未声明后者时必须拒绝，开放数据字典仍保留合法的不同名称。转义后相同的 key 不能以不同原文绕过去重。每个有界消息/帧只接受合同规定的一个完整 JSON 值及允许的空白，禁止读取首个值成功后忽略第二个值或垃圾尾部；流式协议在各自明确帧边界验证，不等待整个长连接结束。
 
 字段的缺失、`null`、零、`false` 和空集合分别按 schema/语义判断。解析时不得把前一请求对象的旧字段、未定义默认值或部分错误结果带入本次决定。无效 UTF-8、孤立 UTF-16 代理项及超出字段可表示域的数值，在安全判断前明确拒绝；禁止先替换字符、浮点舍入或整数溢出再校验。序号、额度和代次的解析、比较及加法均须精确且检查界限；允许的字符串表示遵从具体合同，不能全局改变旧数值字段。Go `encoding/json` v1 的大小写匹配、替换无效字符和浮点解码等行为需要适配层补足；`DisallowUnknownFields`、`UseNumber` 或换用另一库均不单独证明以上全部条件。[JSON-RUNTIME](../modules/edition-1.5.md#ref-json-runtime)。安全入口使用同一经过验证的值及明确映射执行，原生签名字节仍按 S08 保留。
 

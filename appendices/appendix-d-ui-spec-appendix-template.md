@@ -68,7 +68,7 @@ Recommended file naming:
 
 ##### 1.3 Traceability rule
 
-- **MUST:** Every Workflow `W#` referenced in the Master Doc MUST map to:
+- **MUST:** For CLI-only and background workflows without screens, record the actual entrypoint and applicable contracts. Each workflow in the Master Doc that uses a screen MUST map to
   - at least one Screen ID `UI-###`,
   - at least one Contract ID (`API-### / JOB-### / EVT-### / ID-###`) if the step crosses a boundary.
 

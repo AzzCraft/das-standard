@@ -592,3 +592,36 @@ def test_public_schema_and_full_default_registry_gates(tmp_path):
     example=tmp_path/'suite_version_closure.example.json';value=json.loads(example.read_text());value['factoryVersion']='9.9.9';example.write_text(json.dumps(value))
     result=subprocess.run(['bash','scripts/verify','--gate','schemas'],cwd=tmp_path,env=env,text=True,capture_output=True)
     assert result.returncode!=0 and 'factory' in result.stderr,result.stdout+result.stderr
+
+
+@pytest.mark.parametrize("key", ["suiteToolingLock", "repoToolingLock"])
+def test_tooling_lock_commit_pin(key):
+    check = Draft202012Validator(validator.load("suite_version_closure.schema.json")).validate
+    closure = validator.load("suite_version_closure.example.json")
+    closure["standardManifestVersion"] = "1.5.0-beta.2"
+    ref = closure["lockRefs"][key] = dict(closure["lockRefs"]["suiteToolingLock"])
+    check(closure)
+    ref.update(kind="git", uri="https://example.org/tools.git", pinType="commit", pinValue="a" * 40)
+    check(closure)
+    ref["pinValue"] = "HEAD"
+    with pytest.raises(ValidationError):
+        check(closure)
+    closure["standardManifestVersion"] = "1.4.0"
+    check(closure)
+
+
+@pytest.mark.parametrize("outcome", ["fail", "error"])
+def test_executed_blocking_failure_prevents_overall_pass(outcome):
+    registry = validator.load("verify_registry.example.json")
+    report = validator.load("verify_report.example.json")
+    report["overallOutcome"] = "pass"
+    gate = report["gates"][1]
+    gate.update(expected=False, executed=True, artifactCount=1, outcome=outcome)
+    with pytest.raises(ValidationError):
+        validator.check_report_registry(report, registry)
+    validator.check_report_registry(dict(report, overallOutcome="fail"), registry)
+    gate["enforcementClass"] = registry["gates"][1]["enforcementClass"] = "report_only"
+    validator.check_report_registry(report, registry)
+    gate["enforcementClass"] = registry["gates"][1]["enforcementClass"] = "blocking"
+    gate.update(executed=False, outcome="not_run", artifactCount=0)
+    validator.check_report_registry(report, registry)

@@ -53,7 +53,7 @@ REVIEWED_CURRENT_BODIES = {
     'DAS_GOVERNANCE_COLLABORATION.md':
         '2b80175929e71586f3a0c46a139a383e7b3bdb93c1f27f1e3a1f3e977b09431b',
     'SPECIFICATION.md':
-        'c009bc4d6f94c71abe0fda2079d810a2c0dc0945c3e25f257149628cd198d5ea',
+        'a6f53390b0826e4309d44c677bda5daf009b87a475dd29660a6249a92e598b08',
     'appendices/appendix-c-project-master-doc-template.md':
         'be0a56d4063b65aa370c8646f6e805c008131acd198e440105eaa4226b4d2bc4',
     'appendices/appendix-d-ui-spec-appendix-template.md':
@@ -4842,6 +4842,49 @@ def requirement_excerpt(root, leaf):
     return text.replace('](#', '](../' + path + '#')
 
 
+def edition_view(root, *, chinese):
+    """Insert the two matching edition modules with links relative to the book."""
+    suffix = '' if chinese else '.en'
+    def module(name):
+        text = local_file(root, f'modules/{name}-1.5{suffix}.md').read_text()
+        body = text.split('\n', 1)[1].lstrip().replace('](../', '](')
+        return re.sub(r'\]\(((?:edition|acceptance)-1\.5)', r'](modules/\1', body)
+
+    edition = module('edition')
+    cases = module('acceptance')
+    if chinese:
+        # Localize the fixed English notes without moving source references.
+        edition = """效力为规范性。版次为 `1.5.0-beta.2`，内容处于尚未发布的候选草稿阶段。
+
+[第 13 章源文件](modules/edition-1.5.md)是本版新增要求的唯一定义来源。
+[本章](SPECIFICATION.zh-CN.md#edition-1-5)由该文件生成。
+1.5 之前的正文和既有补编仍具规范效力，原编号和条件沿用原意。
+模块目录规定归属和依赖关系。段落含义以正文为准。
+草稿状态不豁免任何要求。
+
+""" + edition.split('\n\n', 2)[2]
+        cases = """本表具有规范效力，内容处于尚未发布的候选草稿阶段。
+
+本表规定验收范围。在取得能证明实际结果的受保护证据前，全部 136 个产品用例均保留 **not_run** 状态。S 标签指向[规范增补](modules/edition-1.5.md)。O 和 C 分别标明配套工具的实现职责。等效实现须履行相同义务。不得通过删减用例使候选合格。
+
+""" + cases.split('\n\n', 2)[2]
+        edition = edition.replace('](SPECIFICATION.md', '](SPECIFICATION.zh-CN.md')
+        edition = edition.replace('#### Informative references', '#### 资料性参考文献').replace(
+            'These links identify mechanisms; they are not dynamically loaded normative rules or proof of a deployment.',
+            '这些链接说明各项机制。标准不会动态加载链接内容作为规范，也不能用这些链接证明实际部署情况。')
+        edition = edition.replace('§§10.3.2–10.5；。', '§§10.3.2–10.5。')
+        title = '第 1.5 版规范增补'
+        note = '本章由[规范增补](modules/edition-1.5.md)和[验收要求](modules/acceptance-1.5.md)生成。请在对应源文件中修改。'
+        acceptance = '本版验收要求'
+    else:
+        title = 'Edition 1.5 normative additions'
+        note = 'Generated from [Chapter 13](modules/edition-1.5.en.md) and [acceptance](modules/acceptance-1.5.en.md). Edit the corresponding modules together.'
+        acceptance = 'Edition acceptance obligations (generated)'
+    cases = re.sub(r'^(#{2,3}) ', r'##\1 ', cases, flags=re.M)
+    return (EDITION_MARKER + f'\n<a id="edition-1-5"></a>\n## 13. {title}\n\n{note}\n\n'
+            + edition + f'\n#### {acceptance}\n\n' + cases)
+
+
 def render_views(catalog, baseline, root=ROOT):
     units = legacy_units(root, baseline)
     leaves = load(root / 'standard_requirements.json')
@@ -4907,16 +4950,11 @@ def render_views(catalog, baseline, root=ROOT):
     spec = current_sources['SPECIFICATION.md'].splitlines(keepends=True)
     spec[4] = f'[![Version: v{version}](https://img.shields.io/badge/Version-v{version}-blue.svg)](CHANGELOG.md)\n'
     spec[9] = f'**Last updated:** {date}\n'
-    edition = (root / 'modules/edition-1.5.md').read_text()
-    edition = edition.split('\n', 1)[1].lstrip().replace('](../', '](')
-    edition = edition.replace('](acceptance-1.5.md', '](modules/acceptance-1.5.md')
-    appendix = (root / 'modules/acceptance-1.5.md').read_text().split('\n', 1)[1].lstrip()
-    appendix = appendix.replace('](../', '](')
-    appendix = appendix.replace('](edition-1.5.md', '](modules/edition-1.5.md')
-    appendix = re.sub(r'^(#{2,3}) ', r'##\1 ', appendix, flags=re.M)
-    full = ''.join(spec) + EDITION_MARKER + '\n<a id="edition-1-5"></a>\n## 13. Edition 1.5 normative additions\n\n'
-    full += 'Generated view. Edit modules/edition-1.5.md and modules/acceptance-1.5.md; never edit this tail independently.\n\n' + edition
-    full += '\n#### Edition acceptance obligations (generated)\n\n' + appendix
+    full = ''.join(spec) + edition_view(root, chinese=False)
+    zh = local_file(root, 'SPECIFICATION.zh-CN.md').read_text()
+    if zh.count(EDITION_MARKER) != 1:
+        raise ValueError('missing or duplicate Chinese edition boundary')
+    translated = zh.split(EDITION_MARKER)[0] + edition_view(root, chinese=True)
     context = current_sources['DAS_STANDARD_CONTEXT_PACK.md'].splitlines(keepends=True)
     context[0] = f'# DAS Standard Context Pack (v{version})\n'
     context[7] = f'- Last updated: {date}\n'
@@ -4927,6 +4965,7 @@ def render_views(catalog, baseline, root=ROOT):
     summary += 'This is an unpublished content candidate with complete legacy and edition leaf mapping. Mapping and source checks do not qualify beta, activate protected tools or authorize publication. The 136 product cases remain not_run until protected execution evidence is available. Final compatibility decisions, complete applicable exchange and consumer evidence, and installed deployment qualification remain required.\n'
     return {"modules/README.md": "\n".join(lines), "modules/navigation.json": json.dumps(index, ensure_ascii=False, indent=2)+"\n",
             'modules/requirements.md': '\n'.join(reading), 'SPECIFICATION.md': full,
+            'SPECIFICATION.zh-CN.md': translated,
             'DAS_STANDARD_CONTEXT_PACK.md': ''.join(context) + CONTEXT_MARKER + summary}
 
 

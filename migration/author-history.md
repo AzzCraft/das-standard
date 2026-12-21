@@ -287,3 +287,13 @@ Historical navigation unit hashes identify original 1.4 carriers. Current requir
 The published Beta2 catalog uses schema 3.0.0. Compatibility fixtures retain their own edition identity.
 
 The working tree uses the existing 4.0.0 schema identifier for the revised reporting constraints, distinct from the older 3.0.0 catalogs. The corrected excerpts retain the original obligations, owners and activation conditions. These source changes are unpublished.
+
+### Beta2 reading editions
+
+The English front matter links to the Chinese edition and uses the English
+organization name. The normalized English body through Appendix N has digest
+`a6f53390b0826e4309d44c677bda5daf009b87a475dd29660a6249a92e598b08`. Chapter 13 and the acceptance tables now appear in English
+in [the default edition](../SPECIFICATION.md) and in Chinese in
+[the Chinese edition](../SPECIFICATION.zh-CN.md). The original module files
+remain the source of requirement references. The clause IDs, conditions,
+strengths and all 136 case IDs are unchanged.

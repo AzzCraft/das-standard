@@ -742,224 +742,224 @@
     {
       "id": "cl-13.1",
       "chapter": "ch-13",
-      "title": "建立规范模块，保留既有术语与规范效力",
-      "file": "SPECIFICATION.md#131-建立规范模块保留既有术语与规范效力",
+      "title": "Standard Modules, existing terminology and normative force",
+      "file": "SPECIFICATION.md#131-standard-modules-existing-terminology-and-normative-force",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.2",
       "chapter": "ch-13",
-      "title": "依据经核准事实计算适用 Bundle",
-      "file": "SPECIFICATION.md#132-依据经核准事实计算适用-bundle",
+      "title": "Computing the applicable Bundle from approved facts",
+      "file": "SPECIFICATION.md#132-computing-the-applicable-bundle-from-approved-facts",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.3",
       "chapter": "ch-13",
-      "title": "模块目录、索引与 manifest 的兼容扩展",
-      "file": "SPECIFICATION.md#133-模块目录索引与-manifest-的兼容扩展",
+      "title": "Backward-compatible extensions to module catalogs, indexes and manifests",
+      "file": "SPECIFICATION.md#133-backward-compatible-extensions-to-module-catalogs-indexes-and-manifests",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.4",
       "chapter": "ch-13",
-      "title": "Canonical Shape 的定义分级",
-      "file": "SPECIFICATION.md#134-canonical-shape-的定义分级",
+      "title": "Classifying Canonical Shape definitions",
+      "file": "SPECIFICATION.md#134-classifying-canonical-shape-definitions",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.5",
       "chapter": "ch-13",
-      "title": "精确化 StreamFrame 的路径与增量行为",
-      "file": "SPECIFICATION.md#135-精确化-streamframe-的路径与增量行为",
+      "title": "Precise StreamFrame paths and delta behavior",
+      "file": "SPECIFICATION.md#135-precise-streamframe-paths-and-delta-behavior",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.6",
       "chapter": "ch-13",
-      "title": "未知字段策略按安全语义分层",
-      "file": "SPECIFICATION.md#136-未知字段策略按安全语义分层",
+      "title": "Unknown-field policies by security semantics",
+      "file": "SPECIFICATION.md#136-unknown-field-policies-by-security-semantics",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.7",
       "chapter": "ch-13",
-      "title": "明确 camelCase 的边界与原生格式映射",
-      "file": "SPECIFICATION.md#137-明确-camelcase-的边界与原生格式映射",
+      "title": "Scope of camelCase and mappings from native formats",
+      "file": "SPECIFICATION.md#137-scope-of-camelcase-and-mappings-from-native-formats",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.8",
       "chapter": "ch-13",
-      "title": "区分原始字节摘要、语义摘要与来源证明",
-      "file": "SPECIFICATION.md#138-区分原始字节摘要语义摘要与来源证明",
+      "title": "Distinguishing raw byte digests, semantic digests and provenance",
+      "file": "SPECIFICATION.md#138-distinguishing-raw-byte-digests-semantic-digests-and-provenance",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.9",
       "chapter": "ch-13",
-      "title": "增加 Agent 零信任与可信计算基要求",
-      "file": "SPECIFICATION.md#139-增加-agent-零信任与可信计算基要求",
+      "title": "Agent zero trust and the trusted computing base",
+      "file": "SPECIFICATION.md#139-agent-zero-trust-and-the-trusted-computing-base",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.10",
       "chapter": "ch-13",
-      "title": "受保护动作的授权与副作用门禁",
-      "file": "SPECIFICATION.md#1310-受保护动作的授权与副作用门禁",
+      "title": "Authorization and side effect gates for protected actions",
+      "file": "SPECIFICATION.md#1310-authorization-and-side-effect-gates-for-protected-actions",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.11",
       "chapter": "ch-13",
-      "title": "独立验证、执行隔离与验收基线保护",
-      "file": "SPECIFICATION.md#1311-独立验证执行隔离与验收基线保护",
+      "title": "Independent verification, execution isolation and acceptance baseline protection",
+      "file": "SPECIFICATION.md#1311-independent-verification-execution-isolation-and-acceptance-baseline-protection",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.12",
       "chapter": "ch-13",
-      "title": "证据绑定、可信签发与完整覆盖",
-      "file": "SPECIFICATION.md#1312-证据绑定可信签发与完整覆盖",
+      "title": "Evidence binding, trusted issuance and full coverage",
+      "file": "SPECIFICATION.md#1312-evidence-binding-trusted-issuance-and-full-coverage",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.13",
       "chapter": "ch-13",
-      "title": "最小安全控制、审计与例外",
-      "file": "SPECIFICATION.md#1313-最小安全控制审计与例外",
+      "title": "Minimum security controls, audit and exceptions",
+      "file": "SPECIFICATION.md#1313-minimum-security-controls-audit-and-exceptions",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.14",
       "chapter": "ch-13",
-      "title": "工具中立的 Change / Task 完成语义",
-      "file": "SPECIFICATION.md#1314-工具中立的-change--task-完成语义",
+      "title": "Tool-neutral completion semantics for Changes and Tasks",
+      "file": "SPECIFICATION.md#1314-tool-neutral-completion-semantics-for-changes-and-tasks",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.15",
       "chapter": "ch-13",
-      "title": "HTTP 事实权威、覆盖与稳定身份",
-      "file": "SPECIFICATION.md#1315-http-事实权威覆盖与稳定身份",
+      "title": "Authority, coverage and stable identity for HTTP facts",
+      "file": "SPECIFICATION.md#1315-authority-coverage-and-stable-identity-for-http-facts",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.16",
       "chapter": "ch-13",
-      "title": "UI 以工作流和行为证据验收",
-      "file": "SPECIFICATION.md#1316-ui-以工作流和行为证据验收",
+      "title": "UI acceptance based on workflows and behavioral evidence",
+      "file": "SPECIFICATION.md#1316-ui-acceptance-based-on-workflows-and-behavioral-evidence",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.17",
       "chapter": "ch-13",
-      "title": "算法评测、密封数据与声明资格",
-      "file": "SPECIFICATION.md#1317-算法评测密封数据与声明资格",
+      "title": "Algorithm evaluation, sealed data and eligibility for claims",
+      "file": "SPECIFICATION.md#1317-algorithm-evaluation-sealed-data-and-eligibility-for-claims",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.18",
       "chapter": "ch-13",
-      "title": "元数据、版本来源与旧工件迁移",
-      "file": "SPECIFICATION.md#1318-元数据版本来源与旧工件迁移",
+      "title": "Metadata, version sources and migration of existing artifacts",
+      "file": "SPECIFICATION.md#1318-metadata-version-sources-and-migration-of-existing-artifacts",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.19",
       "chapter": "ch-13",
-      "title": "自验证、参考部署与配套发布门槛",
-      "file": "SPECIFICATION.md#1319-自验证参考部署与配套发布门槛",
+      "title": "Self-verification, reference deployment and release readiness for companion tools",
+      "file": "SPECIFICATION.md#1319-self-verification-reference-deployment-and-release-readiness-for-companion-tools",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.20",
       "chapter": "ch-13",
-      "title": "共享契约与受保护决定",
-      "file": "SPECIFICATION.md#1320-共享契约与受保护决定",
+      "title": "Shared contracts and protected decisions",
+      "file": "SPECIFICATION.md#1320-shared-contracts-and-protected-decisions",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.20.1",
       "chapter": "ch-13",
-      "title": "消息职责与签发权限",
-      "file": "SPECIFICATION.md#13201-消息职责与签发权限",
+      "title": "Message responsibilities and authority to issue",
+      "file": "SPECIFICATION.md#13201-message-responsibilities-and-authority-to-issue",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.20.2",
       "chapter": "ch-13",
-      "title": "裁定与结果保持独立",
-      "file": "SPECIFICATION.md#13202-裁定与结果保持独立",
+      "title": "Independence of decisions and results",
+      "file": "SPECIFICATION.md#13202-independence-of-decisions-and-results",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.20.3",
       "chapter": "ch-13",
-      "title": "受保护完成顺序",
-      "file": "SPECIFICATION.md#13203-受保护完成顺序",
+      "title": "Protected completion sequence",
+      "file": "SPECIFICATION.md#13203-protected-completion-sequence",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.21",
       "chapter": "ch-13",
-      "title": "Beta 预发布、受控试用与正式发布",
-      "file": "SPECIFICATION.md#1321-beta-预发布受控试用与正式发布",
+      "title": "Beta prereleases, controlled trials and formal release",
+      "file": "SPECIFICATION.md#1321-beta-prereleases-controlled-trials-and-formal-release",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.21.1",
       "chapter": "ch-13",
-      "title": "发行身份与使用准入",
-      "file": "SPECIFICATION.md#13211-发行身份与使用准入",
+      "title": "Release identity and admission to use",
+      "file": "SPECIFICATION.md#13211-release-identity-and-admission-to-use",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.21.2",
       "chapter": "ch-13",
-      "title": "试用计划及退出条件",
-      "file": "SPECIFICATION.md#13212-试用计划及退出条件",
+      "title": "Trial plan and exit criteria",
+      "file": "SPECIFICATION.md#13212-trial-plan-and-exit-criteria",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.21.3",
       "chapter": "ch-13",
-      "title": "最终制品与证据绑定",
-      "file": "SPECIFICATION.md#13213-最终制品与证据绑定",
+      "title": "Binding evidence to final artifacts",
+      "file": "SPECIFICATION.md#13213-binding-evidence-to-final-artifacts",
       "keywords": [],
       "gateLabels": []
     },
     {
       "id": "cl-13.21.4",
       "chapter": "ch-13",
-      "title": "发布入口判定顺序",
-      "file": "SPECIFICATION.md#13214-发布入口判定顺序",
+      "title": "Decision sequence at the release entry point",
+      "file": "SPECIFICATION.md#13214-decision-sequence-at-the-release-entry-point",
       "keywords": [],
       "gateLabels": []
     }

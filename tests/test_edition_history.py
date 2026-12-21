@@ -328,7 +328,8 @@ def test_current_clarification_and_historical_candidate_keep_distinct_meanings()
         heading = f'## das.architecture-modularity.backend.{criterion}\n'
         section = rendered['modules/requirements.md'].split(heading, 1)[1].split('\n## ', 1)[0]
         assert section.count(expected) == 1
-    assert 'DAS Standard 1.4.0 的 `scripts/verify`' in rendered['SPECIFICATION.md']
+    assert 'DAS Standard 1.4.0 的 `scripts/verify`' in rendered['SPECIFICATION.zh-CN.md']
+    assert 'In DAS Standard 1.4.0, `scripts/verify`' in rendered['SPECIFICATION.md']
     assert 'github.com/AzzCraft/das-standard/blob/v1.4.0/scripts/verify' in rendered['SPECIFICATION.md']
     for source in baseline['sources']:
         assert hashlib.sha256(validator.legacy_source(ROOT, source).encode()).hexdigest() == source['sha256']

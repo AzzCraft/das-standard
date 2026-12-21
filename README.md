@@ -4,7 +4,7 @@ The **Docs as Software (DAS) Standard** (中文：**文码合一标准**) is a n
 
 This repository is self-contained: it can be read, adopted, validated, cited, and released without any companion repository. Its canonical public materials are:
 
-- The normative specification ([SPECIFICATION.md](SPECIFICATION.md)) and complete machine indexes ([chapter_index.json](chapter_index.json), [clause_index.json](clause_index.json)).
+- The full specification in [English](SPECIFICATION.md) and [简体中文](SPECIFICATION.zh-CN.md), plus the machine indexes ([chapter_index.json](chapter_index.json), [clause_index.json](clause_index.json)).
 - Machine-readable schemas, the [standard manifest](standard_manifest.json), stable IDs, templates, and governed appendices.
 - Governance, adoption, registry, verification, and reproducible release-snapshot materials.
 
@@ -14,9 +14,11 @@ and a matching Cadence build from fixed commits. The original
 [1.5.0-beta.2 release](https://github.com/AzzCraft/das-standard/releases/tag/v1.5.0-beta.2)
 retains its earlier excerpts.
 
-The [normative additions](modules/edition-1.5.md) author the new semantics;
-Chapter 13 of the specification is their generated view. The
-[acceptance obligations](modules/acceptance-1.5.md) preserve all 136 product cases.
+Chapters 1–12 use the English text as their source. Both editions include
+Chapter 13 and all 136 acceptance cases. Their [source clauses](modules/edition-1.5.md)
+and [acceptance tables](modules/acceptance-1.5.md) remain in Chinese so that
+the requirement catalog keeps its exact source references. The translations
+follow the same clause IDs, conditions and requirement levels.
 Content checks do not qualify beta, activate protected actions or prove that
 these cases ran. Use schema 3.0.0 with the published Beta2 catalog and 4.0.0
 with the corrected source catalog. Both map 1,745 legacy and 978 edition

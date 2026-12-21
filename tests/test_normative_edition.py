@@ -141,3 +141,79 @@ def test_each_template_declares_normative_and_informative_portions():
     for template in catalog['templates']:
         assert 'Normative portions:' in template['notes']
         assert 'Informative portions:' in template['notes']
+
+
+def test_bilingual_specification_preserves_clauses_and_references():
+    import re
+
+    en, zh = [(ROOT / name).read_text() for name in ('SPECIFICATION.md', 'SPECIFICATION.zh-CN.md')]
+    assert not re.search(r'[\u3400-\u9fff]', en)
+    assert '文码合一' in zh and '规范用语' in zh
+    assert '[Chinese edition](SPECIFICATION.zh-CN.md)' in en
+    assert '[英文版](SPECIFICATION.md)' in zh
+    assert '#### 资料性参考文献' in zh and '#### Informative references' not in zh
+    assert '若设置了 `failureOnNoResults = true`，则阻断门禁或 `source_of_truth` 门禁' in zh
+    assert zh.count('configHash` 中的至少一项') == 3
+    for text in (en, zh):
+        headings = re.findall(r'^## (\d+)\. ', text, re.M)
+        assert headings == [str(i) for i in range(1, 14)]
+        clauses = re.findall(r'^#{3,4} (\d+\.\d+(?:\.\d+)*) ', text, re.M)
+        assert len(clauses) == len(set(clauses)) == 120
+        assert ['cl-' + number for number in clauses] == [c['id'] for c in indexes.payloads()[1]['clauses']]
+        assert len(re.findall(r'^\| A\d\d\.\d+ \|', text, re.M)) == 136
+        # References to local anchors, including the externalized source modules.
+        for target, fragment in re.findall(r'\]\(([^#():]*)#([^)]+)\)', text):
+            dest = (ROOT / target).read_text() if target else text
+            assert dest.count(f'<a id="{fragment}"></a>') == 1, (target, fragment)
+
+    registry = validator.load(ROOT / 'ids/standard_ids.json')['clauseIds']
+    for c in indexes.payloads()[1]['clauses']:
+        if c['id'] in registry:
+            assert registry[c['id']] == c['file']
+
+    def targets(line):
+        return [path.replace('SPECIFICATION.zh-CN.md', 'SPECIFICATION.md').replace('-1.5.en.md', '-1.5.md')
+                for path in re.findall(r'\]\(([^)]+)\)', line)]
+
+    for number, (original, translation) in enumerate(zip(en.splitlines(), zh.splitlines(), strict=True), 1):
+        assert targets(original) == targets(translation), number
+        for pattern in (r'^#+ ', r'<a id="([^"]+)"', r'^\| ([A-Z]\d\d(?:\.\d+)?) \|',
+                        r'(?<![A-Za-z0-9])(?:[FSZAOC]\d{2}|§\d+)(?:\.\d+)*'):
+            assert re.findall(pattern, original) == re.findall(pattern, translation), number
+
+    # Chapters 1–12 use the same explicit BCP 14 keywords in both editions.
+    for pattern in (r'\b(?:MUST(?: NOT)?|SHOULD(?: NOT)?|MAY|REQUIRED|SHALL(?: NOT)?|RECOMMENDED|OPTIONAL)\b',
+                    r'`([^`\n]+)`'):
+        def terms(text):
+            return [re.findall(pattern, line) for line in text.split(validator.EDITION_MARKER)[0].splitlines()[10:]]
+        assert terms(en) == terms(zh)
+
+
+def test_english_modules_keep_the_reviewed_strengths_and_case_conditions():
+    import re
+
+    for stem, digest in (
+        ('edition', '9b4e18d9ba0986823aced5edfe424bd7180d13c4efc2cae6c178fdf29aa463b6'),
+        ('acceptance', 'af5683e622be235e08618798eeb0772eaa3d094d00e024b1d0f51e18095f8cdd'),
+    ):
+        zh, en = [(ROOT / f'modules/{stem}-1.5{suffix}.md').read_text() for suffix in ('', '.en')]
+        # The two languages express permissions differently. Pin the reviewed
+        # keyword sequence by line so an unnoticed change of force fails CI.
+        levels = [re.findall(r'\b(?:MUST(?: NOT)?|SHOULD(?: NOT)?|MAY)\b', line)
+                  for line in en.splitlines()]
+        assert hashlib.sha256(json.dumps(levels).encode()).hexdigest() == digest
+        for i, (src, dst) in enumerate(zip(zh.splitlines(), en.splitlines(), strict=True), 1):
+            assert bool(src.strip()) == bool(dst.strip()), (stem, i)
+            assert src.count('|') == dst.count('|'), (stem, i)
+            if src.startswith('| A'):
+                assert re.findall(r'[SOC]\d{2}', src.split('|')[-2]) == re.findall(r'[SOC]\d{2}', dst.split('|')[-2]), i
+
+    edition = (ROOT / 'modules/edition-1.5.en.md').read_text()
+    assert 'unidentified, lack authorization or have expired grants' in edition
+    assert 'Reverify on contention, after a rebase or when the merge result changes.' in edition
+    cases = {row.split('|')[1].strip(): row for row in
+             (ROOT / 'modules/acceptance-1.5.en.md').read_text().splitlines() if row.startswith('| A')}
+    assert 'all three conditions' in cases['A01.2'] and 'MUST NOT complete' in cases['A01.2']
+    assert 'evaluation failure' in cases['A04.3'] and 'unknown or false' in cases['A04.3']
+    assert 'exact integration candidate I and the plan are valid' in cases['A08.3']
+    assert 'Reject use across stages' in cases['A16.3'] and 'decide again' in cases['A16.3']

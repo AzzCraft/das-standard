@@ -193,7 +193,7 @@ def test_english_modules_keep_the_reviewed_strengths_and_case_conditions():
     import re
 
     for stem, digest in (
-        ('edition', '9b4e18d9ba0986823aced5edfe424bd7180d13c4efc2cae6c178fdf29aa463b6'),
+        ('edition', '238b169325576f381cea924d2f7a0744b26c897bd7a5b53c2b8fc33a0d75f7a2'),
         ('acceptance', 'af5683e622be235e08618798eeb0772eaa3d094d00e024b1d0f51e18095f8cdd'),
     ):
         zh, en = [(ROOT / f'modules/{stem}-1.5{suffix}.md').read_text() for suffix in ('', '.en')]
@@ -217,3 +217,27 @@ def test_english_modules_keep_the_reviewed_strengths_and_case_conditions():
     assert 'evaluation failure' in cases['A04.3'] and 'unknown or false' in cases['A04.3']
     assert 'exact integration candidate I and the plan are valid' in cases['A08.3']
     assert 'Reject use across stages' in cases['A16.3'] and 'decide again' in cases['A16.3']
+
+
+def test_action_decision_reasons_are_bound_to_the_exact_v1_payload():
+    contracts = ROOT / 'contracts/das_v1_5'
+    for prefix in ('', 'analysis_', 'version_'):
+        schema = validator.load(contracts / f'{prefix}action_decision.schema.json')
+        assert schema['additionalProperties'] is False
+        assert {'decisionId', 'verificationEvidenceDigest', 'allow'} <= set(schema['required'])
+        assert schema['properties']['allow'] == {'type': 'boolean'}
+        assert not {'reason', 'reasons', 'decisionDigest'}.intersection(schema['properties'])
+    receipt = validator.load(contracts / 'integration_receipt.schema.json')
+    assert {'verificationEvidenceDigest', 'decisionDigest'} <= set(receipt['required'])
+
+    for suffix, criteria in (
+        ('', ('允许和拒绝都须记录', '受信裁定方在载荷外', '编号和摘要都相符',
+              '原因缺失', '来源不可信', '编号为 `D2`', '摘要不符', '报告证据不足')),
+        ('.en', ('Both approval and denial', 'trusted issuer records the reason outside',
+                 'both the ID and digest match', 'reason is missing', 'source is untrusted',
+                 'ID is `D2`', 'digest differs', 'reports insufficient evidence')),
+    ):
+        module = (ROOT / f'modules/edition-1.5{suffix}.md').read_text()
+        section = module.split('#### 13.20.2 ', 1)[1].split('#### 13.20.3 ', 1)[0]
+        for term in (*criteria, '`decisionId`', '`decisionDigest`', '`verificationEvidenceDigest`', '`D1`'):
+            assert term in section, term

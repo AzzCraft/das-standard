@@ -31,12 +31,31 @@ def citation_record_condition(*capabilities):
         *({'op': 'fact', 'key': key} for key in ('activity.ui_spec_doc', 'activity.ui_screen', *capabilities))]}
 
 
+def citation_review_condition(*capabilities):
+    return {'op': 'all', 'args': [
+        {'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]},
+        {'op': 'all', 'args': [{'op': 'fact', 'key': k}
+                              for k in ('activity.ui_design_review', 'activity.ui_citation_rendering', *capabilities)]}]}
+
+
 BETA2_REVIEWED_SEMANTIC_REVISIONS = {
+    ('das.governance.verification-release.verify.declare-one-cadence', 'activation'): (
+        {'op': 'fact', 'key': 'activity.governed_gate_or_report'},
+        {'op': 'fact', 'key': 'activity.governed_gate_entry'}),
+    ('das.interaction.standard-ui.review.citation-linkable-preview', 'activation'): (
+        citation_review_condition(), citation_review_condition('activity.citation_interaction_ui')),
+    **{
+        ('das.interaction.standard-ui.ui.citation-' + criterion, 'activation'): (
+            {'op': 'fact', 'key': 'activity.ui_citation_rendering'},
+            {'op': 'all', 'args': [{'op': 'fact', 'key': 'activity.ui_citation_rendering'},
+                                   {'op': 'fact', 'key': 'activity.citation_interaction_ui'}]})
+        for criterion in ('specified-interactions', 'accessible')
+    },
     **{
         ('das.interaction.standard-ui.ui.citation-screen-record-' + criterion, 'activation'): (
             citation_record_condition('activity.citation_interaction_ui'),
             citation_record_condition('activity.ui_citation_rendering', 'activity.citation_interaction_ui')
-            if criterion == 'interaction' else citation_record_condition('activity.ui_citation_rendering'))
+            if criterion in ('interaction', 'accessible-references') else citation_record_condition('activity.ui_citation_rendering'))
         for criterion in ('contract', 'rendering', 'marker-or-offset-rules', 'integrity-behavior',
                           'interaction', 'fallback', 'accessible-references')
     },
@@ -341,9 +360,9 @@ def test_current_clarification_and_historical_candidate_keep_distinct_meanings()
     semantic_fields = ('id', 'ownerModule', 'parentClause', 'legacyUnitId', 'strength',
                        'applicability', 'criterion', 'activation')
     assert [leaf['id'] for leaf in old['requirements']] == [leaf['id'] for leaf in new['requirements']]
-    assert len(BETA2_REVIEWED_SEMANTIC_REVISIONS) == 37
+    assert len(BETA2_REVIEWED_SEMANTIC_REVISIONS) == 41
     assert sum(field == 'strength' for _, field in BETA2_REVIEWED_SEMANTIC_REVISIONS) == 12
-    assert sum(field == 'activation' for _, field in BETA2_REVIEWED_SEMANTIC_REVISIONS) == 25
+    assert sum(field == 'activation' for _, field in BETA2_REVIEWED_SEMANTIC_REVISIONS) == 29
     checked_revisions = set()
     for historical_leaf, current_leaf in zip(old['requirements'], new['requirements'], strict=True):
         for field in semantic_fields:

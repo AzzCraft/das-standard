@@ -126,13 +126,13 @@
           "type": "array",
           "items": {
             "type": "string",
-            "minLength": 1
+            "pattern": "\\S"
           },
           "minItems": 1
         },
         "scope": {
           "type": "string",
-          "minLength": 1
+          "pattern": "\\S"
         },
         "failureOnNoResults": {
           "type": "boolean"
@@ -151,7 +151,8 @@
         "requiredOnTouchedSurfaces": {
           "type": "array",
           "items": {
-            "type": "string"
+            "type": "string",
+            "pattern": "\\S"
           },
           "uniqueItems": true
         },

@@ -14,7 +14,7 @@
     "floating": false
   },
   "bundleDigestAlgorithm": "sha256",
-  "bundleDigest": "db5f0f54018f5692704eb256bb7cbcadc538e437dd67beaf4339056f8e44b334",
+  "bundleDigest": "0d938986476c3f3a54f3578c69687f440aaac6d73fcbe98936f3a7aa029b9524",
   "artifacts": [
     {
       "path": ".github/workflows/release.yml",
@@ -54,7 +54,7 @@
     },
     {
       "path": "DAS_GOVERNANCE_COLLABORATION.md",
-      "sha256": "c60da6b04c84ffd4468915d0d15db9b7912beb1febab9d5a6171baef1a03b135",
+      "sha256": "0ad7ca872886032e17f1c2aedec73d081916d5d275c0e56db45feab92370f23e",
       "artifactClass": "normative",
       "required": true
     },
@@ -114,13 +114,13 @@
     },
     {
       "path": "SPECIFICATION.md",
-      "sha256": "fc183d88130a76247d93836163e60d56791df2808a0a109005f24f8315bf8f8f",
+      "sha256": "5e3073efb9a0fded17e5b218234cbfc1d2b1ab799e0272585cfe784d68d8a40f",
       "artifactClass": "normative",
       "required": true
     },
     {
       "path": "SPECIFICATION.zh-CN.md",
-      "sha256": "323dc5f208b3b40d007b51540347283458a6af79160ec2c156527dfe77fc55ca",
+      "sha256": "5cddb11b9e5779b702d7b7a35d00959cb440ace57b7db99519d6dfe23cfaa8fa",
       "artifactClass": "supporting",
       "required": true
     },
@@ -132,19 +132,19 @@
     },
     {
       "path": "appendices/appendix-c-project-master-doc-template.md",
-      "sha256": "be0a56d4063b65aa370c8646f6e805c008131acd198e440105eaa4226b4d2bc4",
+      "sha256": "deb248ee28ce6a1945e417f15a044e5a0247cde5ccf53bc3b0c7014462b83d8b",
       "artifactClass": "normative",
       "required": true
     },
     {
       "path": "appendices/appendix-d-ui-spec-appendix-template.md",
-      "sha256": "af7b4ecc234e5dd0ff7beab7ceb0346d09879fa3ff56bb15ef962b0879b8184b",
+      "sha256": "3c8ba08c32f3a78818be84e4876f28307fe3d0ccbd7be36b92d82c39bb6a6580",
       "artifactClass": "normative",
       "required": true
     },
     {
       "path": "appendices/appendix-e-multi-repo-contract-driven-standard.md",
-      "sha256": "be9d58dc23386074dc42d7fff6c55cdf7c0fb545cc65dd97961ec559ebea0a33",
+      "sha256": "2c14491f3cb470d72ab8aa181fa9032a10a996531403765ada4f7fa5fd9ba483",
       "artifactClass": "normative",
       "required": true
     },
@@ -162,7 +162,7 @@
     },
     {
       "path": "appendices/appendix-h-ui-design-review-checklist.md",
-      "sha256": "13e733ed22de9d30ad131b4dd19a9ef241fc0e11cc690a7c9950845f56666b4b",
+      "sha256": "df37a01c0093c00ff0efd52125510fcacecda5b8a856d2391c0dcb4e6390f6af",
       "artifactClass": "normative",
       "required": true
     },
@@ -486,7 +486,7 @@
     },
     {
       "path": "guides/domain-behavior-and-reuse.md",
-      "sha256": "5808834526cc3dc1514f79690006d9dd63da8d39513a49005263ffec85ce4ac1",
+      "sha256": "428c476ff968593add812e86ea9be72840cf6f0fb467d741d47459dfb0f43d33",
       "artifactClass": "supporting",
       "required": true
     },
@@ -510,7 +510,7 @@
     },
     {
       "path": "migration/author-history.md",
-      "sha256": "1477f68ea085e30162ce1d999ee2a332b88741f852737e129cb99bddf631bd9c",
+      "sha256": "9b68809bc1ecbb88b46277186ce0127b0b419802eb19d8c53b132697312697f2",
       "artifactClass": "supporting",
       "required": true
     },
@@ -630,37 +630,37 @@
     },
     {
       "path": "modules/acceptance-1.5.en.md",
-      "sha256": "8fc51d2d104d2bef5231b3aff8f7e882cde2cd2764ef3c8388edadd21af236c1",
+      "sha256": "cbc8fe231da87b1b771de24621cf1fbc73e356e7f913364a3422c7bd30683977",
       "artifactClass": "supporting",
       "required": true
     },
     {
       "path": "modules/acceptance-1.5.md",
-      "sha256": "71d71f9cd250f62dc84b71266e4146be0c8076f499b70ee0b849844f1ed5479a",
+      "sha256": "c88001f0755b6b977c997413431cf353a2cc9017c4f9b6b402acea37ad4bc901",
       "artifactClass": "normative",
       "required": true
     },
     {
       "path": "modules/edition-1.5.en.md",
-      "sha256": "c4906a723e4d99b6a1a10743586dc9af006c4af0b3181b7845123c27b0d85e2c",
+      "sha256": "4a194534fb0421efe0bf44af9e8810a00261bd0016111e4933a255306f82e6fe",
       "artifactClass": "supporting",
       "required": true
     },
     {
       "path": "modules/edition-1.5.md",
-      "sha256": "963e4928667998ab30cae2422b906057625072d84474a622fccc5f6a97861a42",
+      "sha256": "822db2617deb7daad06e54507e5781ec63c85e3601de11fe91ee71367abeec82",
       "artifactClass": "normative",
       "required": true
     },
     {
       "path": "modules/navigation.json",
-      "sha256": "d7aba83986ce39e3256f3eef98a4f1818caaf35c57694c6429a9b300eecf3099",
+      "sha256": "df4438fe68541c776070134d0ae440c8785f1f3592d88a5c3a8e886cd9f01fdd",
       "artifactClass": "supporting",
       "required": true
     },
     {
       "path": "modules/requirements.md",
-      "sha256": "1615d50171f3418b31f8447dd8a32bf017dc798404af44e1a0415b5beb973711",
+      "sha256": "6d648691e0015619d9d9f07da9d36693287fbf1595b5190d45ef4db7dbd7b17b",
       "artifactClass": "normative",
       "required": true
     },
@@ -708,7 +708,7 @@
     },
     {
       "path": "standard_manifest.json",
-      "sha256": "8a262c29e2a7538d05d886cd66776399298cd591eaaed7b7eefd3b37a8f5df08",
+      "sha256": "102d417f9227497e70f0ed419c16d3be37a6f6b49e6a5cc60742e92dad2a20ed",
       "artifactClass": "supporting",
       "required": true
     },
@@ -720,7 +720,7 @@
     },
     {
       "path": "standard_modules.json",
-      "sha256": "d0390d0080fe88b49b65285e27b3840dbfce8201e4e012cf48aa00a0967fe365",
+      "sha256": "d1adb3ed8ada2b88e5fce327ea848e916bb24a86f017e4e3be853e6df8dbc203",
       "artifactClass": "supporting",
       "required": true
     },
@@ -732,7 +732,7 @@
     },
     {
       "path": "standard_requirements.json",
-      "sha256": "291d5f35696d482aa3495282aed60f7b21f93fa5218d2fedd345543fbf1aba6a",
+      "sha256": "192910eea44ed160cd32e2116e873d8466adfb947ba2fdd7adf1fc9e29a816ab",
       "artifactClass": "supporting",
       "required": true
     },
@@ -750,7 +750,7 @@
     },
     {
       "path": "suite_lock.schema.json",
-      "sha256": "aa2d31acecf9d0ce63554ddccc9048331e4da6d2a188ad529ef9bb63890bbf12",
+      "sha256": "14a4d7f57162a927fc2fbbb421b13db3c374e171b0522ba2b0c5fdc7049c6b2d",
       "artifactClass": "schema",
       "required": true
     },
@@ -762,7 +762,7 @@
     },
     {
       "path": "suite_version_closure.schema.json",
-      "sha256": "e11654743327cf70b3b402534ec7a90b28d2d777f25b6475a54d6aeeada49a2f",
+      "sha256": "4023a725eb616a91f5d98f7efa2fdbfc934cb87765aacc0011f15b7443b6f8c4",
       "artifactClass": "schema",
       "required": true
     },
@@ -846,7 +846,7 @@
     },
     {
       "path": "tests/compat/v1.5.0-beta.2/standard_manifest.json",
-      "sha256": "8a262c29e2a7538d05d886cd66776399298cd591eaaed7b7eefd3b37a8f5df08",
+      "sha256": "102d417f9227497e70f0ed419c16d3be37a6f6b49e6a5cc60742e92dad2a20ed",
       "artifactClass": "supporting",
       "required": true
     },
@@ -858,7 +858,7 @@
     },
     {
       "path": "tooling_lock.schema.json",
-      "sha256": "107d19692923941e3f505d10c4b946d5e0683e318536ac7038682a1007e56aba",
+      "sha256": "a4538674a83878623a29c154ef53fff3f8273ec4010760a23426ff335101c3ab",
       "artifactClass": "schema",
       "required": true
     },
@@ -882,7 +882,7 @@
     },
     {
       "path": "tools/validate_modules.py",
-      "sha256": "c39e5c6032415dcce944757b4bc6b999832990606ae7e057ad6e103cbab4c465",
+      "sha256": "d7de977e28325971a3418de77e2f8b13c74135175adb844e80f19217cab74a07",
       "artifactClass": "supporting",
       "required": true
     },
@@ -906,7 +906,7 @@
     },
     {
       "path": "verify_registry.schema.json",
-      "sha256": "7eae6abbf96269f73c0fe10fdd57feb48eed70d9b690901576a047fb5234cf1f",
+      "sha256": "2e5b47472a4bbb9828a8ae7c840adbab50230573d7daeae13aaff912dd281c15",
       "artifactClass": "schema",
       "required": true
     },

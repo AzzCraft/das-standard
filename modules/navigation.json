@@ -2151,7 +2151,7 @@
       "ownerModule": "das.governance.documentation",
       "source": "standard_manifest.json",
       "parentClause": "cl-2.5",
-      "textSha256": "7a20d18d3eceafc7650ef0924542e604569ff544324268882533f348077d663e"
+      "textSha256": "fdbff80d4abb5494cfd7cef3d0c490a8e102a2a4d83a9a74df41345a366074c2"
     },
     {
       "id": "legacy-manifest-master-doc-requires-canonical-entrypoint-role",

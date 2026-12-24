@@ -688,13 +688,24 @@ def test_repository_lock_requires_fixed_pins(kind, pin, value):
         check(closure)
 
 
-@pytest.mark.parametrize("name", ["suite_lock", "tooling_lock"])
+@pytest.mark.parametrize("name", ["suite_lock", "tooling_lock", "suite_version_closure"])
 def test_standalone_locks_reject_trailing_newline(name):
     lock = validator.load(name + ".example.json")
-    ref = lock["modules"]["das-standard"]["lockedRef"] if name == "suite_lock" else lock["verifyRuntime"]
-    ref.update(kind="git", pinType="commit", pinValue="a" * 40)
+    if name == "suite_lock":
+        ref = lock["modules"]["das-standard"]["lockedRef"]
+    elif name == "tooling_lock":
+        ref = lock["verifyRuntime"]
+    else:
+        ref = lock["lockRefs"]["suiteToolingLock"]
     check = Draft202012Validator(validator.load(name + ".schema.json")).validate
-    check(lock)
-    ref["pinValue"] += "\n"
-    with pytest.raises(ValidationError):
+    # Some regex engines match $ immediately before a final newline.
+    for kind, pin, value in [("git", "commit", "a" * 40), ("git", "tag", "v1.2.0-beta.1"),
+                             ("package", "version", "1.2.0b1"), ("container_image", "digest", "sha256:" + "b" * 64)]:
+        lock["standardManifestVersion"] = "1.5.0-beta.2"
+        ref.update(kind=kind, pinType=pin, pinValue=value)
+        check(lock)
+        ref["pinValue"] += "\n"
+        with pytest.raises(ValidationError):
+            check(lock)
+        lock["standardManifestVersion"] = "1.4.0"
         check(lock)

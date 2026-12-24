@@ -15,7 +15,7 @@
 - **Parent Master Doc**: `{{MASTER_DOC_PATH}}`
 - **Interaction profile**: `{{standard_ui|hfvi_canvas_webgl_game}}`
 - **Owner details**: PM `{{OWNER_PM}}`, Design `{{OWNER_DESIGN}}`, Eng `{{OWNER_ENG}}`
-- **Design source of truth**: `{{FIGMA_OR_PROTOTYPE_URL}}`
+- **Approved design baseline**: `{{FIGMA_OR_PROTOTYPE_URL}}` (Identify the source, fixed version and location on one line, including approved alternatives to Figma or a prototype.)
 - **Design system / tokens**: `[[DESIGN_SYSTEM_LINK_OR_PATH]]`
 - **Asset directory (repo)**: `docs/assets/ui/{{YYYYMMDD}}/` (recommended)
 
@@ -172,12 +172,12 @@ For a screen with an HFVI surface, reference the relevant VIS Scene IDs from App
 **Citations / references (required if the screen renders citations)**
 
 - Citation contract: `CIT-###` (or `AnnotatedContent` per §4.4.9)
-- Rendering: `inline markers | footnotes | side panel`
+- Rendering: `inline markers | footnotes | side panel`. Keep static footnotes readable.
 - Marker syntax / span rules: if marker-based, specify `markers.syntax` (default `[[ref:{refId}]]`); if offset-based, specify `offsetUnit` and rendering behavior for spans.
 - Integrity handling: UI behavior for `integrity.status = ok|partial|invalid`.
 - Interaction (if supported): `hover preview | click open panel | click open source`
 - Fallback: behavior when references are missing/malformed
-- Accessibility: keyboard navigation + screen-reader labels for each reference
+- Interactive citations only: keyboard navigation and screen-reader labels for each control (§6.7.5).
 
 **Telemetry (recommended)**
 - Events emitted: `EVT-###` / `{{eventName}}`

@@ -118,6 +118,12 @@ def test_manifest_conditions_are_executable_original_leaves_not_only_provenance(
     assert set(mapped) == {rule['ruleId'].replace('_', '-') for rule in rules}
     assert len(mapped) == 10
     for rule in rules:
+        if rule['ruleId'] == 'worker_service_module_docs_require_interaction_profile':
+            # Only the §9.4 note changed. Keep checking all conditions and required values against the baseline.
+            rule['requires']['notes'] = (
+                "For a worker or service without its own primary end-user UI, use `headless` "
+                "unless the module participates in a product UI and adopts its profile. "
+                "Describe the actual entry points in either case (§9.4).")
         leaf = mapped[rule['ruleId'].replace('_', '-')]
         assert leaf['strength'] == 'MUST'
         assert json.loads(validator.source_fragment(ROOT, leaf['contextRefs'][0])) == rule

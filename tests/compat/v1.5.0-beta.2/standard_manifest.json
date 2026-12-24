@@ -868,7 +868,7 @@
         "metadataFields": [
           "Interaction profile"
         ],
-        "notes": "Worker/service module docs declare the applicable interaction profile explicitly; use `headless` when there is no primary end-user UI."
+        "notes": "For a worker or service without its own primary end-user UI, use `headless` unless the module participates in a product UI and adopts its profile. Describe the actual entry points in either case (§9.4)."
       }
     },
     {

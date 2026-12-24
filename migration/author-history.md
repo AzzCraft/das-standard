@@ -297,3 +297,68 @@ in [the default edition](../SPECIFICATION.md) and in Chinese in
 [the Chinese edition](../SPECIFICATION.zh-CN.md). The original module files
 remain the source of requirement references. The clause IDs, conditions,
 strengths and all 136 case IDs are unchanged.
+
+### 2026-12-22 · Beta2 bilingual review
+
+Sections 3–10 and Appendices A and B align examples, field requirements
+and compatibility conditions. Governance §4.1 accepts the document heading
+as its title. Appendices C and D retain conditional inputs and approved design
+alternatives. The chapter 13 modules and acceptance tables clarify which
+decisions, evidence and negative cases are required.
+
+Four more activation conditions change relative to the previous review.
+A cadence belongs to a gate entry. The two UI interaction requirements in
+§6.7.5 and the preview check in Appendix H apply when citations are interactive.
+Static citations retain the structured source, integrity and fallback rules.
+Relative to Beta1 the catalog now has 12 strength changes and 29 activation
+changes. The IDs, original sources and published snapshots stay fixed.
+
+- `SPECIFICATION.md` — `ec4bce3cf16b3dc4a1d1c4ae9242350d0a2abacb97c5c2ca3a14854f6df3f4e8`
+- `DAS_GOVERNANCE_COLLABORATION.md` — `d9a11e600274f877a51a43b933b604632e654a7c4aeeb7b841bec5b0866c893a`
+- `appendices/appendix-c-project-master-doc-template.md` — `c9762133c94d465b0f77db15ca796134b1f1cae2a9c47b9bf1d4f26240624d8d`
+- `appendices/appendix-d-ui-spec-appendix-template.md` — `3dfc9f768924b1837e77aa17e9981b981229368e15dfddd76ec8182f7dad6879`
+- `appendices/appendix-h-ui-design-review-checklist.md` — `df37a01c0093c00ff0efd52125510fcacecda5b8a856d2391c0dcb4e6390f6af`
+- `modules/edition-1.5.md#s20` — `20ecec01e34c162d8e98bdddb92229b6a0f7b896c826b8f3a3a42545220eb6b9`
+- `modules/edition-1.5.md#s5` — `35bca24b45bd87a3eb9f804ea4d7e201572a66def61d49f230d32745af4fe339`
+- `modules/edition-1.5.md#s10` — `aa9fddf6d2c95199873c55fa3ecbbd10e25504a5795a83c088021a70760622ae`
+- `modules/edition-1.5.md#s11` — `e60eaf88a18c1c279c0cf7186df4fa0c1f70bce454ca6679e16e0847aed383bb`
+- `modules/edition-1.5.md#s15` — `880f56ce5f4174e0637e5ff44ee9978c6231aff52288a9feba2c34e4a02b8ac0`
+- `modules/edition-1.5.md#s21` — `667e294f57d85d2d230c5426a0cb2eedc9601b913575592397e483038cd00acd`
+
+### 2026-12-22 · Beta2 document checks
+
+Appendix C keeps the contract inventory mandatory for every entry point.
+Deployment fields apply at L1 and L2. Migration details apply to breaking
+changes. Appendix D keeps the approved design reference on one line so the
+reader retains the full locator. Registry entries require nonblank scope
+and owner names. Each listed surface must have a name. A27.5 covers both
+pending edits and an acknowledged newer save.
+
+- `appendices/appendix-c-project-master-doc-template.md` — `9b96e51d4ab1d0e0a6d0564bc8df3edec4dbfbdec8e38cc98fc8cf8aac75b5a1`
+- `appendices/appendix-d-ui-spec-appendix-template.md` — `659855de265f78ccc82984162b89a81a04e6bc3eed1ae18f04aec9a3b3371356`
+
+### 2026-12-22 · Beta2 Appendix C scenario IDs
+
+Appendix C §1.6 explains where to enter the requirement ID and scenario ID for a linked `.feature` file.
+
+- `appendices/appendix-c-project-master-doc-template.md` — `deb248ee28ce6a1945e417f15a044e5a0247cde5ccf53bc3b0c7014462b83d8b`
+
+### Beta2 clarification of existing profiles and contract obligations
+
+Section 2.3 retains CI replay for every Tier 0 and Tier 1 pipeline at L1.
+Appendix E distinguishes the required HTTP inventory from its suggested
+location. Sections 11.2 and B.4 limit dual support to coexisting forms.
+The worker and service manifest note follows §9.4 without changing the
+required metadata or its applicability. Section 13.20.2 ties external
+reasons to the exact decision while preserving the closed v1 formats.
+
+In Appendix D the five general citation records still apply to static
+references. Both the interaction description and keyboard controls now
+require rendered, interactive citations. This refines one of the 29
+activation differences from Beta1. All IDs and strengths stay unchanged.
+
+- `SPECIFICATION.md` — `389d0125514a1a6133ef395acfb1f26bc99f523120fadf9264977746fd9959ee`
+- `appendices/appendix-d-ui-spec-appendix-template.md` — `3c8ba08c32f3a78818be84e4876f28307fe3d0ccbd7be36b92d82c39bb6a6580`
+- `appendices/appendix-e-multi-repo-contract-driven-standard.md` — `2c14491f3cb470d72ab8aa181fa9032a10a996531403765ada4f7fa5fd9ba483`
+- `modules/edition-1.5.md#s20` — `308b380f32855087dd34c96f904cd19b6d3f2b40a7bc527bd15e6e2ed210c4e8`
+- `standard_manifest.json#worker_service_module_docs_require_interaction_profile` — `9a0162ca612ef692aa0d99cee87c00a873ee263260ef1e33b0bde96a1c6e793b`

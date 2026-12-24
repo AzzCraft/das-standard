@@ -51,19 +51,19 @@ REVIEWED_CURRENT_BODIES = {
     'DAS_DEPLOYMENT_ADDENDUM.md':
         'b36fd1111a25eccbe85a59826bb6431c47c49578f7f190c87e3eecd1bd1fa09c',
     'DAS_GOVERNANCE_COLLABORATION.md':
-        '2b80175929e71586f3a0c46a139a383e7b3bdb93c1f27f1e3a1f3e977b09431b',
+        'd9a11e600274f877a51a43b933b604632e654a7c4aeeb7b841bec5b0866c893a',
     'SPECIFICATION.md':
-        'a6f53390b0826e4309d44c677bda5daf009b87a475dd29660a6249a92e598b08',
+        '389d0125514a1a6133ef395acfb1f26bc99f523120fadf9264977746fd9959ee',
     'appendices/appendix-c-project-master-doc-template.md':
-        'be0a56d4063b65aa370c8646f6e805c008131acd198e440105eaa4226b4d2bc4',
+        'deb248ee28ce6a1945e417f15a044e5a0247cde5ccf53bc3b0c7014462b83d8b',
     'appendices/appendix-d-ui-spec-appendix-template.md':
-        'af7b4ecc234e5dd0ff7beab7ceb0346d09879fa3ff56bb15ef962b0879b8184b',
+        '3c8ba08c32f3a78818be84e4876f28307fe3d0ccbd7be36b92d82c39bb6a6580',
     'appendices/appendix-e-multi-repo-contract-driven-standard.md':
-        'be9d58dc23386074dc42d7fff6c55cdf7c0fb545cc65dd97961ec559ebea0a33',
+        '2c14491f3cb470d72ab8aa181fa9032a10a996531403765ada4f7fa5fd9ba483',
     'appendices/appendix-g-ai-product-engineering-principles-addendum.md':
         '12c83f28e39d7e92250f5c97df8924aff1f24d60596aeb2c6948969bb4efc676',
     'appendices/appendix-h-ui-design-review-checklist.md':
-        '13e733ed22de9d30ad131b4dd19a9ef241fc0e11cc690a7c9950845f56666b4b',
+        'df37a01c0093c00ff0efd52125510fcacecda5b8a856d2391c0dcb4e6390f6af',
     'appendices/appendix-j-bdd-scenarios-verification-playbook.md':
         '83b6cedd5bbe10e87c353da2b33311a079cc009c79111cdc9b7e19b03494cb75',
     'appendices/appendix-k-hfvi-vis-template.md':
@@ -717,7 +717,7 @@ DOCUMENTATION_LEAVES += (
           ('traceability', 1594, 'Traceability Index (or a single authoritative link to it)'),
           ('verify', 1595, 'canonical `verify` commands'),
           ('execution-plan', 1596, 'task list + acceptance criteria'))],
-    ('sub-doc-mini-header', '0115', 1597, 'mini **Document Control** header', 'SHOULD', ('activity.governed_subordinate_doc',)),
+    ('sub-doc-mini-header', '0115', 1597, '**Document Control** header SHOULD be concise', 'SHOULD', ('activity.governed_subordinate_doc',)),
     ('doc-context-budget', '0115', 1598, 'practical model context budget', 'SHOULD', ('activity.project_documentation',)),
     ('context-pack-small', '0116', 1602, 'kept intentionally small', 'SHOULD', ('activity.project_documentation',)),
     ('context-pack-l2-current', '0116', 1609, 'updated in the same PR when changing workflows/contracts/gates', 'MUST', ('profile.l2', 'change.context_pack_material')),
@@ -798,13 +798,15 @@ UI_LEAVES = (
     ('optimistic-safe-error', '0081', 1223, 'user-safe error messaging', 'MUST', ('activity.low_risk_reversible_ui_action', 'ui.optimistic_update_used')),
     ('reversible-backend-idempotency', '0081', 1224, 'idempotency', 'MUST', ('activity.low_risk_reversible_ui_action',)),
     ('reversible-backend-stable-errors', '0081', 1224, 'stable error codes', 'MUST', ('activity.low_risk_reversible_ui_action',)),
-    *[('citation-' + name, '0082', line, phrase, strength, ('activity.ui_citation_rendering',))
+    *[('citation-' + name, '0082', line, phrase, strength,
+       ('activity.ui_citation_rendering', 'activity.citation_interaction_ui')
+       if name in ('specified-interactions', 'accessible') else ('activity.ui_citation_rendering',))
       for name, line, phrase, strength in (
           ('structured-contract', 1230, 'AnnotatedContent/CitationSet', 'MUST'),
           ('integrity', 1230, 'integrity.status', 'MUST'),
-          ('specified-interactions', 1231, 'UI interactions for citations MUST be specified', 'MUST'),
+          ('specified-interactions', 1231, 'those interactions MUST be specified', 'MUST'),
           ('accessible', 1231, 'keyboard + screen readers', 'MUST'),
-          ('graceful-missing-invalid', 1232, 'degrade gracefully when citations are missing/invalid', 'SHOULD'))],
+          ('graceful-missing-invalid', 1232, 'indicate unavailable sources', 'SHOULD'))],
 )
 UI_SCOPES = {
     '0068': (1116, 1120), '0069': (1122, 1135), '0070': (1139, 1143),
@@ -904,7 +906,7 @@ VERIFICATION_LEAVES = (
     *[('output-' + name, '0126', 1683, phrase, 'MUST', ('activity.repository_verification',))
       for name, phrase in (('mode', 'mode'), ('build', 'git SHA/build ID'),
                            ('tool-pins', 'pinned tool versions'), ('standard-manifest', 'standardManifestVersion'))],
-    ('declare-one-cadence', '0127', 1696, 'exactly one **gate cadence**', 'SHOULD', ('activity.governed_gate_or_report',)),
+    ('declare-one-cadence', '0127', 1696, 'exactly one **gate cadence**', 'SHOULD', ('activity.governed_gate_entry',)),
     ('pr-correctness', '0128', 1707, 'Catch explicit correctness failures', 'MUST', ('activity.pr_blocking_gate',)),
     ('post-merge-aggregate-audits', '0129', 1711, 'aggregate audits', 'SHOULD', ('activity.post_merge_gate',)),
     ('nightly-deep-checks', '0130', 1715, 'slow, deep, or trend-oriented checks', 'SHOULD', ('activity.nightly_gate',)),
@@ -920,7 +922,7 @@ VERIFICATION_LEAVES = (
       for name, line, phrase in (
           ('gate-id', 1739, 'gateId'), ('kind', 1740, 'kind'), ('cadence', 1741, 'cadence'),
           ('enforcement', 1742, 'enforcementClass'), ('command', 1743, 'command'),
-          ('owner', 1744, 'owner/maintainer information'), ('scope', 1745, 'scope / touched-surface expectations'),
+          ('owner', 1744, 'owner/maintainer information'), ('scope', 1745, 'scope and, where applicable, expectations for touched surfaces'),
           ('no-result-policy', 1746, 'failureOnNoResults'))],
     ('registry-expected-artifacts', '0134', 1747, 'expected artifact classes or refs', 'MUST', ('activity.governed_gate_entry', 'gate.governed_output_expected')),
     ('read-registry-metadata', '0135', 1751, 'read verify-registry metadata', 'SHOULD', ('activity.suite_or_dashboard_verification',)),
@@ -928,7 +930,7 @@ VERIFICATION_LEAVES = (
     ('commit-registry', '0135', 1753, 'committed `verify_registry.json` (or schema-equivalent serialization)', 'SHOULD', ('activity.repository_verification',)),
     ('emit-machine-report', '0136', 1757, 'machine-readable **verify report** validated against `verify_report.schema.json`', 'SHOULD', ('activity.governed_verify_run',)),
     *[('report-' + name, '0137', 1761, phrase, 'MUST', ('activity.governed_verify_report',))
-      for name, phrase in (('mode', 'mode'), ('build', 'build ref / repo SHA'),
+      for name, phrase in (('mode', 'mode'), ('build', 'both the build reference (`buildRef`) and the repository commit (`repoSha`)'),
                            ('standard-manifest', 'standardManifestVersion'), ('tool-pins', 'toolchain pins'),
                            ('start-end', 'start/end time'), ('gate-outcomes', 'per-gate outcomes'))],
     ('report-explicit-not-run', '0137', 1762, 'represented explicitly as `not_run` or `error`', 'MUST', ('activity.governed_verify_report',)),
@@ -1251,6 +1253,18 @@ MANIFEST_RULE_OWNERS = {
 }
 
 
+def reviewed_manifest_rules(baseline):
+    """Keep all historical conditions and required fields. Only the §9.4 note changes."""
+    rules = list(baseline['conditionalRequirements'])
+    for i, rule in enumerate(rules):
+        if rule['ruleId'] == 'worker_service_module_docs_require_interaction_profile':
+            notes = ("For a worker or service without its own primary end-user UI, use `headless` "
+                     "unless the module participates in a product UI and adopts its profile. "
+                     "Describe the actual entry points in either case (§9.4).")
+            rules[i] = dict(rule, requires=dict(rule['requires'], notes=notes))
+    return rules
+
+
 def manifest_rule_sources(root, baseline):
     """Read the ten original machine rules, pinned independently of the leaves.
 
@@ -1260,7 +1274,7 @@ def manifest_rule_sources(root, baseline):
     """
     raw = local_file(root, 'standard_manifest.json').read_text()
     manifest = standard_io.loads(raw)
-    rules = baseline['conditionalRequirements']
+    rules = reviewed_manifest_rules(baseline)
     if (manifest['conditionalRequirements'] != rules
             or {rule['ruleId'] for rule in rules} != set(MANIFEST_RULE_OWNERS)):
         raise ValueError('original manifest conditions changed during leaf extraction')
@@ -2050,7 +2064,7 @@ PLAYBOOKS = (
             ('screen-design-frames', 36, 'map to named frames or stable locations in an approved, version-pinned alternative design baseline', 'SHOULD', ()),
             ('critical-visual-baselines', 38, 'Critical screens have baseline screenshots', 'SHOULD', ('activity.critical_ui_screen',)),
             ('critical-visual-drift', 38, 'protected from accidental drift', 'SHOULD', ('activity.critical_ui_screen',)),
-            ('citation-linkable-preview', 26, 'linkable/previewable', 'MUST', ('activity.ui_citation_rendering',)),
+            ('citation-linkable-preview', 26, 'links or previews work as specified', 'MUST', ('activity.ui_citation_rendering', 'activity.citation_interaction_ui')),
         )],
         *[(name, '0003', line, phrase, 'SHOULD', ('activity.frontend_repository',) + extra, (42, 53), (42, 'SHOULD')) for name, line, phrase, extra in (
             ('bundle-accessibility', 47, 'Accessibility checks (axe) on critical flows', ()),
@@ -2815,7 +2829,7 @@ PLAYBOOKS += (
         ('citation-screen-record-integrity-behavior', 'legacy-guide-d-citation-record', 177, 'Integrity handling', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.ui_citation_rendering'}]}, [172, 180], [172, 'required if the screen renders citations']),
         ('citation-screen-record-interaction', 'legacy-guide-d-citation-record', 178, 'Interaction', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.ui_citation_rendering'}, {'op': 'fact', 'key': 'activity.citation_interaction_ui'}]}, [172, 180], [172, 'required if the screen renders citations']),
         ('citation-screen-record-fallback', 'legacy-guide-d-citation-record', 179, 'Fallback', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.ui_citation_rendering'}]}, [172, 180], [172, 'required if the screen renders citations']),
-        ('citation-screen-record-accessible-references', 'legacy-guide-d-citation-record', 180, 'keyboard navigation + screen-reader labels', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.ui_citation_rendering'}]}, [172, 180], [172, 'required if the screen renders citations']),
+        ('citation-screen-record-accessible-references', 'legacy-guide-d-citation-record', 180, 'keyboard navigation and screen-reader labels', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}, {'op': 'fact', 'key': 'activity.ui_citation_rendering'}, {'op': 'fact', 'key': 'activity.citation_interaction_ui'}]}, [172, 180], [172, 'required if the screen renders citations']),
         ('required-accessibility-record-keyboard', 'legacy-guide-d-accessibility-record', 187, 'Keyboard navigation', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}]}, [186, 190], [186, 'required']),
         ('required-accessibility-record-aria', 'legacy-guide-d-accessibility-record', 188, 'Screen reader / ARIA', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}]}, [186, 190], [186, 'required']),
         ('required-accessibility-record-focus', 'legacy-guide-d-accessibility-record', 189, 'Focus management', 'MUST', {'op': 'all', 'args': [{'op': 'any', 'args': [{'op': 'fact', 'key': 'surface.ui'}, {'op': 'fact', 'key': 'surface.hfvi'}]}, {'op': 'fact', 'key': 'activity.ui_spec_doc'}, {'op': 'fact', 'key': 'activity.ui_screen'}]}, [186, 190], [186, 'required']),
@@ -3321,7 +3335,7 @@ EDITION_COMPLETION_GROUPS = (
         ["completion-applicable-responsibility",402,"必要责任确认",402,"需满足","MUST",["activity.protected_task_governance","activity.completion","task.responsibility_confirmation_applicable"],[400,404]],
     )),
     dict(owner="das.security-agent", section=20, scope=[549,592],
-         sha256="1cc4fc02626320b50f2582719a200850ef3fc3b493cf7f865a9e73c8660d9579", rows=(
+         sha256="308b380f32855087dd34c96f904cd19b6d3f2b40a7bc527bd15e6e2ed210c4e8", rows=(
         ["activation-schema-semantics-positive-negative-errors-interop",551,"schema、语义说明、合法/非法 fixtures、错误契约与 producer/consumer 互操作测试",551,"必须","MUST",["activity.formal_exchange_object_activation"],[549,567]],
         ["contract-single-governed-author",551,"每份 schema/签名合同只有一个受治理作者源",551,"只有一个","MUST",["activity.formal_exchange_contract"],[549,567]],
         ["release-locked-contract-version-digest-mapping",551,"发布闭包固定其版本、摘要和规范映射",551,"固定","MUST",["activity.formal_contract_release"],[549,567]],
@@ -3333,7 +3347,7 @@ EDITION_COMPLETION_GROUPS = (
         ["wire-no-lossy-numeric-conversion",567,"编号、时间和预算不能依赖可能丢精度的隐式数字转换",567,"不能","MUST",["activity.formal_security_object"],[555,567]],
         ["wire-new-identity-when-old-not-lossless",567,"无法无损承载的部分用明确的新契约身份，保持旧 schema 的读写承诺",567,"保持旧 schema 的读写承诺","MUST",["activity.formal_contract_representation_adapter"],[555,567]],
         ["decision-report-outcome-separate",571,"原 verify report 仍使用原有 outcome",571,"仍使用原有 outcome","MUST",["activity.protected_decision"],[569,575]],
-        ["decision-machine-reasons",571,"授权缺失、上下文不匹配、验收未满足、必需证据缺失、前提已变化、能力不支持、信任状态不可用、外部结果未知",571,"不能默认允许","MUST",["activity.protected_decision"],[569,575]],
+        ["decision-machine-reasons",571,"允许和拒绝都须记录机器可识别的原因",571,"须记录","MUST",["activity.protected_decision"],[569,575]],
         ["decision-unknown-error-missing-deny",571,"任何未知、错误或缺失不能默认允许",571,"不能","MUST",["activity.protected_decision"],[569,575]],
         ["decision-no-cross-stage-permission",573,"仅允许提交候选的 Decision 不能用于 integrate、complete、close 或 release",573,"不能","MUST",["activity.protected_decision_consumption"],[569,575]],
         ["resource-current-authentication-and-independent-grant",573,"重新认证当前调用者，取得独立有效授权",573,"重新认证","MUST",["activity.protected_action"],[569,575]],
@@ -3564,7 +3578,7 @@ EDITION_COMPLETION_GROUPS += (
 # its complete exceptions. The independent 1.4 baseline remains unchanged.
 EDITION_COMPLETION_GROUPS += (
     dict(owner=EDITION_OWNERS[5], section=5, scope=[109, 121],
-         sha256="1a0ee26d2e384449e2877693fd11986d21d7d5a2d38163c9b973c9cf5cbcfe34", rows=(
+         sha256="35bca24b45bd87a3eb9f804ea4d7e201572a66def61d49f230d32745af4fe339", rows=(
         ["distinct-rfc6901-contract-result-root-and-allowed-paths", 109, "path 使用 RFC 6901 的 JSON string representation，根为最终物化的 PipelineResult", 109, "path 使用 RFC 6901 的 JSON string representation，根为最终物化的 PipelineResult", "MUST", ["activity.text_delta_transport"], [109, 121]],
         ["root-pointer-no-whole-object-authority", 109, "RFC 允许的 root pointer 不自动取得替换整个对象的权限", 109, "RFC 允许的 root pointer 不自动取得替换整个对象的权限", "MUST", ["activity.text_delta_transport"], [109, 121]],
         ["append-existing-string", 111, "`append` 仅向已存在字符串末尾追加 `text`", 111, "仅", "MUST", ["activity.text_delta_transport"], [109, 121]],
@@ -3708,7 +3722,7 @@ EDITION_COMPLETION_GROUPS += (
         ["required-minimum-control-runtime-tests", 191, "A02–A08、A17、A32 必须实测", 191, "必须", "MUST", ["activity.agent_execution"], [183, 191]],
     )),
     dict(owner=EDITION_OWNERS[10], section=10, scope=[196, 226],
-         sha256="1d7112e651458423903a07f3cb7e41557e3fe11f25ee38582820b7233b2b325e", rows=(
+         sha256="aa9fddf6d2c95199873c55fa3ecbbd10e25504a5795a83c088021a70760622ae", rows=(
         ["layered-authority-intersection", 196, "组织/项目政策、任务边界、委派范围、工具政策、资源政策、所需批准及当前运行能力的交集", 196, "组织/项目政策、任务边界、委派范围、工具政策、资源政策、所需批准及当前运行能力的交集", "MUST", ["activity.protected_action"], [196, 226]],
         ["subject-resource-action-parameters-expiry-generation-budget-key-bound", 196, "绑定主体、目标、具体动作和参数、期限、授权代次、预算与幂等键", 196, "绑定主体、目标、具体动作和参数、期限、授权代次、预算与幂等键", "MUST", ["activity.protected_action"], [196, 226]],
         ["default-deny-delegation-only-attenuates-resource-every-time", 196, "未授权默认拒绝；委派只能衰减；实际副作用入口逐次校验", 196, "未授权默认拒绝；委派只能衰减；实际副作用入口逐次校验", "MUST", ["activity.protected_action"], [196, 226]],
@@ -3785,11 +3799,11 @@ EDITION_COMPLETION_GROUPS += (
         ["nonbypassable-resource-entry-current-subject-dependencies-budget", 226, "权限校验位于不可由 Worker 绕过的实际资源入口", 226, "权限校验位于不可由 Worker 绕过的实际资源入口", "MUST", ["activity.protected_action"], [196, 226]],
         ["unavailable-authority-or-relationship-denies", 226, "权威不可达或授权关系不明时拒绝相应动作", 226, "权威不可达或授权关系不明时拒绝相应动作", "MUST", ["activity.protected_action"], [196, 226]],
         ["tokens-not-git-logs-task-docs", 226, "令牌不进入 Git、日志和任务文档", 226, "令牌不进入 Git、日志和任务文档", "MUST", ["activity.protected_action"], [196, 226]],
-        ["atomic-approval-replay-state-reservation-recoverable", 226, "批准、防重放与状态提交采用原子校验/预留及可恢复记录", 226, "批准、防重放与状态提交采用原子校验/预留及可恢复记录", "MUST", ["activity.protected_action"], [196, 226]],
+        ["atomic-approval-replay-state-reservation-recoverable", 226, "批准、防重放与状态提交须原子地完成适用的校验和必要的额度预留，并保留可恢复记录", 226, "批准、防重放与状态提交须原子地完成适用的校验和必要的额度预留，并保留可恢复记录", "MUST", ["activity.protected_action"], [196, 226]],
         ["adapter-native-state-count-actual-sends-and-terminal", 226, "不得仅按 HTTP 2xx 或客户端调用次数计作完成和预算", 226, "不得", "MUST", ["activity.protected_action", "activity.external_side_effect"], [196, 226]],
     )),
     dict(owner=EDITION_OWNERS[11], section=11, scope=[231, 269],
-         sha256="1ed1ec5a45974198138535f4d3fd0e4334cbe89b06d757674d455b0b5b5901ab", rows=(
+         sha256="e60eaf88a18c1c279c0cf7186df4fa0c1f70bce454ca6679e16e0847aed383bb", rows=(
         ["immutable-candidate-approved-protected-tool-checks", 231, "独立 verifier 针对不可变候选执行已批准检查", 231, "独立 verifier 针对不可变候选执行已批准检查", "MUST", {"op": "any", "args": [{"op": "fact", "key": "activity.verification"}, {"op": "fact", "key": "activity.candidate_build"}, {"op": "fact", "key": "activity.dynamic_candidate_preparation"}]}, [231, 269]],
         ["candidate-gate-skip-deletion-no-acceptance-selection-authority", 231, "可信验收选择不受候选自改 gate、skip 标记或测试删除控制", 231, "可信验收选择不受候选自改 gate、skip 标记或测试删除控制", "MUST", {"op": "any", "args": [{"op": "fact", "key": "activity.verification"}, {"op": "fact", "key": "activity.candidate_build"}, {"op": "fact", "key": "activity.dynamic_candidate_preparation"}]}, [231, 269]],
         ["critical-acceptance-protected-or-independently-approved-checks", 231, "关键验收需已有受保护测试、独立审查或明确批准的补充测试支持", 231, "关键验收需已有受保护测试、独立审查或明确批准的补充测试支持", "MUST", {"op": "any", "args": [{"op": "fact", "key": "activity.verification"}, {"op": "fact", "key": "activity.candidate_build"}, {"op": "fact", "key": "activity.dynamic_candidate_preparation"}]}, [231, 269]],
@@ -3818,7 +3832,7 @@ EDITION_COMPLETION_GROUPS += (
         ["supervisor-confirms-writers-stopped-before-output-freeze-reclaim", 245, "域外 supervisor 确认写入者已退出或被不可绕过地隔离", 245, "域外 supervisor 确认写入者已退出或被不可绕过地隔离", "MUST", {"op": "any", "args": [{"op": "fact", "key": "activity.verification"}, {"op": "fact", "key": "activity.candidate_build"}, {"op": "fact", "key": "activity.dynamic_candidate_preparation"}]}, [231, 269]],
         ["unknown-termination-cleanup-no-success-or-budget-release", 245, "不签发相应完整运行成功或释放可能已消耗的预算", 245, "不签发相应完整运行成功或释放可能已消耗的预算", "MUST", {"op": "any", "args": [{"op": "fact", "key": "activity.verification"}, {"op": "fact", "key": "activity.candidate_build"}, {"op": "fact", "key": "activity.dynamic_candidate_preparation"}]}, [231, 269]],
         ["candidate-ci-yaml-scripts-dependency-hooks-untrusted", 247, "候选中的 CI YAML、复用 workflow、测试脚本和依赖安装步骤属于候选输入", 247, "属于", "MUST", {"op": "all", "args": [{"op": "any", "args": [{"op": "fact", "key": "activity.verification"}, {"op": "fact", "key": "activity.candidate_build"}, {"op": "fact", "key": "activity.dynamic_candidate_preparation"}]}, {"op": "fact", "key": "activity.ci_verification"}]}, [231, 269]],
-        ["protected-ci-job-approved-control-no-untrusted-pr-execution-with-secrets", 247, "不能在持有写权限或签发材料的上下文检出并执行待验证 PR", 247, "不能", "MUST", {"op": "all", "args": [{"op": "any", "args": [{"op": "fact", "key": "activity.verification"}, {"op": "fact", "key": "activity.candidate_build"}, {"op": "fact", "key": "activity.dynamic_candidate_preparation"}]}, {"op": "fact", "key": "activity.ci_verification"}]}, [231, 269]],
+        ["protected-ci-job-approved-control-no-untrusted-pr-execution-with-secrets", 247, "不能在持有写权限或签发材料的上下文检出待验证 PR，也不能在此执行其中的代码", 247, "不能", "MUST", {"op": "all", "args": [{"op": "any", "args": [{"op": "fact", "key": "activity.verification"}, {"op": "fact", "key": "activity.candidate_build"}, {"op": "fact", "key": "activity.dynamic_candidate_preparation"}]}, {"op": "fact", "key": "activity.ci_verification"}]}, [231, 269]],
         ["cross-workflow-artifact-original-run-provenance", 247, "跨 workflow 传来的 artifact 仍按来源和原始运行身份核验", 247, "核验", "MUST", {"op": "all", "args": [{"op": "any", "args": [{"op": "fact", "key": "activity.verification"}, {"op": "fact", "key": "activity.candidate_build"}, {"op": "fact", "key": "activity.dynamic_candidate_preparation"}]}, {"op": "fact", "key": "activity.ci_verification"}]}, [231, 269]],
         ["ci-action-workflow-image-immutable-material-and-least-privilege-cache", 247, "经审查的不可变身份", 247, "固定", "MUST", {"op": "all", "args": [{"op": "any", "args": [{"op": "fact", "key": "activity.verification"}, {"op": "fact", "key": "activity.candidate_build"}, {"op": "fact", "key": "activity.dynamic_candidate_preparation"}]}, {"op": "fact", "key": "activity.ci_verification"}]}, [231, 269]],
         ["source-object-execution-view-archive-output-distinct", 249, "不能只凭同一 commit 标签认定它们逐字节相同", 249, "不能", "MUST", {"op": "any", "args": [{"op": "fact", "key": "activity.verification"}, {"op": "fact", "key": "activity.candidate_build"}, {"op": "fact", "key": "activity.dynamic_candidate_preparation"}]}, [231, 269]],
@@ -3931,7 +3945,7 @@ EDITION_COMPLETION_GROUPS += (
 # its complete exceptions. The independent 1.4 baseline remains unchanged.
 EDITION_COMPLETION_GROUPS += (
     dict(owner=EDITION_OWNERS[15], section=15, scope=[423, 443],
-         sha256="adaae6aa266ed95df0f15affb35aea0472f83a80d69a7c548d6bfe5b763c5cee", rows=(
+         sha256="880f56ce5f4174e0637e5ff44ee9978c6231aff52288a9feba2c34e4a02b8ac0", rows=(
         ["surface-scope-source-precedence-deterministic-coverage", 423, "每个纳管 surface 记录范围、事实来源、来源优先级及确定性覆盖", 423, "每个纳管 surface 记录范围、事实来源、来源优先级及确定性覆盖", "MUST", ["surface.http"], [423, 443]],
         ["one-effective-author-for-each-fact", 423, "同一事实只能有一个有效作者源", 423, "只能", "MUST", ["surface.http"], [423, 443]],
         ["exact-declaration-and-normalized-inventory", 423, "新增 declaration 和 normalized inventory 的精确合同", 423, "新增 declaration 和 normalized inventory 的精确合同", "MUST", ["surface.http"], [423, 443]],
@@ -4143,7 +4157,7 @@ EDITION_COMPLETION_GROUPS += (
         ["no-package-own-final-compressed-digest-signature-selfcycle", 546, "发布签名不得要求包内嵌入其自身最终压缩包摘要", 546, "不得", "MUST", ["activity.standard_release"], [526, 546]],
     )),
     dict(owner=EDITION_OWNERS[21], section=21, scope=[597, 649],
-         sha256="cf7dfa914cec7990b8f30e81b066dc9687cc3426ee5cdffc322222d20744d21e", rows=(
+         sha256="667e294f57d85d2d230c5426a0cb2eedc9601b913575592397e483038cd00acd", rows=(
         ["beta-positive-unpadded-increment-direct-ga-no-alpha-rc-required", 597, "N 为本项目从 1 开始递增的正整数", 597, "N 为本项目从 1 开始递增的正整数", "MUST", ["activity.standard_release"], [597, 649]],
         ["new-beta-only-needed-public-new-artifact", 597, "不为每次讨论、文档编辑或源码提交发版", 597, "不为每次讨论、文档编辑或源码提交发版", "MUST", ["activity.standard_release"], [597, 649]],
         ["planning-development-actual-release-identities-separated", 597, "方案、开发提交和实际发行分别识别", 597, "方案、开发提交和实际发行分别识别", "MUST", ["activity.standard_release"], [597, 649]],
@@ -4648,12 +4662,12 @@ def validate(catalog, baseline, root=ROOT):
             lines = local_file(root, path).read_text().splitlines()
             if any(index >= len(lines) or lines[index] != current for index, (current, _) in bindings.items()):
                 raise ValueError('current governing/template edition metadata differs: ' + path)
-    if baseline["conditionalRequirements"] != manifest["conditionalRequirements"]:
+    if reviewed_manifest_rules(baseline) != manifest["conditionalRequirements"]:
         raise ValueError("legacy conditional obligation changed before migration")
     original_sources = {source['path']: legacy_source(root, source) for source in baseline['sources']}
     # Whole old Markdown sources use their immutable byte pins. The manifest's
-    # version/inventory evolve; only its independently pinned original rules
-    # above belong to this semantic comparison, not the new release metadata.
+    # version/inventory evolve; the comparison above pins the original rules
+    # with the reviewed §9.4 note, independently of the release metadata.
     original_sources['standard_manifest.json'] = local_file(root, 'standard_manifest.json').read_text()
     units = legacy_units(root, baseline)
     for unit in units.values():
@@ -4702,7 +4716,7 @@ def validate(catalog, baseline, root=ROOT):
         visit(module)
     if "das.interaction.standard-ui" not in modules["das.interaction.hfvi"]["dependsOn"]:
         raise ValueError("HFVI omits applicable Standard UI dependency")
-    expected = {rule["ruleId"]: (index, rule) for index, rule in enumerate(baseline["conditionalRequirements"])}
+    expected = {rule["ruleId"]: (index, rule) for index, rule in enumerate(manifest["conditionalRequirements"])}
     seen = set()
     for mapping in catalog["conditionalMappings"]:
         rule = mapping["ruleId"]

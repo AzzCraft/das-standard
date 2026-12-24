@@ -341,7 +341,7 @@ Optional traceability table:
   - **Security/privacy**: `{{DATA_CLASSIFICATION_ACCESS_CONTROLS}}`
   - **Contracts impacted**: `{{API/JOB/SCHEMA/ID_REFERENCES}}`
 
-_Add FRs below:_
+When linking a `.feature` file, replace `FR-XXX` with the requirement ID and `SCN-###` with the scenario ID from that file. _Add FRs below:_
 
 - FR-001: `[[ADDITIONAL_REQUIREMENT]]`
 
@@ -424,13 +424,13 @@ _Add entity list:_
 
 > For any asynchronous process, define the state machine, idempotency, and cancellation rules.
 
-- **Job/process**: `{{JOB_NAME}}`
-- **States**: `{{CANONICAL_STATES}}`
+- **Job/process**: `[[JOB_NAME]]`
+- **States**: `[[CANONICAL_STATES]]`
 - **Transitions** (allowed):
-  - `{{FROM}} -> {{TO}}` when `{{CONDITION}}`
-- **Idempotency**: `{{IDEMPOTENCY_KEYS_DEDUP_WINDOW_CONFLICT_POLICY_REPLAY}}`
-- **Cancellation**: `{{BEST_EFFORT_OR_GUARANTEED}}`
-- **Diagnostics**: `{{STABLE_CODES}}`
+  - `[[FROM]] -> [[TO]]` when `[[CONDITION]]`
+- **Idempotency**: `[[IDEMPOTENCY_KEYS_DEDUP_WINDOW_CONFLICT_POLICY_REPLAY]]`
+- **Cancellation**: `[[BEST_EFFORT_OR_GUARANTEED]]`
+- **Diagnostics**: `[[STABLE_CODES]]`
 
 ##### 2.3 Bounded contexts & ubiquitous language (DDD)
 
@@ -451,13 +451,13 @@ _Add entity list:_
 > If the system uses events/commands, list the canonical events/commands and their contract IDs.
 > Every event/command that crosses a boundary MUST be a first-class contract (schema + semantics + fixtures + checks).
 
-- Event: `{{EVENT_NAME}}` (`{{EVENT_SCHEMA_ID}}`)
-  - Producer: `{{EVENT_PRODUCER}}`
-  - Consumers: `{{COMPONENTS}}`
-  - Compatibility window: `{{WINDOW}}`
-- Command: `{{COMMAND_NAME}}` (`{{COMMAND_SCHEMA_ID}}`)
-  - Issuer: `{{COMMAND_ISSUER}}`
-  - Handler: `{{COMMAND_HANDLER}}`
+- Event: `[[EVENT_NAME]]` (`[[EVENT_SCHEMA_ID]]`)
+  - Producer: `[[EVENT_PRODUCER]]`
+  - Consumers: `[[COMPONENTS]]`
+  - Compatibility window: `[[WINDOW]]`
+- Command: `[[COMMAND_NAME]]` (`[[COMMAND_SCHEMA_ID]]`)
+  - Issuer: `[[COMMAND_ISSUER]]`
+  - Handler: `[[COMMAND_HANDLER]]`
 
 ---
 
@@ -568,13 +568,13 @@ Rules:
 | `staging` | release candidate | `prod-like (masked)` | `prod-like` | `promotion` | `rollback + runbook` | `[[STAGING_NOTES]]` |
 | `prod` | real users | `production` | `production` | `promotion` | `rollback + incident` | `[[PROD_NOTES]]` |
 
-**Deployment pipeline (required for L1/L2)**
+**Deployment pipeline (required for L1/L2)**. At L0 you may omit the pipeline fields below.
 
 - Build artifact(s): `{{IMAGE_OR_ARTIFACT}}`
 - Promotion rule: `{{SAME_ARTIFACT_OR_REBUILD}}`
 - DB migrations: `{{EXPAND_CONTRACT_STRATEGY}}`
-- Queue/event compatibility: `{{STRATEGY}}` (name each reader, writer, draft fixtures, deployment order and stable publication evidence. Apply §13.6 to extensions and §13.7 to native formats.)
-- Feature flags: `{{FLAGS_POLICY}}` (if selected, link the actual versioned configuration and its checks in guide §18)
+- Queue/event compatibility: `[[STRATEGY]]` (name each reader, writer, draft fixtures, deployment order and stable publication evidence. Apply §13.6 to extensions and §13.7 to native formats.)
+- Feature flags: `[[FLAGS_POLICY]]` (if selected, link the actual versioned configuration and its checks in guide §18)
 - Runbooks: `{{LINKS}}`
 
 ##### 4.5 External dependencies & vendor integrations (required if any)
@@ -583,11 +583,11 @@ Rules:
 
 | Dependency/Vendor | Purpose | Contract surface | Auth | Rate limits | Data policy | SLA/SLO | Fallback / degraded mode | Owner |
 |---|---|---|---|---|---|---|---|---|
-| `{{VENDOR}}` | `{{VENDOR_PURPOSE}}` | `{{API_OR_SCHEMA_OR_WEBHOOK}}` | `{{METHOD}}` | `{{LIMITS}}` | `{{PII_OR_RETENTION}}` | `{{SLA}}` | `{{FALLBACK}}` | `{{VENDOR_OWNER}}` |
+| `[[VENDOR]]` | `[[VENDOR_PURPOSE]]` | `[[API_OR_SCHEMA_OR_WEBHOOK]]` | `[[METHOD]]` | `[[LIMITS]]` | `[[PII_OR_RETENTION]]` | `[[SLA]]` | `[[FALLBACK]]` | `[[VENDOR_OWNER]]` |
 
 Required notes:
 
-- **Test strategy:** `{{STUB_OR_SNAPSHOT_OR_LIVE}}` (CI SHOULD avoid live vendor calls).
+- **Test strategy:** `[[STUB_OR_SNAPSHOT_OR_LIVE]]` (CI SHOULD avoid live vendor calls).
 - **Cost controls:** budgets, quotas, and alerting.
 - **Operational ownership:** on-call and escalation path.
 
@@ -622,11 +622,11 @@ Casing examples (serialized):
 
 | Contract ID | Type | Purpose | Owner | Schema ref | Semantics ref | Fixtures ref | Checks ref | Compatibility window |
 |---|---|---|---|---|---|---|---|---|
-| `API-001` | API | `{{API_PURPOSE}}` | `{{API_OWNER}}` | `{{PATH_OR_ID}}` | `{{API_SEMANTICS_PATH}}` | `{{API_FIXTURES_PATH}}` | `{{COMMAND_OR_PATH}}` | `{{WINDOW_OR_REGISTRY_LINK}}` |
+| `{{CONTRACT_ID}}` | `{{CONTRACT_TYPE}}` | `{{CONTRACT_PURPOSE}}` | `{{CONTRACT_OWNER}}` | `{{PATH_OR_ID}}` | `{{SEMANTICS_PATH}}` | `{{FIXTURES_PATH}}` | `{{COMMAND_OR_PATH}}` | `{{WINDOW_OR_REGISTRY_LINK}}` |
 
-**Semantics ref guidance (recommended):** Use a stable pointer.
+List the contracts for actual entry points, including command-line tools. Use each contract’s stable ID throughout the document. Include the API examples in §5.3 and §5.8 only when applicable.
 
-- For payload/interface invariants (defaults, validation rules, redaction, status-code mapping), prefer `contracts/semantics/<contract_id>.md`.
+**Semantics ref guidance (recommended):** Use a stable pointer. For payload/interface invariants (defaults, validation rules, redaction, status-code mapping), prefer `contracts/semantics/<contract_id>.md`.
 - For end-to-end behavioral semantics (workflows, acceptance criteria), reference the relevant scenario/spec section (e.g., `specs/<spec_id>#<anchor>` or an equivalent BDD artifact).
 - Avoid duplicating the endpoint inventory in freeform specs when `contracts/api` is the SSOT.
 
@@ -636,7 +636,7 @@ Casing examples (serialized):
 
 | API ID | Canonical ref | Endpoint / Method | Auth | Status codes | Purpose | Request schema | Response schema | Error codes | Owner |
 |---|---|---|---|---|---|---|---|---|---|
-| `API-001` | `{{PATH_OR_URL}}` | `POST /v1/...` | `{{AUTH_SCHEME}}` | `200, 400, 401` | `{{API_PURPOSE}}` | `SCHEMA-...` | `SCHEMA-...` | `ERR-...` | `{{API_OWNER}}` |
+| `API-001` | `[[PATH_OR_URL]]` | `POST /v1/...` | `[[AUTH_SCHEME]]` | `200, 400, 401` | `[[API_PURPOSE]]` | `SCHEMA-...` | `SCHEMA-...` | `ERR-...` | `[[API_OWNER]]` |
 
 > **SSOT rule:** If multiple representations exist (e.g., `contracts/api` registry, OpenAPI, and/or separate request/response schemas), you MUST declare exactly one as the authoring SSOT. All others MUST be generated (or mechanically checked) to prevent drift.
 
@@ -644,8 +644,8 @@ Casing examples (serialized):
 
 > If long-running operations exist, define a job envelope contract.
 
-- **Job envelope contract ID**: `{{JOB_ENVELOPE_ID}}` (example: `JOB-001`)
-- **Job envelope schema**: `{{SCHEMA_REF}}`
+- **Job envelope contract ID**: `[[JOB_ENVELOPE_ID]]` (example: `JOB-001`)
+- **Job envelope schema**: `[[SCHEMA_REF]]`
 
 **Required fields** (MUST match casing policy in §5.1). Apply the minimum in the standard’s §4.4.6, including `profileId`, either `configId` or `configHash`, `sideEffectsMode` and a `runs[].manifestRef` for each attempt. Keep each retry’s own reference.
 
@@ -687,11 +687,11 @@ Casing examples (serialized):
 
 | ID Contract | What it contains | Owner | Stability | Path |
 |---|---|---|---|---|
-| `ID-PERMISSIONS` | permission codes | `{{PERMISSIONS_OWNER}}` | `stable` | `{{PERMISSIONS_PATH}}` |
-| `ID-ROUTES` | route ids | `{{ROUTES_OWNER}}` | `stable` | `{{ROUTES_PATH}}` |
-| `ID-FEATURE-FLAGS` | feature flags | `{{FEATURE_FLAGS_OWNER}}` | `{{FEATURE_FLAGS_STABILITY}}` | `{{FEATURE_FLAGS_PATH}}` |
-| `ID-JOB-TYPES` | job type ids | `{{JOB_TYPES_OWNER}}` | `stable` | `{{JOB_TYPES_PATH}}` |
-| `ID-METRICS` | metric ids | `{{METRICS_OWNER}}` | `{{METRICS_STABILITY}}` | `{{METRICS_PATH}}` |
+| `ID-PERMISSIONS` | permission codes | `[[PERMISSIONS_OWNER]]` | `stable` | `[[PERMISSIONS_PATH]]` |
+| `ID-ROUTES` | route ids | `[[ROUTES_OWNER]]` | `stable` | `[[ROUTES_PATH]]` |
+| `ID-FEATURE-FLAGS` | feature flags | `[[FEATURE_FLAGS_OWNER]]` | `[[FEATURE_FLAGS_STABILITY]]` | `[[FEATURE_FLAGS_PATH]]` |
+| `ID-JOB-TYPES` | job type ids | `[[JOB_TYPES_OWNER]]` | `stable` | `[[JOB_TYPES_PATH]]` |
+| `ID-METRICS` | metric ids | `[[METRICS_OWNER]]` | `[[METRICS_STABILITY]]` | `[[METRICS_PATH]]` |
 | `ID-PROMPTS` | prompt ids + versions | `[[PROMPTS_OWNER]]` | `[[PROMPTS_STABILITY]]` | `[[PROMPTS_PATH]]` |
 | `ID-MODELS` | model ids + versions (for execution or generation, see guide §19) | `[[MODELS_OWNER]]` | `[[MODELS_STABILITY]]` | `[[MODELS_PATH]]` |
 
@@ -699,8 +699,8 @@ Casing examples (serialized):
 
 | Fixture ID | Contract | Purpose | Path | Used by checks |
 |---|---|---|---|---|
-| `FX-001` | `API-001` | happy path request/response | `{{FX_001_PATH}}` | `{{FX_001_CHECKS}}` |
-| `FX-002` | `JOB-001` | representative failure | `{{FX_002_PATH}}` | `{{FX_002_CHECKS}}` |
+| `FX-001` | `API-001` | happy path request/response | `[[FX_001_PATH]]` | `[[FX_001_CHECKS]]` |
+| `FX-002` | `JOB-001` | representative failure | `[[FX_002_PATH]]` | `[[FX_002_CHECKS]]` |
 
 ---
 
@@ -851,15 +851,15 @@ Casing examples (serialized):
 
 ##### 9.2 Rollout strategy
 
-- Feature flags: `{{ID-FEATURE-FLAGS_REFERENCE}}`
+- Feature flags: `[[ID-FEATURE-FLAGS_REFERENCE]]`
 - Shadow mode: `[[WHERE]]`
 - Rollback plan: `{{STEPS}}`
 
 ##### 9.3 Compatibility and migration plan (required when breaking changes exist)
-
-- Compatibility window: `{{DATES_OR_VERSIONS}}`
-- Expand/contract steps: `{{EXPAND_CONTRACT_STEPS}}`
-- Consumer upgrade plan: `{{CONSUMER_UPGRADE_PLAN}}`
+- Breaking changes: `[[BREAKING_CHANGES]]` (Y/N). If yes, complete all three fields below.
+- Compatibility window: `[[DATES_OR_VERSIONS]]`
+- Expand/contract steps: `[[EXPAND_CONTRACT_STEPS]]`
+- Consumer upgrade plan: `[[CONSUMER_UPGRADE_PLAN]]`
 
 ---
 

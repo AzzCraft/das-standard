@@ -312,7 +312,10 @@
           "then": {
             "properties": {
               "pinValue": {
-                "pattern": "^sha256:[0-9a-f]{64}$"
+                "pattern": "^sha256:[0-9a-f]{64}$",
+                "not": {
+                  "pattern": "\\s"
+                }
               }
             }
           }
@@ -331,7 +334,10 @@
           "then": {
             "properties": {
               "pinValue": {
-                "pattern": "^[0-9]+(?:\\.[0-9]+)*(?:(?:a|b|rc|\\.post|\\.dev)[0-9]+)?(?:[-+][0-9A-Za-z.-]+)?$"
+                "pattern": "^[0-9]+(?:\\.[0-9]+)*(?:(?:a|b|rc|\\.post|\\.dev)[0-9]+)?(?:[-+][0-9A-Za-z.-]+)?$",
+                "not": {
+                  "pattern": "\\s"
+                }
               }
             }
           }
@@ -350,7 +356,10 @@
           "then": {
             "properties": {
               "pinValue": {
-                "pattern": "^v?[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
+                "pattern": "^v?[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$",
+                "not": {
+                  "pattern": "\\s"
+                }
               }
             }
           }

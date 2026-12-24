@@ -95,7 +95,7 @@ Every doc in the **Master Doc set** (including sub-docs) MUST begin with a minim
 
 **MUST include:**
 
-- Doc Title
+- Doc Title. The document heading immediately before the header also satisfies this field. In Appendix C, the project or product name followed by “Master Doc” supplies the title.
 - Doc ID (stable)
 - Owner
 - Status (`draft | active | frozen | deprecated`, from `standard_manifest.json`)

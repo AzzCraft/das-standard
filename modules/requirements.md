@@ -7401,7 +7401,7 @@ Activation: `{"key":"activity.citation_output","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:858–915](#requirement-context-149)
 
-**MUST:** Producers MUST apply a **sanitization layer** before emitting citations to the UI. Raw LLM output MAY contain bogus markers; the system MUST either:
+**MUST:** Producers MUST apply a **sanitization layer** before emitting citations to the UI. Raw LLM output can contain bogus markers; the system MUST either:
 
 - convert them into a valid `AnnotatedContent` payload (setting `integrity.status` accordingly), or
 - drop/strip citations and return `integrity.status = invalid` with user-safe messaging.
@@ -8230,7 +8230,7 @@ Activation: `{"key":"activity.protobuf_json_surface","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:469–474](#requirement-context-163)
 
-If a Protobuf surface is exposed via **JSON** (REST gateway, fixtures, logs, debug exports), the JSON field names **MUST** be `camelCase`.
+If a Protobuf surface is exposed via **JSON** (REST gateway, fixtures, logs, debug exports), DAS-owned canonical field names **MUST** use `camelCase`. Preserve external field names and dynamic keys as specified in C1.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0033`.
 
@@ -8790,7 +8790,7 @@ Activation: `{"key":"activity.legacy_ui_stream","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:917–963](#requirement-context-169)
 
-**MUST:** Producers MUST set `kind` and MUST only include the matching payload field (`delta|progress|final|error`) for that frame.
+**MUST:** Producers MUST set `kind` and MUST only include the matching payload field for `delta`, `progress`, `final` or `error`. The control frames `lane_start` and `lane_end` carry only common fields.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0055`.
 
@@ -8804,7 +8804,7 @@ Activation: `{"key":"activity.legacy_ui_stream","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:917–963](#requirement-context-169)
 
-**MUST:** Producers MUST set `kind` and MUST only include the matching payload field (`delta|progress|final|error`) for that frame.
+**MUST:** Producers MUST set `kind` and MUST only include the matching payload field for `delta`, `progress`, `final` or `error`. The control frames `lane_start` and `lane_end` carry only common fields.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0055`.
 
@@ -12716,7 +12716,7 @@ Activation: `{"key":"activity.governed_subordinate_doc","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1489–1517](#requirement-context-239)
 
-**MUST:** `Owner` is the canonical minimum metadata key for machine checks. Repos MAY add richer `Owners` / RACI detail, but they SHOULD NOT omit the canonical `Owner` field.
+**MUST:** `Owner` is the canonical minimum metadata key for machine checks. Repos MAY supplement this required field with `Owners` or RACI details.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0107`.
 
@@ -12765,7 +12765,7 @@ Activation: `{"key":"activity.governed_subordinate_doc","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1588–1598](#requirement-context-217)
 
-**SHOULD:** Each sub-doc SHOULD have its own mini **Document Control** header: `Doc ID`, `Owner`, `Last updated`, and `Version/Status` (even if it is not separately versioned from the repo).
+**SHOULD:** The **Document Control** header SHOULD be concise. Governed sub-documents require all fields listed in §9.2, even when versioned with the repository.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0115`.
 
@@ -13197,7 +13197,7 @@ Context and exceptions: [standard_manifest.json:858–873](#requirement-context-
         "metadataFields": [
           "Interaction profile"
         ],
-        "notes": "Worker/service module docs declare the applicable interaction profile explicitly; use `headless` when there is no primary end-user UI."
+        "notes": "For a worker or service without its own primary end-user UI, use `headless` unless the module participates in a product UI and adopts its profile. Describe the actual entry points in either case (§9.4)."
       }
 
 [Normative source](../standard_manifest.json); legacy unit: `legacy-manifest-worker-service-module-docs-require-interaction-profile`.
@@ -13562,7 +13562,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:580–594](#requirement-context-265), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-Required notes: **Test strategy:** `{{STUB_OR_SNAPSHOT_OR_LIVE}}` (CI SHOULD avoid live vendor calls).
+Required notes: **Test strategy:** `[[STUB_OR_SNAPSHOT_OR_LIVE]]` (CI SHOULD avoid live vendor calls).
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-vendor-record`.
 
@@ -13758,7 +13758,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:852–862](#requirement-context-270), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-9.3 Compatibility and migration plan (required when breaking changes exist) Consumer upgrade plan: `{{CONSUMER_UPGRADE_PLAN}}`
+9.3 Compatibility and migration plan (required when breaking changes exist) Consumer upgrade plan: `[[CONSUMER_UPGRADE_PLAN]]`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-breaking-migration-record`.
 
@@ -13772,7 +13772,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:852–862](#requirement-context-270), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-9.3 Compatibility and migration plan (required when breaking changes exist) Expand/contract steps: `{{EXPAND_CONTRACT_STEPS}}`
+9.3 Compatibility and migration plan (required when breaking changes exist) Expand/contract steps: `[[EXPAND_CONTRACT_STEPS]]`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-breaking-migration-record`.
 
@@ -13786,7 +13786,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:852–862](#requirement-context-270), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-9.3 Compatibility and migration plan (required when breaking changes exist) Compatibility window: `{{DATES_OR_VERSIONS}}`
+9.3 Compatibility and migration plan (required when breaking changes exist) Compatibility window: `[[DATES_OR_VERSIONS]]`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-breaking-migration-record`.
 
@@ -13828,7 +13828,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:574–592](#requirement-context-272), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Test strategy:** `{{STUB_OR_SNAPSHOT_OR_LIVE}}` (CI SHOULD avoid live vendor calls).
+**Test strategy:** `[[STUB_OR_SNAPSHOT_OR_LIVE]]` (CI SHOULD avoid live vendor calls).
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-text-5046745a-0022`.
 
@@ -14108,7 +14108,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:552–578](#requirement-context-277), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Deployment pipeline (required for L1/L2)** Build artifact(s): `{{IMAGE_OR_ARTIFACT}}`
+**Deployment pipeline (required for L1/L2)**. At L0 you may omit the pipeline fields below. Build artifact(s): `{{IMAGE_OR_ARTIFACT}}`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-deployment-record`.
 
@@ -14122,7 +14122,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:552–578](#requirement-context-277), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Deployment pipeline (required for L1/L2)** DB migrations: `{{EXPAND_CONTRACT_STRATEGY}}`
+**Deployment pipeline (required for L1/L2)**. At L0 you may omit the pipeline fields below. DB migrations: `{{EXPAND_CONTRACT_STRATEGY}}`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-deployment-record`.
 
@@ -14136,7 +14136,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:552–578](#requirement-context-277), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Deployment pipeline (required for L1/L2)** Feature flags: `{{FLAGS_POLICY}}` (if selected, link the actual versioned configuration and its checks in guide §18)
+**Deployment pipeline (required for L1/L2)**. At L0 you may omit the pipeline fields below. Feature flags: `[[FLAGS_POLICY]]` (if selected, link the actual versioned configuration and its checks in guide §18)
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-deployment-record`.
 
@@ -14150,7 +14150,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:552–578](#requirement-context-277), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Deployment pipeline (required for L1/L2)** Promotion rule: `{{SAME_ARTIFACT_OR_REBUILD}}`
+**Deployment pipeline (required for L1/L2)**. At L0 you may omit the pipeline fields below. Promotion rule: `{{SAME_ARTIFACT_OR_REBUILD}}`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-deployment-record`.
 
@@ -14164,7 +14164,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:552–578](#requirement-context-277), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Deployment pipeline (required for L1/L2)** Queue/event compatibility: `{{STRATEGY}}` (name each reader, writer, draft fixtures, deployment order and stable publication evidence. Apply §13.6 to extensions and §13.7 to native formats.)
+**Deployment pipeline (required for L1/L2)**. At L0 you may omit the pipeline fields below. Queue/event compatibility: `[[STRATEGY]]` (name each reader, writer, draft fixtures, deployment order and stable publication evidence. Apply §13.6 to extensions and §13.7 to native formats.)
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-deployment-record`.
 
@@ -14178,7 +14178,7 @@ Activation: `{"args":[{"key":"activity.project_master_doc_template","op":"fact"}
 
 Context and exceptions: [appendices/appendix-c-project-master-doc-template.md:552–578](#requirement-context-277), [appendices/appendix-c-project-master-doc-template.md:5–47](#requirement-context-262)
 
-**Deployment pipeline (required for L1/L2)** Runbooks: `{{LINKS}}`
+**Deployment pipeline (required for L1/L2)**. At L0 you may omit the pipeline fields below. Runbooks: `{{LINKS}}`
 
 [Normative source](../appendices/appendix-c-project-master-doc-template.md); legacy unit: `legacy-guide-c-deployment-record`.
 
@@ -15578,7 +15578,7 @@ Activation: `{"args":[{"key":"activity.multiparty_document_governance","op":"fac
 
 Context and exceptions: [DAS_GOVERNANCE_COLLABORATION.md:92–112](#requirement-context-302), [DAS_GOVERNANCE_COLLABORATION.md:20–36](#requirement-context-287)
 
-**MUST include:** Doc Title
+**MUST include:** Doc Title. The document heading immediately before the header also satisfies this field. In Appendix C, the project or product name followed by “Master Doc” supplies the title.
 
 [Normative source](../DAS_GOVERNANCE_COLLABORATION.md); legacy unit: `legacy-text-1be6a1ed-0011`.
 
@@ -19801,17 +19801,11 @@ Owner: `das.governance.verification-release`; parent: `cl-10.3`; strength: **SHO
 
 Applicability: [SPECIFICATION.md:1696–1702](#requirement-context-378)
 
-Activation: `{"key":"activity.governed_gate_or_report","op":"fact"}`.
+Activation: `{"key":"activity.governed_gate_entry","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1696–1702](#requirement-context-378)
 
-Not every check belongs in the same execution lane. Every governed gate or report SHOULD declare exactly one **gate cadence** from the machine-readable standard manifest:
-
-- `pr_blocking`
-- `merge_to_main`
-- `nightly`
-- `pre_release`
-- `adoption_migration`
+Each governed gate SHOULD declare exactly one **gate cadence** from the machine-readable standard manifest. Each gate entry records its own cadence (§10.3.1). A report may combine entries with different cadences.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0127`.
 
@@ -20633,7 +20627,7 @@ Activation: `{"key":"activity.governed_gate_entry","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1735–1753](#requirement-context-396)
 
-Each governed gate entry MUST declare, at minimum: scope / touched-surface expectations
+Each governed gate entry MUST declare, at minimum: scope and, where applicable, expectations for touched surfaces
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0134`.
 
@@ -20689,7 +20683,7 @@ Activation: `{"key":"activity.governed_verify_report","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1759–1765](#requirement-context-399)
 
-**MUST:** A governed verify report MUST record: mode, build ref / repo SHA, `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
+**MUST:** A governed verify report MUST record: mode, both the build reference (`buildRef`) and the repository commit (`repoSha`), `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0137`.
 
@@ -20717,7 +20711,7 @@ Activation: `{"key":"activity.governed_verify_report","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1759–1765](#requirement-context-399), [appendices/appendix-l-tooling-standard.md:99–107](#requirement-context-367)
 
-**MUST:** A governed verify report MUST record: mode, build ref / repo SHA, `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
+**MUST:** A governed verify report MUST record: mode, both the build reference (`buildRef`) and the repository commit (`repoSha`), `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0137`.
 
@@ -20745,7 +20739,7 @@ Activation: `{"key":"activity.governed_verify_report","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1759–1765](#requirement-context-399)
 
-**MUST:** A governed verify report MUST record: mode, build ref / repo SHA, `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
+**MUST:** A governed verify report MUST record: mode, both the build reference (`buildRef`) and the repository commit (`repoSha`), `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0137`.
 
@@ -20801,7 +20795,7 @@ Activation: `{"key":"activity.governed_verify_report","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1759–1765](#requirement-context-399)
 
-**MUST:** A governed verify report MUST record: mode, build ref / repo SHA, `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
+**MUST:** A governed verify report MUST record: mode, both the build reference (`buildRef`) and the repository commit (`repoSha`), `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0137`.
 
@@ -20815,7 +20809,7 @@ Activation: `{"key":"activity.governed_verify_report","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1759–1765](#requirement-context-399)
 
-**MUST:** A governed verify report MUST record: mode, build ref / repo SHA, `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
+**MUST:** A governed verify report MUST record: mode, both the build reference (`buildRef`) and the repository commit (`repoSha`), `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0137`.
 
@@ -20829,7 +20823,7 @@ Activation: `{"key":"activity.governed_verify_report","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1759–1765](#requirement-context-399)
 
-**MUST:** A governed verify report MUST record: mode, build ref / repo SHA, `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
+**MUST:** A governed verify report MUST record: mode, both the build reference (`buildRef`) and the repository commit (`repoSha`), `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0137`.
 
@@ -22224,11 +22218,11 @@ Owner: `das.interaction.standard-ui`; parent: `A-H`; strength: **MUST**; criteri
 
 Applicability: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"args":[{"key":"activity.ui_design_review","op":"fact"},{"key":"activity.ui_citation_rendering","op":"fact"}],"op":"all"}],"op":"all"}`.
+Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"args":[{"key":"activity.ui_design_review","op":"fact"},{"key":"activity.ui_citation_rendering","op":"fact"},{"key":"activity.citation_interaction_ui","op":"fact"}],"op":"all"}],"op":"all"}`.
 
 Context and exceptions: [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-**P0 (blocker):** MUST fix before merge/release. Citations / references · Check — Citations render consistently and are linkable/previewable per the citation contract (§4.4.9), including `integrity.status` handling
+**P0 (blocker):** MUST fix before merge/release. Citations / references · Check — Citations render consistently and handle `integrity.status` under §4.4.9. For interactive citations, check that links or previews work as specified in Appendix D.
 
 [Normative source](../appendices/appendix-h-ui-design-review-checklist.md); legacy unit: `legacy-guide-4d6c4f21-checklist`.
 
@@ -22966,11 +22960,11 @@ Owner: `das.interaction.standard-ui`; parent: `cl-6.7`; strength: **MUST**; crit
 
 Applicability: [SPECIFICATION.md:1226–1232](#requirement-context-435)
 
-Activation: `{"key":"activity.ui_citation_rendering","op":"fact"}`.
+Activation: `{"args":[{"key":"activity.ui_citation_rendering","op":"fact"},{"key":"activity.citation_interaction_ui","op":"fact"}],"op":"all"}`.
 
 Context and exceptions: [SPECIFICATION.md:1226–1232](#requirement-context-435), [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-**MUST:** UI interactions for citations MUST be specified (hover preview vs side panel vs new tab) and MUST be accessible (keyboard + screen readers).
+**MUST:** If the UI offers citation interactions, those interactions MUST be specified (e.g., hover preview, side panel or new tab) and MUST be accessible (keyboard + screen readers). Static footnotes require no interaction design.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0082`.
 
@@ -22984,7 +22978,7 @@ Activation: `{"key":"activity.ui_citation_rendering","op":"fact"}`.
 
 Context and exceptions: [SPECIFICATION.md:1226–1232](#requirement-context-435), [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-**SHOULD:** The UI SHOULD degrade gracefully when citations are missing/invalid (show “No sources available” or “Sources unavailable” rather than broken links).
+**SHOULD:** When citations are missing or invalid, the UI SHOULD indicate unavailable sources. §4.4.9 requires consumers to keep the text readable and the UI usable.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0082`.
 
@@ -23008,11 +23002,11 @@ Owner: `das.interaction.standard-ui`; parent: `A-D`; strength: **MUST**; criteri
 
 Applicability: [appendices/appendix-d-ui-spec-appendix-template.md:172–180](#requirement-context-436)
 
-Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"key":"activity.ui_spec_doc","op":"fact"},{"key":"activity.ui_screen","op":"fact"},{"key":"activity.ui_citation_rendering","op":"fact"}],"op":"all"}`.
+Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.hfvi","op":"fact"}],"op":"any"},{"key":"activity.ui_spec_doc","op":"fact"},{"key":"activity.ui_screen","op":"fact"},{"key":"activity.ui_citation_rendering","op":"fact"},{"key":"activity.citation_interaction_ui","op":"fact"}],"op":"all"}`.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:172–180](#requirement-context-436)
 
-**Citations / references (required if the screen renders citations)** Accessibility: keyboard navigation + screen-reader labels for each reference
+**Citations / references (required if the screen renders citations)** Interactive citations only: keyboard navigation and screen-reader labels for each control (§6.7.5).
 
 [Normative source](../appendices/appendix-d-ui-spec-appendix-template.md); legacy unit: `legacy-guide-d-citation-record`.
 
@@ -23096,7 +23090,7 @@ Activation: `{"args":[{"args":[{"key":"surface.ui","op":"fact"},{"key":"surface.
 
 Context and exceptions: [appendices/appendix-d-ui-spec-appendix-template.md:172–180](#requirement-context-436)
 
-**Citations / references (required if the screen renders citations)** Rendering: `inline markers | footnotes | side panel`
+**Citations / references (required if the screen renders citations)** Rendering: `inline markers | footnotes | side panel`. Keep static footnotes readable.
 
 [Normative source](../appendices/appendix-d-ui-spec-appendix-template.md); legacy unit: `legacy-guide-d-citation-record`.
 
@@ -23106,11 +23100,11 @@ Owner: `das.interaction.standard-ui`; parent: `cl-6.7`; strength: **MUST**; crit
 
 Applicability: [SPECIFICATION.md:1226–1232](#requirement-context-435)
 
-Activation: `{"key":"activity.ui_citation_rendering","op":"fact"}`.
+Activation: `{"args":[{"key":"activity.ui_citation_rendering","op":"fact"},{"key":"activity.citation_interaction_ui","op":"fact"}],"op":"all"}`.
 
 Context and exceptions: [SPECIFICATION.md:1226–1232](#requirement-context-435), [appendices/appendix-h-ui-design-review-checklist.md:11–38](#requirement-context-426)
 
-**MUST:** UI interactions for citations MUST be specified (hover preview vs side panel vs new tab) and MUST be accessible (keyboard + screen readers).
+**MUST:** If the UI offers citation interactions, those interactions MUST be specified (e.g., hover preview, side panel or new tab) and MUST be accessible (keyboard + screen readers). Static footnotes require no interaction design.
 
 [Normative source](../SPECIFICATION.md); legacy unit: `legacy-text-de7276bb-0082`.
 
@@ -25476,7 +25470,7 @@ Owner: `das.contracts-compatibility`; parent: `cl-13.15`; control: `S15`; streng
 
 Activation: `{"args":[{"key":"surface.http","op":"fact"},{"key":"http.tls_early_data","op":"fact"}],"op":"all"}`.
 
-Criterion: 返回适用的 `425 Too Early` 应在相应副作用前完成；随后重试不再使用早期数据，并继续绑定原业务动作/参数、当前授权及累计尝试额度。
+Criterion: 随后重试不再使用早期数据，并继续绑定原业务动作/参数、当前授权及累计尝试额度。
 
 Context and exceptions: [modules/edition-1.5.md:423–443](#requirement-context-481), [modules/edition-1.5.md:334–334](#requirement-context-480)
 
@@ -26148,7 +26142,7 @@ Owner: `das.contracts-compatibility`; parent: `cl-13.5`; control: `S05`; strengt
 
 Activation: `{"key":"activity.text_delta_transport","op":"fact"}`.
 
-Criterion: 新旧契约使用不同 contract identity/协商选择；禁止在同一旧 schemaVersion 下静默重解释 path。
+Criterion: 禁止在同一旧 schemaVersion 下静默重解释 path。
 
 Context and exceptions: [modules/edition-1.5.md:109–121](#requirement-context-483), [modules/edition-1.5.md:334–334](#requirement-context-480)
 
@@ -30372,7 +30366,7 @@ Owner: `das.governance.verification-release`; parent: `cl-13.21`; control: `S21`
 
 Activation: `{"key":"activity.standard_release","op":"fact"}`.
 
-Criterion: 3. 按本次目标的获批计划核对检查槽位、实际运行/合法复用、试用覆盖及硬停止问题；正式目标满足全部正式门槛，未运行保持 `not_run`。
+Criterion: 正式目标满足全部正式门槛，未运行保持 `not_run`。
 
 Context and exceptions: [modules/edition-1.5.md:597–649](#requirement-context-505), [modules/edition-1.5.md:334–334](#requirement-context-480)
 
@@ -31176,7 +31170,7 @@ Owner: `das.security-agent`; parent: `cl-13.10`; control: `S10`; strength: **MUS
 
 Activation: `{"key":"activity.protected_action","op":"fact"}`.
 
-Criterion: 批准、防重放与状态提交采用原子校验/预留及可恢复记录。
+Criterion: 批准、防重放与状态提交须原子地完成适用的校验和必要的额度预留，并保留可恢复记录。
 
 Context and exceptions: [modules/edition-1.5.md:196–226](#requirement-context-507), [modules/edition-1.5.md:334–334](#requirement-context-480)
 
@@ -32220,7 +32214,7 @@ Owner: `das.security-agent`; parent: `cl-13.11`; control: `S11`; strength: **MUS
 
 Activation: `{"args":[{"args":[{"key":"activity.verification","op":"fact"},{"key":"activity.candidate_build","op":"fact"},{"key":"activity.dynamic_candidate_preparation","op":"fact"}],"op":"any"},{"key":"activity.ci_verification","op":"fact"}],"op":"all"}`.
 
-Criterion: 受保护签发/集成 job 只能运行已批准版本的控制代码，不能在持有写权限或签发材料的上下文检出并执行待验证 PR；跨 workflow 传来的 artifact 仍按来源和原始运行身份核验。
+Criterion: 跨 workflow 传来的 artifact 仍按来源和原始运行身份核验。
 
 Context and exceptions: [modules/edition-1.5.md:231–269](#requirement-context-508), [modules/edition-1.5.md:334–334](#requirement-context-480)
 
@@ -32532,7 +32526,7 @@ Owner: `das.security-agent`; parent: `cl-13.11`; control: `S11`; strength: **MUS
 
 Activation: `{"args":[{"args":[{"key":"activity.verification","op":"fact"},{"key":"activity.candidate_build","op":"fact"},{"key":"activity.dynamic_candidate_preparation","op":"fact"}],"op":"any"},{"key":"activity.ci_verification","op":"fact"}],"op":"all"}`.
 
-Criterion: 受保护签发/集成 job 只能运行已批准版本的控制代码，不能在持有写权限或签发材料的上下文检出并执行待验证 PR；跨 workflow 传来的 artifact 仍按来源和原始运行身份核验。
+Criterion: 受保护签发/集成 job 只能运行已批准版本的控制代码，不能在持有写权限或签发材料的上下文检出待验证 PR，也不能在此执行其中的代码。
 
 Context and exceptions: [modules/edition-1.5.md:231–269](#requirement-context-508), [modules/edition-1.5.md:334–334](#requirement-context-480)
 
@@ -35220,7 +35214,7 @@ Owner: `das.security-agent`; parent: `cl-13.20`; control: `S20`; strength: **MUS
 
 Activation: `{"key":"activity.protected_decision","op":"fact"}`.
 
-Criterion: 受治理裁定单独表达是否允许某个指定动作，以及机器可识别的原因：授权缺失、上下文不匹配、验收未满足、必需证据缺失、前提已变化、能力不支持、信任状态不可用、外部结果未知。
+Criterion: 允许和拒绝都须记录机器可识别的原因。
 
 Context and exceptions: [modules/edition-1.5.md:569–575](#requirement-context-529), [modules/edition-1.5.md:334–334](#requirement-context-480)
 
@@ -38192,13 +38186,13 @@ Normative scope: [appendices/appendix-e-multi-repo-contract-driven-standard.md](
 <a id="requirement-context-099"></a>
 ## appendices/appendix-e-multi-repo-contract-driven-standard.md:166–184
 
-Normative scope: [appendices/appendix-e-multi-repo-contract-driven-standard.md](../appendices/appendix-e-multi-repo-contract-driven-standard.md); Unicode offsets 0–1555.
+Normative scope: [appendices/appendix-e-multi-repo-contract-driven-standard.md](../appendices/appendix-e-multi-repo-contract-driven-standard.md); Unicode offsets 0–1604.
 
 ###### Repo: `contracts` (Contract Hub)
 
 Owns canonical storage and distribution of:
 
-- machine-readable endpoint inventory / API registry (recommended): `contracts/api/` for HTTP/RPC surfaces
+- For HTTP, provide or reference a machine-readable endpoint inventory (§3.4). An RPC inventory is recommended. The suggested location is `contracts/api/`.
 - OpenAPI specs (REST), and/or gRPC/Protobuf/GraphQL schemas
 - JSON Schemas / AsyncAPI for events, callbacks, and streaming messages
 - standard envelopes (errors, jobs, pagination)
@@ -38433,7 +38427,7 @@ Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–17
 <a id="requirement-context-115"></a>
 ## SPECIFICATION.md:1999–2116
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–4061.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–4112.
 
 ## Appendix A - Boundary enforcement tooling (examples)
 
@@ -38546,7 +38540,7 @@ At minimum, the `contracts` repo SHOULD provide:
 
 - schema validation (`jsonschema`, `openapi`, or equivalent),
 - fixture validation (known-good and known-bad),
-- compatibility checks (old fixtures MUST decode under new readers during the compatibility window),
+- compatibility checks (during the compatibility window, new readers MUST decode valid legacy fixtures. Check that negative fixtures fail as expected),
 - versioning rules (no silent breaking changes to persisted artifacts).
 
 ## Appendix B - Checklists (copy/paste)
@@ -38597,9 +38591,9 @@ Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–52
 <a id="requirement-context-120"></a>
 ## SPECIFICATION.md:1051–1053
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–236.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–329.
 
-- **Refactor Mode**: allowed when the interface is **internal and not persisted**.
+- **Refactor Mode**: allowed only for an **internal, non-persisted** interface when the project can prove and enforce a cutover that prevents observable mixed versions (§2.2).
   - **MAY:** Make breaking changes if all callers are updated in the same deploy.
   - **MUST:** Still respect SDMM boundaries and dependency graph rules.
 
@@ -38787,7 +38781,7 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 
 | API ID | Canonical ref | Endpoint / Method | Auth | Status codes | Purpose | Request schema | Response schema | Error codes | Owner |
 |---|---|---|---|---|---|---|---|---|---|
-| `API-001` | `{{PATH_OR_URL}}` | `POST /v1/...` | `{{AUTH_SCHEME}}` | `200, 400, 401` | `{{API_PURPOSE}}` | `SCHEMA-...` | `SCHEMA-...` | `ERR-...` | `{{API_OWNER}}` |
+| `API-001` | `[[PATH_OR_URL]]` | `POST /v1/...` | `[[AUTH_SCHEME]]` | `200, 400, 401` | `[[API_PURPOSE]]` | `SCHEMA-...` | `SCHEMA-...` | `ERR-...` | `[[API_OWNER]]` |
 
 > **SSOT rule:** If multiple representations exist (e.g., `contracts/api` registry, OpenAPI, and/or separate request/response schemas), you MUST declare exactly one as the authoring SSOT. All others MUST be generated (or mechanically checked) to prevent drift.
 
@@ -39082,7 +39076,7 @@ Notes (normative):
 <a id="requirement-context-149"></a>
 ## SPECIFICATION.md:858–915
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–2595.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–2612.
 
 
 - model variability (hallucinated or missing citation markers),
@@ -39120,11 +39114,11 @@ Optional representation (offset-based; only when you truly need positional spans
 
 ```
 {
-  "format": "markdown|plaintext",
+  "format": "plaintext",
   "text": "…answer text…",
-  "offsetUnit": "utf16CodeUnit|unicodeCodePoint",
+  "offsetUnit": "utf16CodeUnit", "integrity": { "status": "ok", "issues": [] },
   "inlineRefs": [
-    { "refId": "R1", "start": 120, "end": 123, "label": "[1]" }
+    { "refId": "R1", "start": 1, "end": 7, "label": "[1]" }
   ],
   "references": [ { "refId": "R1", "label": "[1]", "sourceUri": "…", "title": "…", "snippet": "…" } ]
 }
@@ -39134,7 +39128,7 @@ Rules:
 
 - **MUST:** `references[].refId` values are unique within the payload.
 - **MUST:** Every rendered reference marker (or `inlineRefs[].refId`) MUST exist in `references[]`.
-- **MUST:** Producers MUST apply a **sanitization layer** before emitting citations to the UI. Raw LLM output MAY contain bogus markers; the system MUST either:
+- **MUST:** Producers MUST apply a **sanitization layer** before emitting citations to the UI. Raw LLM output can contain bogus markers; the system MUST either:
   - convert them into a valid `AnnotatedContent` payload (setting `integrity.status` accordingly), or
   - drop/strip citations and return `integrity.status = invalid` with user-safe messaging.
 - **MUST:** Producers MUST NOT include sensitive content in `snippet` by default; apply redaction/sanitization.
@@ -39499,12 +39493,12 @@ Rules:
 <a id="requirement-context-163"></a>
 ## SPECIFICATION.md:469–474
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–439.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–518.
 
 #### C3 - Protobuf / gRPC note (allowed)
 
 - `.proto` field names SHOULD follow Protobuf style (`snake_case`).
-- If a Protobuf surface is exposed via **JSON** (REST gateway, fixtures, logs, debug exports), the JSON field names **MUST** be `camelCase`.
+- If a Protobuf surface is exposed via **JSON** (REST gateway, fixtures, logs, debug exports), DAS-owned canonical field names **MUST** use `camelCase`. Preserve external field names and dynamic keys as specified in C1.
   - Use the default Protobuf JSON mapping (which emits lowerCamelCase) or explicit options/mappings.
 - This casing rule applies to **serialized payloads**, not to in-memory property names.
 
@@ -39535,7 +39529,7 @@ Minimum required fields (normative):
 <a id="requirement-context-165"></a>
 ## SPECIFICATION.md:459–474
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–1115.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–1194.
 
 #### C1 - DAS-owned fields in serialized contracts
 
@@ -39550,7 +39544,7 @@ Internal implementation MAY use language idioms (e.g., `snake_case` in Python). 
 #### C3 - Protobuf / gRPC note (allowed)
 
 - `.proto` field names SHOULD follow Protobuf style (`snake_case`).
-- If a Protobuf surface is exposed via **JSON** (REST gateway, fixtures, logs, debug exports), the JSON field names **MUST** be `camelCase`.
+- If a Protobuf surface is exposed via **JSON** (REST gateway, fixtures, logs, debug exports), DAS-owned canonical field names **MUST** use `camelCase`. Preserve external field names and dynamic keys as specified in C1.
   - Use the default Protobuf JSON mapping (which emits lowerCamelCase) or explicit options/mappings.
 - This casing rule applies to **serialized payloads**, not to in-memory property names.
 
@@ -39600,7 +39594,7 @@ These identifiers MUST be treated as contract surfaces (do not rename without Co
 <a id="requirement-context-169"></a>
 ## SPECIFICATION.md:917–963
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–2135.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–2206.
 
 #### 4.4.10 StreamFrame (SSE/WS incremental updates)
 
@@ -39645,7 +39639,7 @@ Rules:
 
 - **MUST:** `seq` is monotonically increasing per (`streamId`, `laneId`). Clients use it for ordering and de-duplication.
 - **MUST:** Streams MUST end in `final` or `error` (no silent hangs). Consumers MUST time out and surface recovery actions.
-- **MUST:** Producers MUST set `kind` and MUST only include the matching payload field (`delta|progress|final|error`) for that frame.
+- **MUST:** Producers MUST set `kind` and MUST only include the matching payload field for `delta`, `progress`, `final` or `error`. The control frames `lane_start` and `lane_end` carry only common fields.
 - **MUST:** Clients MUST support `delta.mode = append` for streaming text surfaces.
 - **SHOULD:** `delta.mode = replace` SHOULD be used sparingly (e.g., patching a single bounded field). If used, producers SHOULD ensure the UI can apply it without jitter (avoid frequent rewrites of large buffers).
 - **SHOULD:** For compute-bound AI tasks, producers SHOULD emit `progress` frames when feasible. This is not required for correctness: UIs MUST still render a generic “Thinking/Working” state if progress is unavailable.
@@ -40274,7 +40268,7 @@ Normative scope: [CHANGELOG.md](../CHANGELOG.md); Unicode offsets 0–438.
 <a id="requirement-context-206"></a>
 ## SPECIFICATION.md:98–128
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–3542.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–3598.
 
 This standard is intended to work for both small, fast-moving teams and large, multi-team organizations. To avoid accidental over-engineering (or accidental under-governance), every project MUST declare a **conformance profile** in the canonical Master Doc header (Document Control):
 
@@ -40301,7 +40295,7 @@ Practical profile guidance (non-exhaustive):
 | Compatibility discipline | Compatibility for persisted/external only; internal boundaries MAY use Refactor Mode if you can deploy atomically. | Compatibility default for cross-boundary; Refactor Mode allowed for truly internal, atomically deployed surfaces. | Compatibility is the default; refactor-mode exceptions are rare and must be documented. |
 | Design tokens | Tokens REQUIRED only for shared UI kit; prototypes MAY use “magic values” in bounded areas. | Tokens REQUIRED for shared surfaces; use token incubation for rapid iteration. | Strict token enforcement across the codebase (no “magic values” outside token sources). |
 | Verify gates | PR gates MUST be fast; heavy E2E/visual gates MAY run nightly or pre-release. | Balanced PR gates + nightly full gates. | Comprehensive gates; visual + E2E are expected as merge gates for critical repos. |
-| Determinism / replay | Replay harness and fixtures MUST exist for Tier 0/1 pipelines and be part of the applicable CI gates (§7.3, §12.4); keep the selected set small and prefer invariant-based assertions. | Replay harness required for Tier 0/1 critical paths; keep fixtures small and maintainable. | Replay and evaluation gating are strict and audited. |
+| Determinism / replay | Replay harness and fixtures MUST exist for Tier 0/1 pipelines and be part of the applicable CI gates (§7.3, §12.4); keep the selected set small and prefer invariant-based assertions. | Run replay in CI for all Tier 0 and Tier 1 pipelines (§7.3). Projects choose how often replay blocks merges. Keep fixtures small and maintainable. | Replay and evaluation gating are strict and audited. |
 
 Profiles are cost controls, not loopholes.
 
@@ -40320,7 +40314,7 @@ Normative scope: [DAS_GOVERNANCE_COLLABORATION.md](../DAS_GOVERNANCE_COLLABORATI
 <a id="requirement-context-208"></a>
 ## SPECIFICATION.md:103–128
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–2934.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–2990.
 
 
 Rules:
@@ -40342,7 +40336,7 @@ Practical profile guidance (non-exhaustive):
 | Compatibility discipline | Compatibility for persisted/external only; internal boundaries MAY use Refactor Mode if you can deploy atomically. | Compatibility default for cross-boundary; Refactor Mode allowed for truly internal, atomically deployed surfaces. | Compatibility is the default; refactor-mode exceptions are rare and must be documented. |
 | Design tokens | Tokens REQUIRED only for shared UI kit; prototypes MAY use “magic values” in bounded areas. | Tokens REQUIRED for shared surfaces; use token incubation for rapid iteration. | Strict token enforcement across the codebase (no “magic values” outside token sources). |
 | Verify gates | PR gates MUST be fast; heavy E2E/visual gates MAY run nightly or pre-release. | Balanced PR gates + nightly full gates. | Comprehensive gates; visual + E2E are expected as merge gates for critical repos. |
-| Determinism / replay | Replay harness and fixtures MUST exist for Tier 0/1 pipelines and be part of the applicable CI gates (§7.3, §12.4); keep the selected set small and prefer invariant-based assertions. | Replay harness required for Tier 0/1 critical paths; keep fixtures small and maintainable. | Replay and evaluation gating are strict and audited. |
+| Determinism / replay | Replay harness and fixtures MUST exist for Tier 0/1 pipelines and be part of the applicable CI gates (§7.3, §12.4); keep the selected set small and prefer invariant-based assertions. | Run replay in CI for all Tier 0 and Tier 1 pipelines (§7.3). Projects choose how often replay blocks merges. Keep fixtures small and maintainable. | Replay and evaluation gating are strict and audited. |
 
 Profiles are cost controls, not loopholes.
 
@@ -40466,7 +40460,7 @@ Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–58
 <a id="requirement-context-217"></a>
 ## SPECIFICATION.md:1588–1598
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–1161.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–1132.
 
 - **MUST:** Each project MUST have exactly **one canonical Master Doc entrypoint** (an index document).
 - **MAY:** The Master Doc entrypoint MAY delegate detail to linked sub-docs (architecture, API registry, deployment, UI spec, etc.).
@@ -40477,7 +40471,7 @@ Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–11
   - the Traceability Index (or a single authoritative link to it),
   - canonical `verify` commands (per repo + system),
   - an execution plan (task list + acceptance criteria).
-- **SHOULD:** Each sub-doc SHOULD have its own mini **Document Control** header: `Doc ID`, `Owner`, `Last updated`, and `Version/Status` (even if it is not separately versioned from the repo).
+- **SHOULD:** The **Document Control** header SHOULD be concise. Governed sub-documents require all fields listed in §9.2, even when versioned with the repository.
 - **SHOULD:** Teams SHOULD keep any single doc under a practical model context budget. As a rule of thumb, **SHOULD** keep per-doc size under ~10–20k tokens; if it grows beyond that, split by **stable boundaries** (repo/module, workflow, or contract surface).
 
 <a id="requirement-context-218"></a>
@@ -40691,13 +40685,13 @@ A branch copy of this Master Doc **MUST NOT** be marked `active` unless:
 <a id="requirement-context-232"></a>
 ## appendices/appendix-c-project-master-doc-template.md:621–625
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–391.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–417.
 
 ##### 5.2 Contract inventory index (required)
 
 | Contract ID | Type | Purpose | Owner | Schema ref | Semantics ref | Fixtures ref | Checks ref | Compatibility window |
 |---|---|---|---|---|---|---|---|---|
-| `API-001` | API | `{{API_PURPOSE}}` | `{{API_OWNER}}` | `{{PATH_OR_ID}}` | `{{API_SEMANTICS_PATH}}` | `{{API_FIXTURES_PATH}}` | `{{COMMAND_OR_PATH}}` | `{{WINDOW_OR_REGISTRY_LINK}}` |
+| `{{CONTRACT_ID}}` | `{{CONTRACT_TYPE}}` | `{{CONTRACT_PURPOSE}}` | `{{CONTRACT_OWNER}}` | `{{PATH_OR_ID}}` | `{{SEMANTICS_PATH}}` | `{{FIXTURES_PATH}}` | `{{COMMAND_OR_PATH}}` | `{{WINDOW_OR_REGISTRY_LINK}}` |
 
 <a id="requirement-context-233"></a>
 ## SPECIFICATION.md:1473–1473
@@ -40827,7 +40821,7 @@ Manual traceability tables rot quickly unless the maintenance cost is near-zero.
 <a id="requirement-context-239"></a>
 ## SPECIFICATION.md:1489–1517
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–2611.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–2567.
 
 - **MUST:** Every subordinate doc that is part of the governed doc set MUST have a small **Document Control** header including, at minimum:
   - `Doc ID`,
@@ -40836,7 +40830,7 @@ Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–26
   - `Governing standard`,
   - `Last updated`,
   - `Scope` (what the doc covers / does not cover).
-- **MUST:** `Owner` is the canonical minimum metadata key for machine checks. Repos MAY add richer `Owners` / RACI detail, but they SHOULD NOT omit the canonical `Owner` field.
+- **MUST:** `Owner` is the canonical minimum metadata key for machine checks. Repos MAY supplement this required field with `Owners` or RACI details.
 - **MUST:** Subordinate docs that define executable or reviewable behavior (PRD, UI Spec, module MASTER_DOC, Headless Surface Note, deployment/runbook docs used for release decisions) MUST point back to the canonical Master Doc.
 - **MUST:** Subordinate docs MUST use the normative status enum from `standard_manifest.json`.
 - **MUST:** If a subordinate doc is intentionally `N/A`, it MUST say **why** it is not applicable and where the governing truth lives instead.
@@ -40851,8 +40845,8 @@ Recommended minimum by doc type:
 | Master Doc | Yes | Yes | N/A | Canonical entrypoint |
 | PRD | Yes | Yes | Yes | Requirements-only docs still need scope + owner |
 | UI Spec | Yes | Yes | Yes | Use Appendix D unless `headless` |
-| Headless Surface Note | Yes | Yes | Yes | Required when `interactionProfile = headless` and no UI screen inventory exists |
-| Package / module MASTER_DOC | Yes | Yes | Yes | Required when the module is shipped, shared, or verify-critical |
+| Headless Surface Note | Yes | Yes | Yes | Required for `interactionProfile = headless`. See §9.3 for accepted equivalents. |
+| Package / module MASTER_DOC | Yes | Yes | Yes | Required whenever a condition in §9.4 applies |
 | Runbook | Yes | Yes | Yes | Must declare operational owner |
 | Deployment doc used for release | Yes | Yes | Yes | Must declare rollout / rollback ownership and environment scope |
 | Context Pack | Yes | Yes | Yes | May be short, but must stay current |
@@ -40869,13 +40863,13 @@ Every doc in the **Master Doc set** (including sub-docs) MUST begin with a minim
 <a id="requirement-context-241"></a>
 ## SPECIFICATION.md:1483–1510
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–2344.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–2504.
 
 Real repos rarely stop at a single Master Doc. Typical doc families include PRDs, UI specs, package/module docs, runbooks, deployment docs, context packs, and support notes. These subordinate docs MUST be governed consistently enough that tooling and reviewers can trust them.
 
 The same metadata discipline also applies to **release-companion docs bundled with the standard itself**; those are classified in the release manifest as `normative_addendum` rather than being treated as out-of-band Markdown.
 
-Minimum rules:
+For the Master Doc set, see §4.1 of the governance addendum (`DAS_GOVERNANCE_COLLABORATION.md`) for the additional `Doc Title` rule. The minimum rules below apply to all governed subordinate documents.
 
 - **MUST:** Every subordinate doc that is part of the governed doc set MUST have a small **Document Control** header including, at minimum:
   - `Doc ID`,
@@ -40884,7 +40878,7 @@ Minimum rules:
   - `Governing standard`,
   - `Last updated`,
   - `Scope` (what the doc covers / does not cover).
-- **MUST:** `Owner` is the canonical minimum metadata key for machine checks. Repos MAY add richer `Owners` / RACI detail, but they SHOULD NOT omit the canonical `Owner` field.
+- **MUST:** `Owner` is the canonical minimum metadata key for machine checks. Repos MAY supplement this required field with `Owners` or RACI details.
 - **MUST:** Subordinate docs that define executable or reviewable behavior (PRD, UI Spec, module MASTER_DOC, Headless Surface Note, deployment/runbook docs used for release decisions) MUST point back to the canonical Master Doc.
 - **MUST:** Subordinate docs MUST use the normative status enum from `standard_manifest.json`.
 - **MUST:** If a subordinate doc is intentionally `N/A`, it MUST say **why** it is not applicable and where the governing truth lives instead.
@@ -41196,7 +41190,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
 <a id="requirement-context-260"></a>
 ## standard_manifest.json:858–873
 
-Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–476.
+Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode offsets 4–544.
 
 {
       "ruleId": "worker_service_module_docs_require_interaction_profile",
@@ -41211,7 +41205,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
         "metadataFields": [
           "Interaction profile"
         ],
-        "notes": "Worker/service module docs declare the applicable interaction profile explicitly; use `headless` when there is no primary end-user UI."
+        "notes": "For a worker or service without its own primary end-user UI, use `headless` unless the module participates in a product UI and adopts its profile. Describe the actual entry points in either case (§9.4)."
       }
     }
 
@@ -41323,8 +41317,8 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 
 > If long-running operations exist, define a job envelope contract.
 
-- **Job envelope contract ID**: `{{JOB_ENVELOPE_ID}}` (example: `JOB-001`)
-- **Job envelope schema**: `{{SCHEMA_REF}}`
+- **Job envelope contract ID**: `[[JOB_ENVELOPE_ID]]` (example: `JOB-001`)
+- **Job envelope schema**: `[[SCHEMA_REF]]`
 
 **Required fields** (MUST match casing policy in §5.1). Apply the minimum in the standard’s §4.4.6, including `profileId`, either `configId` or `configHash`, `sideEffectsMode` and a `runs[].manifestRef` for each attempt. Keep each retry’s own reference.
 
@@ -41354,11 +41348,11 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 
 | Dependency/Vendor | Purpose | Contract surface | Auth | Rate limits | Data policy | SLA/SLO | Fallback / degraded mode | Owner |
 |---|---|---|---|---|---|---|---|---|
-| `{{VENDOR}}` | `{{VENDOR_PURPOSE}}` | `{{API_OR_SCHEMA_OR_WEBHOOK}}` | `{{METHOD}}` | `{{LIMITS}}` | `{{PII_OR_RETENTION}}` | `{{SLA}}` | `{{FALLBACK}}` | `{{VENDOR_OWNER}}` |
+| `[[VENDOR]]` | `[[VENDOR_PURPOSE]]` | `[[API_OR_SCHEMA_OR_WEBHOOK]]` | `[[METHOD]]` | `[[LIMITS]]` | `[[PII_OR_RETENTION]]` | `[[SLA]]` | `[[FALLBACK]]` | `[[VENDOR_OWNER]]` |
 
 Required notes:
 
-- **Test strategy:** `{{STUB_OR_SNAPSHOT_OR_LIVE}}` (CI SHOULD avoid live vendor calls).
+- **Test strategy:** `[[STUB_OR_SNAPSHOT_OR_LIVE]]` (CI SHOULD avoid live vendor calls).
 - **Cost controls:** budgets, quotas, and alerting.
 - **Operational ownership:** on-call and escalation path.
 
@@ -41407,13 +41401,13 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 > If the system uses events/commands, list the canonical events/commands and their contract IDs.
 > Every event/command that crosses a boundary MUST be a first-class contract (schema + semantics + fixtures + checks).
 
-- Event: `{{EVENT_NAME}}` (`{{EVENT_SCHEMA_ID}}`)
-  - Producer: `{{EVENT_PRODUCER}}`
-  - Consumers: `{{COMPONENTS}}`
-  - Compatibility window: `{{WINDOW}}`
-- Command: `{{COMMAND_NAME}}` (`{{COMMAND_SCHEMA_ID}}`)
-  - Issuer: `{{COMMAND_ISSUER}}`
-  - Handler: `{{COMMAND_HANDLER}}`
+- Event: `[[EVENT_NAME]]` (`[[EVENT_SCHEMA_ID]]`)
+  - Producer: `[[EVENT_PRODUCER]]`
+  - Consumers: `[[COMPONENTS]]`
+  - Compatibility window: `[[WINDOW]]`
+- Command: `[[COMMAND_NAME]]` (`[[COMMAND_SCHEMA_ID]]`)
+  - Issuer: `[[COMMAND_ISSUER]]`
+  - Handler: `[[COMMAND_HANDLER]]`
 
 
 <a id="requirement-context-269"></a>
@@ -41457,19 +41451,19 @@ You SHOULD sync when:
 <a id="requirement-context-270"></a>
 ## appendices/appendix-c-project-master-doc-template.md:852–862
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–371.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–461.
 
 ##### 9.2 Rollout strategy
 
-- Feature flags: `{{ID-FEATURE-FLAGS_REFERENCE}}`
+- Feature flags: `[[ID-FEATURE-FLAGS_REFERENCE]]`
 - Shadow mode: `[[WHERE]]`
 - Rollback plan: `{{STEPS}}`
 
 ##### 9.3 Compatibility and migration plan (required when breaking changes exist)
-
-- Compatibility window: `{{DATES_OR_VERSIONS}}`
-- Expand/contract steps: `{{EXPAND_CONTRACT_STEPS}}`
-- Consumer upgrade plan: `{{CONSUMER_UPGRADE_PLAN}}`
+- Breaking changes: `[[BREAKING_CHANGES]]` (Y/N). If yes, complete all three fields below.
+- Compatibility window: `[[DATES_OR_VERSIONS]]`
+- Expand/contract steps: `[[EXPAND_CONTRACT_STEPS]]`
+- Consumer upgrade plan: `[[CONSUMER_UPGRADE_PLAN]]`
 
 <a id="requirement-context-271"></a>
 ## appendices/appendix-c-project-master-doc-template.md:76–105
@@ -41514,8 +41508,8 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 
 - Promotion rule: `{{SAME_ARTIFACT_OR_REBUILD}}`
 - DB migrations: `{{EXPAND_CONTRACT_STRATEGY}}`
-- Queue/event compatibility: `{{STRATEGY}}` (name each reader, writer, draft fixtures, deployment order and stable publication evidence. Apply §13.6 to extensions and §13.7 to native formats.)
-- Feature flags: `{{FLAGS_POLICY}}` (if selected, link the actual versioned configuration and its checks in guide §18)
+- Queue/event compatibility: `[[STRATEGY]]` (name each reader, writer, draft fixtures, deployment order and stable publication evidence. Apply §13.6 to extensions and §13.7 to native formats.)
+- Feature flags: `[[FLAGS_POLICY]]` (if selected, link the actual versioned configuration and its checks in guide §18)
 - Runbooks: `{{LINKS}}`
 
 ##### 4.5 External dependencies & vendor integrations (required if any)
@@ -41524,11 +41518,11 @@ Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appen
 
 | Dependency/Vendor | Purpose | Contract surface | Auth | Rate limits | Data policy | SLA/SLO | Fallback / degraded mode | Owner |
 |---|---|---|---|---|---|---|---|---|
-| `{{VENDOR}}` | `{{VENDOR_PURPOSE}}` | `{{API_OR_SCHEMA_OR_WEBHOOK}}` | `{{METHOD}}` | `{{LIMITS}}` | `{{PII_OR_RETENTION}}` | `{{SLA}}` | `{{FALLBACK}}` | `{{VENDOR_OWNER}}` |
+| `[[VENDOR]]` | `[[VENDOR_PURPOSE]]` | `[[API_OR_SCHEMA_OR_WEBHOOK]]` | `[[METHOD]]` | `[[LIMITS]]` | `[[PII_OR_RETENTION]]` | `[[SLA]]` | `[[FALLBACK]]` | `[[VENDOR_OWNER]]` |
 
 Required notes:
 
-- **Test strategy:** `{{STUB_OR_SNAPSHOT_OR_LIVE}}` (CI SHOULD avoid live vendor calls).
+- **Test strategy:** `[[STUB_OR_SNAPSHOT_OR_LIVE]]` (CI SHOULD avoid live vendor calls).
 - **Cost controls:** budgets, quotas, and alerting.
 - **Operational ownership:** on-call and escalation path.
 
@@ -41622,7 +41616,7 @@ For example, INI `[importlinter:contract:spine]` sections and TOML `[[tool.impor
 <a id="requirement-context-277"></a>
 ## appendices/appendix-c-project-master-doc-template.md:552–578
 
-Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1621.
+Normative scope: [appendices/appendix-c-project-master-doc-template.md](../appendices/appendix-c-project-master-doc-template.md); Unicode offsets 0–1668.
 
 ##### 4.4 Environments & deployment pipeline (required for L1/L2; recommended for L0)
 
@@ -41643,13 +41637,13 @@ Rules:
 | `staging` | release candidate | `prod-like (masked)` | `prod-like` | `promotion` | `rollback + runbook` | `[[STAGING_NOTES]]` |
 | `prod` | real users | `production` | `production` | `promotion` | `rollback + incident` | `[[PROD_NOTES]]` |
 
-**Deployment pipeline (required for L1/L2)**
+**Deployment pipeline (required for L1/L2)**. At L0 you may omit the pipeline fields below.
 
 - Build artifact(s): `{{IMAGE_OR_ARTIFACT}}`
 - Promotion rule: `{{SAME_ARTIFACT_OR_REBUILD}}`
 - DB migrations: `{{EXPAND_CONTRACT_STRATEGY}}`
-- Queue/event compatibility: `{{STRATEGY}}` (name each reader, writer, draft fixtures, deployment order and stable publication evidence. Apply §13.6 to extensions and §13.7 to native formats.)
-- Feature flags: `{{FLAGS_POLICY}}` (if selected, link the actual versioned configuration and its checks in guide §18)
+- Queue/event compatibility: `[[STRATEGY]]` (name each reader, writer, draft fixtures, deployment order and stable publication evidence. Apply §13.6 to extensions and §13.7 to native formats.)
+- Feature flags: `[[FLAGS_POLICY]]` (if selected, link the actual versioned configuration and its checks in guide §18)
 - Runbooks: `{{LINKS}}`
 
 <a id="requirement-context-278"></a>
@@ -42105,7 +42099,7 @@ Rules:
 <a id="requirement-context-302"></a>
 ## DAS_GOVERNANCE_COLLABORATION.md:92–112
 
-Normative scope: [DAS_GOVERNANCE_COLLABORATION.md](../DAS_GOVERNANCE_COLLABORATION.md); Unicode offsets 0–550.
+Normative scope: [DAS_GOVERNANCE_COLLABORATION.md](../DAS_GOVERNANCE_COLLABORATION.md); Unicode offsets 0–717.
 
 ### 4.1 Required Document Control header
 
@@ -42113,7 +42107,7 @@ Every doc in the **Master Doc set** (including sub-docs) MUST begin with a minim
 
 **MUST include:**
 
-- Doc Title
+- Doc Title. The document heading immediately before the header also satisfies this field. In Appendix C, the project or product name followed by “Master Doc” supplies the title.
 - Doc ID (stable)
 - Owner
 - Status (`draft | active | frozen | deprecated`, from `standard_manifest.json`)
@@ -43171,9 +43165,9 @@ Release-critical or adoption-critical flows MUST NOT rely on clone-tip behavior 
 <a id="requirement-context-378"></a>
 ## SPECIFICATION.md:1696–1702
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–256.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–298.
 
-Not every check belongs in the same execution lane. Every governed gate or report SHOULD declare exactly one **gate cadence** from the machine-readable standard manifest:
+Each governed gate SHOULD declare exactly one **gate cadence** from the machine-readable standard manifest. Each gate entry records its own cadence (§10.3.1). A report may combine entries with different cadences.
 
 - `pr_blocking`
 - `merge_to_main`
@@ -43237,13 +43231,13 @@ Rules:
 <a id="requirement-context-382"></a>
 ## SPECIFICATION.md:1757–1765
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–1122.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–1177.
 
 Governed verify runs SHOULD emit a machine-readable **verify report** validated against `verify_report.schema.json`.
 
 Rules:
 
-- **MUST:** A governed verify report MUST record: mode, build ref / repo SHA, `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
+- **MUST:** A governed verify report MUST record: mode, both the build reference (`buildRef`) and the repository commit (`repoSha`), `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
 - **MUST:** Expected-but-not-executed gates MUST be represented explicitly as `not_run` or `error`; they MUST NOT disappear from the report.
 - **MUST:** When `failureOnNoResults = true` for a blocking or `source_of_truth` gate, “no result artifacts found” MUST produce an explicit failing outcome rather than a synthetic PASS summary.
 - **MUST NOT:** A verify report MUST NOT summarize overall PASS when every expected gate is skipped / not-run, when an executed `blocking` gate returns `fail` or `error` (even if `expected=false`), or when required source-of-truth artifacts are missing. Check required artifacts by identity. An optional log cannot substitute for a required report.
@@ -43424,7 +43418,7 @@ Pre-release flows SHOULD validate both artifacts together.
 <a id="requirement-context-396"></a>
 ## SPECIFICATION.md:1735–1753
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–1167.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–1193.
 
 A repo with more than one governed gate, or with gates that differ by cadence, enforcement class, or artifact expectations, MUST publish a machine-readable **verify registry** validated against `verify_registry.schema.json`.
 
@@ -43436,7 +43430,7 @@ Each governed gate entry MUST declare, at minimum:
 - `enforcementClass`
 - `command`
 - owner/maintainer information
-- scope / touched-surface expectations
+- scope and, where applicable, expectations for touched surfaces
 - whether `failureOnNoResults` is true
 - and the expected artifact classes or refs when the gate is meant to produce governed output. `expectedArtifactCount` is a forecast. It does not identify which artifacts are mandatory for an action. Use the approved plan (§13.12) for that decision.
 
@@ -43471,11 +43465,11 @@ A repo with more than one governed gate, or gates differing in cadence, enforcem
 <a id="requirement-context-399"></a>
 ## SPECIFICATION.md:1759–1765
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–1004.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–1059.
 
 Rules:
 
-- **MUST:** A governed verify report MUST record: mode, build ref / repo SHA, `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
+- **MUST:** A governed verify report MUST record: mode, both the build reference (`buildRef`) and the repository commit (`repoSha`), `standardManifestVersion`, toolchain pins, start/end time, and per-gate outcomes.
 - **MUST:** Expected-but-not-executed gates MUST be represented explicitly as `not_run` or `error`; they MUST NOT disappear from the report.
 - **MUST:** When `failureOnNoResults = true` for a blocking or `source_of_truth` gate, “no result artifacts found” MUST produce an explicit failing outcome rather than a synthetic PASS summary.
 - **MUST NOT:** A verify report MUST NOT summarize overall PASS when every expected gate is skipped / not-run, when an executed `blocking` gate returns `fail` or `error` (even if `expected=false`), or when required source-of-truth artifacts are missing. Check required artifacts by identity. An optional log cannot substitute for a required report.
@@ -43939,7 +43933,7 @@ Normative scope: [standard_manifest.json](../standard_manifest.json); Unicode of
 <a id="requirement-context-426"></a>
 ## appendices/appendix-h-ui-design-review-checklist.md:11–38
 
-Normative scope: [appendices/appendix-h-ui-design-review-checklist.md](../appendices/appendix-h-ui-design-review-checklist.md); Unicode offsets 0–6149.
+Normative scope: [appendices/appendix-h-ui-design-review-checklist.md](../appendices/appendix-h-ui-design-review-checklist.md); Unicode offsets 0–6179.
 
 - **P0 (blocker):** MUST fix before merge/release.
 - **P1 (should):** SHOULD fix before release; may defer only with an explicit owner + due date + rationale.
@@ -43956,7 +43950,7 @@ Normative scope: [appendices/appendix-h-ui-design-review-checklist.md](../append
 | Accessibility | Keyboard navigation works; focus states visible; modals trap focus; Esc/close behavior; screen reader labels | Focus lost; cannot tab to controls; icon-only buttons without aria-label | P0 | Partial | Playwright/Cypress + axe-core; dedicated keyboard tests |
 | States & feedback | Each critical screen covers Loading/Empty/Error/Permission states with consistent components | “Static screenshot” feeling; missing skeleton/empty state; errors only via toast | P0 | Partial | UI Spec Appendix coverage check + E2E state tests (mocked APIs) |
 | AI-native states & feedback | AI screens distinguish Loading vs Thinking during compute. Cover Streaming for incremental output, Repairing while the system attempts an automatic fix and Needs-confirmation when confirmation is required. For recoverable failures, provide appropriate recovery controls | Generic spinners; no progress; streaming breaks usability; no recovery path | P0 | Partial | Enforce via UI Spec coverage + E2E state tests; manual review; see §6.7 |
-| Citations / references | Citations render consistently and are linkable/previewable per the citation contract (§4.4.9), including `integrity.status` handling | Backend emits `[doc_1]` labels UI cannot resolve; broken links; inaccessible tooltips; raw markers leak | P0 | Partial | Contract tests + UI renderer unit tests/E2E; spec-defined interactions in Appendix D; graceful fallback for `partial/invalid` |
+| Citations / references | Citations render consistently and handle `integrity.status` under §4.4.9. For interactive citations, check that links or previews work as specified in Appendix D. | Backend emits `[doc_1]` labels UI cannot resolve; broken links; inaccessible tooltips; raw markers leak | P0 | Partial | Contract tests + UI renderer unit tests/E2E; spec-defined interactions in Appendix D; graceful fallback for `partial/invalid` |
 | Form validation | Required fields are marked; inline errors near fields; clear validation copy | Errors only via toast; required not marked; unclear copy | P1 | Partial | Component-level tests + i18n lint; manual review for copy clarity |
 | Destructive actions | Danger styling; confirmation includes object identity; irreversibility explained | Generic “Confirm”; no object shown; easy mis-click | P0 | Partial | Component pattern + E2E; manual review for copy |
 | Information architecture | Screen/module naming matches content; navigation matches user permissions | “Permissions mgmt” screen shows only user list; teacher sees admin menu | P0 | Partial | Role-based E2E snapshots; manual review for IA |
@@ -44084,30 +44078,30 @@ Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendi
 <a id="requirement-context-435"></a>
 ## SPECIFICATION.md:1226–1232
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–584.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–670.
 
 #### 6.7.5 Citations and references (high-trust RAG UI)
 
 If the product renders citations/references:
 
 - **MUST:** The system MUST use the structured citation contract (AnnotatedContent/CitationSet, §4.4.9), including an explicit integrity signal (`integrity.status`).
-- **MUST:** UI interactions for citations MUST be specified (hover preview vs side panel vs new tab) and MUST be accessible (keyboard + screen readers).
-- **SHOULD:** The UI SHOULD degrade gracefully when citations are missing/invalid (show “No sources available” or “Sources unavailable” rather than broken links).
+- **MUST:** If the UI offers citation interactions, those interactions MUST be specified (e.g., hover preview, side panel or new tab) and MUST be accessible (keyboard + screen readers). Static footnotes require no interaction design.
+- **SHOULD:** When citations are missing or invalid, the UI SHOULD indicate unavailable sources. §4.4.9 requires consumers to keep the text readable and the UI usable.
 
 <a id="requirement-context-436"></a>
 ## appendices/appendix-d-ui-spec-appendix-template.md:172–180
 
-Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–666.
+Normative scope: [appendices/appendix-d-ui-spec-appendix-template.md](../appendices/appendix-d-ui-spec-appendix-template.md); Unicode offsets 0–722.
 
 **Citations / references (required if the screen renders citations)**
 
 - Citation contract: `CIT-###` (or `AnnotatedContent` per §4.4.9)
-- Rendering: `inline markers | footnotes | side panel`
+- Rendering: `inline markers | footnotes | side panel`. Keep static footnotes readable.
 - Marker syntax / span rules: if marker-based, specify `markers.syntax` (default `[[ref:{refId}]]`); if offset-based, specify `offsetUnit` and rendering behavior for spans.
 - Integrity handling: UI behavior for `integrity.status = ok|partial|invalid`.
 - Interaction (if supported): `hover preview | click open panel | click open source`
 - Fallback: behavior when references are missing/malformed
-- Accessibility: keyboard navigation + screen-reader labels for each reference
+- Interactive citations only: keyboard navigation and screen-reader labels for each control (§6.7.5).
 
 <a id="requirement-context-437"></a>
 ## SPECIFICATION.md:1169–1186
@@ -44489,13 +44483,13 @@ When contract changes are needed:
 <a id="requirement-context-465"></a>
 ## SPECIFICATION.md:1869–1873
 
-Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–426.
+Normative scope: [SPECIFICATION.md](../SPECIFICATION.md); Unicode offsets 0–488.
 
 1. Draft the expanded contract and compatibility fixtures in the contract hub.
 1. Verify that every affected reader accepts the new form. Deploy reader updates as needed. The server reads requests and the client reads responses.
 1. Enable writers to send the new form only after readers are ready.
-1. Support both forms during the agreed compatibility window.
-1. Retire the old form once its readers and writers have migrated.
+1. If both forms must coexist (§4.2.2, §5.4), support them throughout the agreed compatibility window.
+1. If a legacy form exists, retire it only after its readers and writers have migrated.
 
 <a id="requirement-context-466"></a>
 ## appendices/appendix-g-ai-product-engineering-principles-addendum.md:697–704
@@ -44675,7 +44669,7 @@ Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode of
 <a id="requirement-context-481"></a>
 ## modules/edition-1.5.md:423–443
 
-Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–2175.
+Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–2193.
 
  每个纳管 surface 记录范围、事实来源、来源优先级及确定性覆盖。OpenAPI-first、code-first 和组合来源均可采用，但同一事实只能有一个有效作者源。新增 declaration 和 normalized inventory 的精确合同；operation 定位与长期身份分开，满足稳定及不复用条件的 operationId 可兼作身份。
 
@@ -44695,7 +44689,7 @@ HTTP/1.1参考入口对同时携带Transfer-Encoding和Content-Length的受保�
 
 **HTTP 早期数据与重放。** 对采用 TLS 早期数据及相应代理链的受保护 surface，按 RFC 8470/TLS 1.3 的实际重放边界审查。参考部署默认不以 early data 执行受保护写入、消耗不可重复额度或释放密封反馈；GET 等方法名不免除其真实副作用与披露约束。不需要引入 TLS 1.3、HTTP/3 或早期数据功能，关闭该能力可以成为经实测的参考路径。[HTTP-EARLY-DATA](../modules/edition-1.5.md#ref-http-early-data)。
 
-经过 TLS 终止或多级代理时，入口核对可信连接元数据与原生 `Early-Data` 传播；等待当前一跳握手完成，不能消除先前链路接受早期数据所带来的重放可能。按 RFC 处理标记和重试，不允许代理丢失标记后省略所需的早期数据重放检查。返回适用的 `425 Too Early` 应在相应副作用前完成；随后重试不再使用早期数据，并继续绑定原业务动作/参数、当前授权及累计尝试额度。拒绝早期数据不解除应用层幂等、防重放或当前授权要求。支持其他原生合法策略的实现须有明确动作适用性和端到端证据，不能仅凭 session ticket、连接加密或一次观察未重放宣称保证成立。
+经过 TLS 终止或多级代理时，入口核对可信连接元数据与原生 `Early-Data` 传播；等待当前一跳握手完成，不能消除先前链路接受早期数据所带来的重放可能。按 RFC 处理标记和重试，不允许代理丢失标记后省略所需的早期数据重放检查。受保护的参考路径用 `425 Too Early` 拒绝早期请求时，该次请求不得产生相应的业务副作用。随后重试不再使用早期数据，并继续绑定原业务动作/参数、当前授权及累计尝试额度。拒绝早期数据不解除应用层幂等、防重放或当前授权要求。支持其他原生合法策略的实现须有明确动作适用性和端到端证据，不能仅凭 session ticket、连接加密或一次观察未重放宣称保证成立。
 
 **强制验证边界。** Cadence 检查来源完整性、重复定义、覆盖差异、引用闭包、ID 历史及生成漂移。删除声明不能让已批准 surface 无声退出范围。 所选入口核对 TLS 终止、代理传播和实际发送路径，未能证明所需重放边界时关闭对应优化或受影响动作。
 
@@ -44721,7 +44715,7 @@ Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode of
 <a id="requirement-context-483"></a>
 ## modules/edition-1.5.md:109–121
 
-Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–1561.
+Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–1560.
 
  新增独立标识的文本增量 Reference Contract，path 使用 RFC 6901 的 JSON string representation，根为最终物化的 PipelineResult；允许写入的路径集合由契约显式声明，通常在 `/output` 下。RFC 允许的 root pointer 不自动取得替换整个对象的权限。
 
@@ -44735,7 +44729,7 @@ Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode of
 
 采用 SSE 时，接收器按原生事件分帧后交给本合同；空行终结事件，EOF处尚未终结的事件不分发。`Last-Event-ID`仅是传输恢复线索，不替代DAS的任务/流/lane/seq身份、权限或完成水位。自动重连受同一操作预算和当前授权约束；HTTP结束、SSE连接关闭或自定义终止字符串，只有经明确应用合同校验后才支持其声明的状态。客户端可展示已验证的中间文本，但业务最终完成仍依赖完整结束证据。[SSE-TRANSPORT](../modules/edition-1.5.md#ref-sse-transport)。本条不要求新增SSE支持。
 
-**强制验证边界。** 新旧契约使用不同 contract identity/协商选择；禁止在同一旧 schemaVersion 下静默重解释 path。旧 dot-path 仅在语法明确且映射无歧义时转换，含有点号的 key 等歧义必须失败或使用项目明确映射。 在可信接收/物化入口核对累计限额、原子水位和应用结束证据；A25.5覆盖小帧累积、重连重放和未完整终结事件。
+**强制验证边界。** 新旧契约使用不同的契约标识。采用协商时，由双方选定适用的契约。禁止在同一旧 schemaVersion 下静默重解释 path。旧 dot-path 仅在语法明确且映射无歧义时转换，含有点号的 key 等歧义必须失败或使用项目明确映射。 在可信接收/物化入口核对累计限额、原子水位和应用结束证据；A25.5覆盖小帧累积、重连重放和未完整终结事件。
 
 <a id="requirement-context-484"></a>
 ## modules/edition-1.5.md:126–148
@@ -45078,7 +45072,7 @@ Beta包分发、受控试用和正式发布遵守 13.21 节生命周期。标准
 <a id="requirement-context-505"></a>
 ## modules/edition-1.5.md:597–649
 
-Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–3856.
+Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–3873.
 
 本节规定 F10/F11 的交付生命周期：`1.5.0-beta.1 → 必要的后续 1.5.0-beta.N → 1.5.0`。N 为本项目从 1 开始递增的正整数，采用不带前导零的十进制标识。后续 beta 只在需要向试用者交付新的发行工件时发布，不为每次讨论、文档编辑或源码提交发版；无需经过 alpha 或 RC。方案、开发提交和实际发行分别识别，本文件不证明任何版本已经发布或通过部署验收。
 
@@ -45130,7 +45124,7 @@ Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode of
 
 1. 读取独立批准的本次精确目标、渠道及支持矩阵，允许获批 `1.5.0-beta.N` 或正式 `1.5.0`；核对编号分配、兼容裁定和阶段准入，拒绝 Agent 擅自改目标。
 2. 核验最终制品、来源提交、依赖闭包、三仓/协议关系及当前信任，确认已发布坐标不被覆盖，禁止跨 beta 混装。
-3. 按本次目标的获批计划核对检查槽位、实际运行/合法复用、试用覆盖及硬停止问题；正式目标满足全部正式门槛，未运行保持 `not_run`。
+3. 核对本次目标的获批计划中所有检查槽位，包括观察项。逐项核对实际运行或获准复用的证据，另查试用覆盖和硬停止问题。正式目标满足全部正式门槛，未运行保持 `not_run`。
 4. 重新校验发布身份、授权、预算、目标代次和持久化意图；暂存/草稿、资产上传、最终公开各有稳定动作键，发布后回读完整工件并追加实际回执。结果未知时核对原动作，不换键重发。
 5. 具体项目核对最终包与自身真实部署后取得限定采用结论；后续变更、撤销及单次动作继续执行原控制。
 
@@ -45175,7 +45169,7 @@ Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode of
 <a id="requirement-context-507"></a>
 ## modules/edition-1.5.md:196–226
 
-Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–4105.
+Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–4117.
 
  有效动作权限为组织/项目政策、任务边界、委派范围、工具政策、资源政策、所需批准及当前运行能力的交集。绑定主体、目标、具体动作和参数、期限、授权代次、预算与幂等键。未授权默认拒绝；委派只能衰减；实际副作用入口逐次校验。
 
@@ -45207,12 +45201,12 @@ SDK、HTTP 客户端、代理、任务重投和业务层的重试共同进入同
 
 取消后不得再产生未获当前授权的新业务发送；已不可撤回发送的结果按原边界记录。清理、轮询、补偿及继续执行各按实际行为取得所需授权，受保护 supervisor 的本地安全停止继续遵从 S13。需要证明运行终止时，以 S11 的整个运行域为准；未终止的写入者和未知清理结果不得被隐藏为已完成或环境可复用。异步框架中保留工作的机制须由有界监督登记和截止管理，不能用无限屏蔽取消或脱离管理的后台任务绕过停止。
 
-**强制验证边界。** 权限校验位于不可由 Worker 绕过的实际资源入口；逐次核对规范化目标、当前主体、有效授权依赖及共享预算。权威不可达或授权关系不明时拒绝相应动作；令牌不进入 Git、日志和任务文档。批准、防重放与状态提交采用原子校验/预留及可恢复记录。 适配器登记原生条件/状态/重试映射，入口计数实际发送并核对终态；不得仅按 HTTP 2xx 或客户端调用次数计作完成和预算。 在实际程序启动前核对参数解释及授权绑定，取消/超时之后由独立监督器维护同一动作的发送屏障、终态和预算。
+**强制验证边界。** 权限校验位于不可由 Worker 绕过的实际资源入口；逐次核对规范化目标、当前主体、有效授权依赖及共享预算。权威不可达或授权关系不明时拒绝相应动作；令牌不进入 Git、日志和任务文档。批准、防重放与状态提交须原子地完成适用的校验和必要的额度预留，并保留可恢复记录。适配器登记原生条件/状态/重试映射，入口计数实际发送并核对终态；不得仅按 HTTP 2xx 或客户端调用次数计作完成和预算。 在实际程序启动前核对参数解释及授权绑定，取消/超时之后由独立监督器维护同一动作的发送屏障、终态和预算。
 
 <a id="requirement-context-508"></a>
 ## modules/edition-1.5.md:231–269
 
-Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–4537.
+Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–4547.
 
  独立 verifier 针对不可变候选执行已批准检查，使用受保护工具和规则。可信验收选择不受候选自改 gate、skip 标记或测试删除控制。候选测试仍可提供有价值证据，但关键验收需已有受保护测试、独立审查或明确批准的补充测试支持。
 
@@ -45230,7 +45224,7 @@ Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode of
 
 运行终结以受控执行域为单位确认。主进程退出或超时不证明其后代、后台线程/任务、继承句柄及待发送请求已停止；所有候选进程须留在可管理的运行域，CPU/内存/进程数及相关输出额度按域聚合。域外 supervisor 确认写入者已退出或被不可绕过地隔离，再冻结输出、结束采集并回收环境。无法确认终结或清理时保留异常/待核对状态，隔离该环境，不签发相应完整运行成功或释放可能已消耗的预算。受保护资源上已发出的动作继续按 S10 核对，不以杀死本地进程推定外部动作已撤销。
 
-**CI 身份和不可信工作流。** 候选中的 CI YAML、复用 workflow、测试脚本和依赖安装步骤属于候选输入。受保护签发/集成 job 只能运行已批准版本的控制代码，不能在持有写权限或签发材料的上下文检出并执行待验证 PR；跨 workflow 传来的 artifact 仍按来源和原始运行身份核验。测试 job 使用其获准测试资源和隔离域；签发 job 不直接信任上游文件名、退出码或自由格式 JSON。Action/workflow/镜像等执行材料固定到经审查的不可变身份，并限制令牌权限、共享缓存与工作目录。GitHub 官方资料中的 `pull_request_target`、`workflow_run` 风险是此边界的实施例证，不要求所有项目使用 GitHub。[CI-SECURITY](../modules/edition-1.5.md#ref-ci-security)。
+**CI 身份和不可信工作流。** 候选中的 CI YAML、复用 workflow、测试脚本和依赖安装步骤属于候选输入。受保护签发/集成 job 只能运行已批准版本的控制代码，不能在持有写权限或签发材料的上下文检出待验证 PR，也不能在此执行其中的代码。跨 workflow 传来的 artifact 仍按来源和原始运行身份核验。测试 job 使用其获准测试资源和隔离域；签发 job 不直接信任上游文件名、退出码或自由格式 JSON。Action/workflow/镜像等执行材料固定到经审查的不可变身份，并限制令牌权限、共享缓存与工作目录。GitHub 官方资料中的 `pull_request_target`、`workflow_run` 风险是此边界的实施例证，不要求所有项目使用 GitHub。[CI-SECURITY](../modules/edition-1.5.md#ref-ci-security)。
 
 **源树、物化视图与发布产物。** 候选身份同时确定纳管源对象清单及实际执行/检查视图。Git 的 committed tree、工作区、`git archive` 和构建输出各有不同内容语义，不能只凭同一 commit 标签认定它们逐字节相同。Git `export-ignore` 可省略文件，`export-subst` 可改写内容；归档成功或归档摘要固定不足以证明源候选完整。[GIT-SNAPSHOT](../modules/edition-1.5.md#ref-git-snapshot)。
 
@@ -45532,13 +45526,13 @@ Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode of
 <a id="requirement-context-529"></a>
 ## modules/edition-1.5.md:569–575
 
-Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–607.
+Normative scope: [modules/edition-1.5.md](../modules/edition-1.5.md); Unicode offsets 0–872.
 
 #### 13.20.2 裁定与结果保持独立
 
-原 verify report 仍使用原有 outcome。受治理裁定单独表达是否允许某个指定动作，以及机器可识别的原因：授权缺失、上下文不匹配、验收未满足、必需证据缺失、前提已变化、能力不支持、信任状态不可用、外部结果未知。任何未知、错误或缺失不能默认允许。
+原 verify report 仍使用原有 outcome。受治理裁定单独记录是否允许指定动作。允许和拒绝都须记录机器可识别的原因。拒绝原因包括授权缺失、上下文不匹配、验收未满足、必需证据缺失、前提已变化、能力不支持、信任状态不可用、外部结果未知。任何未知、错误或缺失不能默认允许。通用、分析和版本操作的 v1 裁定格式均为封闭格式。受信裁定方在载荷外记录原因，用 `decisionId` 和裁定载荷的摘要（`decisionDigest`）关联本次裁定。`verificationEvidenceDigest` 标识验证证据，不能替代裁定摘要或原因。例如，核对裁定 `D1` 时，只有可信记录中的编号和摘要都相符，读取方才采信其中的原因。若原因缺失、来源不可信、编号为 `D2` 或编号相同但摘要不符，读取方报告证据不足。
 
-Decision 的允许/拒绝是针对精确上下文的资格裁定，与原报告 outcome 分开；错误、unknown 和 unsupported 使用明确拒绝原因，不产生隐式允许。仅允许提交候选的 Decision 不能用于 integrate、complete、close 或 release。资源入口在实际动作线性化前重新认证当前调用者，取得独立有效授权，复核 Decision 的用途、受众、taskKey、候选、规范化资源/目标版本/代次、父子状态、政策、有效授权依赖及必需证据有效性。读取快照后发生相关变化时，重新裁定或经受保护等价规则确认；仅验证旧 Decision 的签名和有效期不足以继续执行。
+Decision 针对确切上下文判定动作资格，裁定结果与原报告的 outcome 分开记录。若适用条款或获批计划要求整体验证通过，报告失败仍会阻止该动作。错误、unknown 和 unsupported 使用明确拒绝原因，不产生隐式允许。仅允许提交候选的 Decision 不能用于 integrate、complete、close 或 release。资源入口在实际动作线性化前重新认证当前调用者，取得独立有效授权，复核 Decision 的用途、受众、taskKey、候选、规范化资源/目标版本/代次、父子状态、政策、有效授权依赖及必需证据有效性。读取快照后发生相关变化时，重新裁定或经受保护等价规则确认；仅验证旧 Decision 的签名和有效期不足以继续执行。
 
 对零信任最低控制，实际拒绝/隔离/不可篡改结果必须由强制机制和实测证据支持，人工签字不能替代。设计质量、需求取舍等定性义务可以由独立有权审查满足；审查记录必须有明确 scope、候选、义务、决策和有效期。允许工程层例外时，原失败和例外分别保存，受保护裁定明确其适用限制；不能标为无条件完整通过。
 

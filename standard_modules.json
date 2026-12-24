@@ -1029,7 +1029,7 @@
       "ruleId": "worker_service_module_docs_require_interaction_profile",
       "ownerModule": "das.governance.documentation",
       "authorRef": "standard_manifest.json#/conditionalRequirements/4",
-      "authorSha256": "d13edf4b3be00a008cb91be1a80dc3ebecc1df4e109a132472f6e1f398a0d23a"
+      "authorSha256": "9a0162ca612ef692aa0d99cee87c00a873ee263260ef1e33b0bde96a1c6e793b"
     },
     {
       "ruleId": "master_doc_requires_canonical_entrypoint_role",

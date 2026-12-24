@@ -167,7 +167,7 @@ Optional (product‑dependent):
 
 Owns canonical storage and distribution of:
 
-- machine-readable endpoint inventory / API registry (recommended): `contracts/api/` for HTTP/RPC surfaces
+- For HTTP, provide or reference a machine-readable endpoint inventory (§3.4). An RPC inventory is recommended. The suggested location is `contracts/api/`.
 - OpenAPI specs (REST), and/or gRPC/Protobuf/GraphQL schemas
 - JSON Schemas / AsyncAPI for events, callbacks, and streaming messages
 - standard envelopes (errors, jobs, pagination)
@@ -911,7 +911,7 @@ A practical `contracts` repo layout:
 
 ```
 contracts/
-  api/                    # recommended machine-readable endpoint inventory (method/path/auth/status codes)
+  api/                    # recommended location for the required HTTP inventory (method/path/auth/status codes)
     public.(ts|json)
     algo.(ts|json)
   openapi/

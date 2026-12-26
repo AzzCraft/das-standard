@@ -63,6 +63,13 @@ PY
 )"
 printf 'verify: mode=%s\nverify: buildRef=%s\nverify: standardManifestVersion=%s\nverify: toolchain=%s\n' "$MODE" "$BUILD_REF" "$VERSION" "$TOOLCHAIN"
 
+if [[ "$GATE" == "all" ]]; then
+  printf 'verify: stage=source-checks %s %s\n' "$(ruff --version)" "$(ty --version)"
+  ruff check --isolated --no-cache --select W291,W292,W293,E9,F63,F7,F82 tools
+  ty check --no-progress --python "$(command -v "$PYTHON_BIN")" tools/standard_io.py \
+    tools/generate_spec_indexes.py tools/generate_content_snapshot.py tools/validate_release_contract.py
+fi
+
 "$PYTHON_BIN" -I -B - <<'PY'
 import hashlib
 import json

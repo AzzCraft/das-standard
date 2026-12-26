@@ -8,7 +8,7 @@
 
 - `python3` on PATH (3.10+)
 - `bash` on PATH
-- `jsonschema` and `pytest` installed from `requirements-verify.txt`
+- Install the packages from `requirements-verify.txt`. Keep that environment on PATH for Ruff and ty.
 
 Install the pinned verification dependency set:
 
@@ -17,6 +17,12 @@ python3 -m pip install -r requirements-verify.txt
 ```
 
 ## What verify checks
+
+Default and full runs first check Python source in `tools/` with Ruff for
+whitespace, undefined names and common control-flow mistakes. The ty gate
+covers shared I/O, index generation, packaging and release-contract validation.
+The dynamic module catalog validator remains under its fixture suite and Ruff.
+Selected single gates keep their documented scope.
 
 1. Required artifacts, governed references, VERSION alignment, and Markdown links.
 2. Manifest, registry, report, snapshot, index, and stable-ID schema validation.

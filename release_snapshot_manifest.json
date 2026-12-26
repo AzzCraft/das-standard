@@ -14,7 +14,7 @@
     "floating": false
   },
   "bundleDigestAlgorithm": "sha256",
-  "bundleDigest": "0d938986476c3f3a54f3578c69687f440aaac6d73fcbe98936f3a7aa029b9524",
+  "bundleDigest": "2aae8431cb1c69fbc8fa634fba49f5aa50453f54661b56bc859d35541a01d5d9",
   "artifacts": [
     {
       "path": ".github/workflows/release.yml",
@@ -684,13 +684,13 @@
     },
     {
       "path": "requirements-verify.txt",
-      "sha256": "9d621422a62b45dd4b7eae91cfe7f4466d07447c82449d63046a069845dc30ae",
+      "sha256": "7534122dbe447d3684b06a4ef493cdabacaeb8c6fc9ade41a351ebc9d12b118f",
       "artifactClass": "supporting",
       "required": true
     },
     {
       "path": "scripts/verify",
-      "sha256": "898192c1cc055e9e7d7580d004dbb124ce2a6ac82fe028e18742efd9db1ccbde",
+      "sha256": "d68d8a41e9b48260378c67a8a43b971a85c9954d54b0526c3fbbf19a9fd017e1",
       "artifactClass": "script",
       "required": true
     },
@@ -864,13 +864,13 @@
     },
     {
       "path": "tools/generate_content_snapshot.py",
-      "sha256": "359561442336e9b3c27a1d9a05fe805a20c4df340c81be12c68591d9a086c06d",
+      "sha256": "6d27c7486ea2c3e1acb4ff251df59d687132d583be99834ff0b7b85b1fcb2c2c",
       "artifactClass": "supporting",
       "required": true
     },
     {
       "path": "tools/generate_spec_indexes.py",
-      "sha256": "cfc540cea3e88ecbc69dabd83a85bf354380126b128df333cc90caa323dd9bba",
+      "sha256": "bbce2be4e86989e00500fba3abb682cfd92d79200303b2615b713917b6ca5f3a",
       "artifactClass": "supporting",
       "required": true
     },
@@ -888,7 +888,7 @@
     },
     {
       "path": "tools/validate_release_contract.py",
-      "sha256": "b748e79b28741ce2cc7fec54db6ab976a2cc4db7e60c97130e94ceab531cf75e",
+      "sha256": "2803f9eeb71445ccc30dfa71e15ec4bda27dc3231c32839e3daf5631854933e3",
       "artifactClass": "supporting",
       "required": true
     },

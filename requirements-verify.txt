@@ -2,3 +2,5 @@ jsonschema==4.17.3
 pytest==9.0.3
 rfc3339-validator==0.1.4
 import-linter==2.5.2
+ruff==0.15.12
+ty==0.0.34

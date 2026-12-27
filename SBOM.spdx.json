@@ -55,6 +55,24 @@
       "licenseConcluded": "BSD-2-Clause",
       "licenseDeclared": "BSD-2-Clause",
       "versionInfo": "2.5.2"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-ruff",
+      "name": "ruff",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "versionInfo": "0.15.12"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-ty",
+      "name": "ty",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "versionInfo": "0.0.34"
     }
   ],
   "relationships": [
@@ -77,6 +95,16 @@
       "spdxElementId": "SPDXRef-Package-das-standard",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-Package-import-linter"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-das-standard",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-ruff"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-das-standard",
+      "relationshipType": "DEPENDS_ON",
+      "relatedSpdxElement": "SPDXRef-Package-ty"
     }
   ],
   "comment": "Source metadata only; filesAnalyzed=false. Not a final artifact, installed dependency inventory or publication proof."

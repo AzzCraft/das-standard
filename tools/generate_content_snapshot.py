@@ -20,6 +20,8 @@ import zipfile
 # Resolve the adjacent helper explicitly; these maintenance scripts support -I.
 import importlib.util
 _io_spec = importlib.util.spec_from_file_location("das_standard_io", Path(__file__).with_name("standard_io.py"))
+if _io_spec is None or _io_spec.loader is None:
+    raise ImportError("Cannot load the adjacent standard_io.py helper")
 standard_io = importlib.util.module_from_spec(_io_spec)
 _io_spec.loader.exec_module(standard_io)
 

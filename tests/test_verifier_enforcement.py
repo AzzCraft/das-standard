@@ -140,3 +140,17 @@ def test_bundle_fixture_copies_declared_current_bytes_only(tmp_path, monkeypatch
     assert (destination / 'tool').read_bytes() == b'current dirty bytes'
     assert (destination / 'tool').stat().st_mode & 0o777 == 0o755
     assert not (destination / '.venv').exists()
+
+
+@pytest.mark.parametrize("line,diagnostic", [
+    ("# trailing whitespace ", "W291"),
+    ("unexpected_name()", "F821"),
+    ('total: int = "three"', "invalid-assignment"),
+])
+def test_fast_checks_reject_tool_source_before_bundle_checks(bundle, line, diagnostic):
+    with (bundle / "tools/standard_io.py").open("a", encoding="utf-8") as stream:
+        stream.write("\n" + line + "\n")
+    run = subprocess.run(["./scripts/verify"], cwd=bundle, text=True, capture_output=True, timeout=30)
+    assert run.returncode != 0
+    assert diagnostic in run.stdout + run.stderr
+    assert "stage=manifest-and-contracts" not in run.stdout
